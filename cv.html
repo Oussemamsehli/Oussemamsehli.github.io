@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Oussema Msehli</title>
+<meta name="description" content="CV of Oussema Msehli, Cloud & DevSecOps engineering student at ESPRIT.">
+<style>
+:root{--ink:#0f2a44;--soft:#4b6077;--line:#d9e2ec;--cold:#1c6fd1}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f6;color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+.bar{max-width:820px;margin:0 auto;padding:16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.bar a,.bar button{font:600 15px Arial,sans-serif;min-height:44px;padding:0 16px;border-radius:9px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.bar button{background:var(--ink);color:#fff}
+.page{max-width:820px;margin:0 auto 32px;background:#fff;padding:40px 48px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{margin:0;text-align:center;font-size:26px;letter-spacing:.5px}
+.role{text-align:center;font-weight:700;margin:2px 0 4px}
+.contact{text-align:center;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+.contact a{color:inherit}
+h2{font-size:14px;margin:18px 0 6px;padding-bottom:3px;border-bottom:1.5px solid var(--ink)}
+p{margin:0 0 4px}
+ul{margin:2px 0 6px;padding-left:18px}
+li{margin-bottom:2px}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;margin-top:8px}
+.row span{font-weight:400;white-space:nowrap}
+.sub{font-style:italic;color:var(--soft)}
+b{font-weight:700}
+@media(max-width:600px){.page{padding:24px 18px}}
+@media print{body{background:#fff}.bar{display:none}.page{box-shadow:none;margin:0;padding:0;max-width:none}@page{size:A4;margin:14mm}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="./">Back to portfolio</a>
+  <button type="button" id="pr">Save as PDF / Print</button>
+</div>
+<main class="page">
+  <h1>OUSSEMA MSEHLI</h1>
+  <p class="role">Cloud &amp; DevSecOps Engineering Student</p>
+  <p class="contact">Tunisia | <a href="mailto:oussema.msehli@esprit.tn">oussema.msehli@esprit.tn</a> | <a href="https://www.linkedin.com/in/oussema-msehli">linkedin.com/in/oussema-msehli</a> | <a href="https://github.com/Oussemamsehli">github.com/Oussemamsehli</a></p>
+
+  <h2>SUMMARY</h2>
+  <p>Final-year Cloud Engineering student at ESPRIT focused on DevSecOps, Kubernetes and GitOps, with practical CI/CD security experience. Former HVAC technician with a strong troubleshooting mindset.</p>
+
+  <h2>TECHNICAL SKILLS</h2>
+  <p><b>DevSecOps:</b> Trivy, Gitleaks, OWASP ZAP, SonarQube, fail2ban</p>
+  <p><b>Containers &amp; GitOps:</b> Docker, Kubernetes (kubeadm, managed), ArgoCD, Kustomize</p>
+  <p><b>CI/CD:</b> GitLab CI, Jenkins, GitHub Actions</p>
+  <p><b>Infrastructure as Code:</b> Terraform, Ansible, Checkov, OpenStack Heat</p>
+  <p><b>Cloud &amp; Monitoring:</b> AWS, Microsoft Azure, OpenStack, Scaleway; Prometheus, Grafana, Loki, Zabbix</p>
+  <p><b>Systems &amp; Development:</b> Linux, Bash, Python, Java (Spring Boot), Angular, MySQL, routing &amp; switching</p>
+
+  <h2>PROFESSIONAL EXPERIENCE</h2>
+  <div class="row">DevSecOps Engineering Intern <span>Jul 2026 – Sep 2026</span></div>
+  <p class="sub">Core-Edge, Tunis, Tunisia</p>
+  <ul>
+    <li>Integrated Trivy (image CVE scanning) and Gitleaks (secret detection) into GitLab CI across 7 repositories.</li>
+    <li>Added OWASP ZAP DAST scans on 4 services running on Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize) and hardened pre-production with fail2ban.</li>
+    <li>Audited the full Git history of a GitOps repository (12,000+ commits) with automated Python triage and escalated critical findings.</li>
+    <li>Built a CI/CD monitoring dashboard (GitLab pipelines exporter, Prometheus, Grafana) and wrote the technical handover documentation.</li>
+  </ul>
+  <div class="row">Software Development Intern, R&amp;D <span>Jul 2025 – Aug 2025</span></div>
+  <p class="sub">Autonomous Systems Engineering (ASE), Tunis, Tunisia</p>
+  <ul>
+    <li>Built BadgeFlow, an RFID visitor management system (Spring Boot, JWT, Angular Material, MySQL) with KPI dashboard and PDF/Excel export, delivered in 4 Scrum releases.</li>
+  </ul>
+  <div class="row">Software Development Intern <span>Jul 2023 – Sep 2023</span></div>
+  <p class="sub">easyTEK, Ariana, Tunisia. RFID-based employee time-tracking application (Spring Boot, Angular).</p>
+  <div class="row">HVAC &amp; Refrigeration Technician <span>2018 – 2021</span></div>
+  <p class="sub">Clean Air Technologie, Tunisia. Installation and maintenance of HVAC and refrigeration systems.</p>
+
+  <h2>PROJECTS</h2>
+  <div class="row">EnergySense: IoT Energy Monitoring Platform <span>Personal project</span></div>
+  <ul><li>Real-time HVAC energy monitoring (Spring Boot, Angular, MQTT) deployed with Jenkins, ArgoCD and Kubernetes; Terraform with Checkov; Prometheus and Grafana.</li></ul>
+  <div class="row">TrustedWork Tunisia: Microservices on Hybrid Cloud <span>ESPRIT, 2025 – 2026</span></div>
+  <ul><li>Spring Boot microservices on a 3-node hybrid OpenStack / Azure Kubernetes cluster (kubeadm); OpenStack IaaS automated with Heat; CI with GitHub Actions and SonarQube.</li></ul>
+  <div class="row">Tier III Data Center Design (Team Lead) <span>ESPRIT, 2026</span></div>
+  <ul><li>Led a team of 6 on a healthcare tender: 15 servers, 904 TB, 37 kW, PUE 1.7, 99.98% availability.</li></ul>
+
+  <h2>EDUCATION</h2>
+  <div class="row">Engineer's Degree in Cloud Computing (Architecture IT &amp; Cloud) <span>2021 – 2027</span></div>
+  <p class="sub">ESPRIT, Tunis, Tunisia. 4th year completed with honours (14.10/20).</p>
+
+  <h2>CERTIFICATIONS</h2>
+  <ul>
+    <li>AWS Academy Graduate – Cloud Operations, Amazon Web Services (Oct 2026)</li>
+    <li>Multicloud Network Associate, Aviatrix (Aug 2025, valid until 2028)</li>
+    <li>CCNA: Switching, Routing and Wireless Essentials, Cisco Networking Academy (Jul 2025)</li>
+  </ul>
+
+  <h2>LANGUAGES</h2>
+  <p>Arabic (native), French (full professional), English (professional, B2), German (limited working, B1)</p>
+</main>
+<script>document.getElementById('pr').addEventListener('click',()=>window.print());</script>
+</body>
+</html>
