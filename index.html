@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oussema Msehli</title>
+<meta name="description" content="Oussema Msehli, étudiant ingénieur Cloud & DevSecOps à ESPRIT. Kubernetes, GitOps, sécurité CI/CD, Terraform. Ancien technicien en froid et climatisation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,500;112,700;112,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, personal: calm and precise, like a well-drawn installation plan
+   IDEA a refrigeration circuit drawing that is also a DevSecOps pipeline: the career change in one loop
+   PICTURE the circuit, copper hot side and blue cold side, a token flowing, a switch between 2018 and 2026 labels
+   COLOUR white ground, ink navy, copper for the hot line and accents, cold blue for the cloud side
+   TYPE Archivo expanded for titles, IBM Plex Sans for text
+   LAYOUT laptop: name and intro across the top, circuit full width beneath; phone: name, circuit, actions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1622);--ink:light-dark(#0f2a44,#e6eef7);--soft:light-dark(#4b6077,#a9bccf);--line:light-dark(#d9e2ec,#22364c);--panel:light-dark(#f3f7fb,#122236);--hot:light-dark(#c2622d,#e08a55);--cold:light-dark(#1c6fd1,#5aa2f0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:112%;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:28px}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;text-decoration:none;font-size:18px}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--soft);padding:10px 12px;border-radius:8px;font-size:15px}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--panel)}
+:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.hero{padding-bottom:24px}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.name{font-size:clamp(46px,8vw,96px);font-weight:800}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin-bottom:22px}
+.lede strong{color:var(--ink);font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);font-weight:600;text-decoration:none;font-size:15.5px}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--cold)}
+.btn.main:hover{background:var(--cold);border-color:var(--cold)}
+.circuit{margin-top:clamp(24px,3vw,40px);border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:18px}
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 4px 10px}
+.ctl p{color:var(--soft);font-size:15px;max-width:44em}
+.switch{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;padding:3px;background:var(--bg)}
+.switch button{font:600 15px "IBM Plex Sans",sans-serif;border:0;background:none;color:var(--soft);padding:0 14px;min-height:42px;border-radius:9px;cursor:pointer}
+.switch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fig{position:relative;height:clamp(300px,34vw,400px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:5px;font-family:"IBM Plex Sans",sans-serif}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--soft);padding:8px 4px 0}
+.legend i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:8px;vertical-align:middle}
+.span{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.track{position:relative;height:54px;border-radius:12px;overflow:hidden;display:flex}
+.track div{display:flex;align-items:center;padding:0 14px;color:#fff;font-weight:600;font-size:14.5px;white-space:nowrap}
+.years{position:relative;height:22px;font-size:13.5px;color:var(--soft)}
+.years span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.marks{position:relative;height:34px}
+.marks span{position:absolute;top:0;transform:translateX(-50%);font-size:13.5px;white-space:nowrap;padding-top:12px;color:var(--ink)}
+.marks span::before{content:"";position:absolute;left:50%;top:0;width:2px;height:9px;background:var(--ink)}
+.jobs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;margin-top:40px}
+.job{border-top:2px solid var(--line);padding-top:16px}
+.job.now{border-top-color:var(--cold)}
+.job.past{border-top-color:var(--hot)}
+.when{color:var(--soft);font-size:14.5px;white-space:nowrap}
+.org{color:var(--soft);margin:2px 0 10px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:6px}
+li::marker{color:var(--cold)}
+.feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(20px,3vw,36px);border-radius:18px;background:var(--ink);color:var(--bg)}
+.feature p{opacity:.88;margin:12px 0 18px}
+.feature .tags span{border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
+.feature a{color:var(--bg)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:15px}
+.flow span{padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--bg) 12%,transparent)}
+.flow b{color:var(--hot);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:14px;white-space:nowrap}
+.list{margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.row p{color:var(--soft)}
+.row .tags{margin-top:10px}
+.lnk{font-weight:600;white-space:nowrap;text-underline-offset:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:28px 40px}
+.cols h3{font-size:17px;margin-bottom:8px}
+.cols p{color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.cert{padding:14px 0;border-bottom:1px solid var(--line)}
+.cert b{display:block;font-weight:600}
+.cert span{color:var(--soft);font-size:15px}
+.contact{background:var(--panel);border-top:1px solid var(--line)}
+.mail{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(24px,4.4vw,48px);letter-spacing:-.02em;text-decoration:none;overflow-wrap:anywhere;display:inline-block;margin:8px 0 24px;border-bottom:3px solid var(--hot)}
+.mail:hover{color:var(--cold);border-color:var(--cold)}
+footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.intro,.feature,.two{grid-template-columns:minmax(0,1fr)}.jobs{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nav a{padding:10px 8px;font-size:14px}.track div{font-size:13px;padding:0 10px}.marks{height:58px}.marks span:nth-child(even){padding-top:34px}.marks span:nth-child(even)::before{height:31px}}
+@media(prefers-reduced-motion:reduce){.tok{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">O. Msehli</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#parcours">Parcours</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="wrap">
+  <div class="intro">
+    <h1 class="name">Oussema Msehli</h1>
+    <div>
+      <p class="lede"><strong>Étudiant ingénieur Cloud &amp; DevSecOps</strong> en dernière année à ESPRIT. Je sécurise et j'automatise des infrastructures : Kubernetes, GitOps, pipelines CI/CD. Avant ça, pendant trois ans, j'entretenais des installations frigorifiques.</p>
+      <div class="actions">
+        <a class="btn main" href="CV_Oussema_Msehli_ATS.pdf">Télécharger mon CV</a>
+        <a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a>
+        <a class="btn" href="https://github.com/Oussemamsehli">GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="circuit">
+    <div class="ctl">
+      <p id="cap">Le même circuit, deux métiers : un fluide qui circule, se fait comprimer, refroidir, détendre, puis repart.</p>
+      <div class="switch" role="group" aria-label="Choisir l'époque">
+        <button type="button" id="b18" aria-pressed="false">2018 : le froid</button>
+        <button type="button" id="b26" aria-pressed="true">2026 : le cloud</button>
+      </div>
+    </div>
+    <div class="fig"><svg id="loop" role="img" aria-labelledby="cap"></svg></div>
+    <div class="legend"><span><i style="background:var(--hot)"></i><span id="lh">Côté build et contrôle</span></span><span><i style="background:var(--cold)"></i><span id="lc">Côté production</span></span></div>
+  </div>
+</div></section>
+
+<section class="band" id="parcours"><div class="wrap">
+  <h2>Du terrain au cluster</h2>
+  <div class="span" aria-label="Frise de 2018 à 2027">
+    <div class="track" id="track"></div>
+    <div class="years" id="years"></div>
+    <div class="marks" id="marks"></div>
+  </div>
+  <div class="jobs">
+    <article class="job now">
+      <div class="when">Juillet – septembre 2026</div>
+      <h3>Stagiaire ingénieur DevSecOps</h3>
+      <p class="org">Core-Edge, Tunis</p>
+      <ul>
+        <li>Trivy et Gitleaks intégrés à la CI GitLab de 7 dépôts</li>
+        <li>Scans DAST OWASP ZAP sur 4 services sur Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)</li>
+        <li>Audit de 12 000+ commits d'un dépôt GitOps, tri automatisé en Python</li>
+        <li>fail2ban en préproduction, dashboard CI/CD Prometheus et Grafana, documentation de passation</li>
+      </ul>
+    </article>
+    <article class="job now">
+      <div class="when">Juillet – août 2025</div>
+      <h3>Stagiaire développement logiciel, R&amp;D</h3>
+      <p class="org">Autonomous Systems Engineering (ASE), Tunis</p>
+      <ul>
+        <li>BadgeFlow, gestion des visiteurs par badges RFID : API Spring Boot avec JWT, dashboard Angular Material, exports PDF et Excel</li>
+        <li>Livré en 4 releases Scrum</li>
+      </ul>
+    </article>
+    <article class="job now">
+      <div class="when">Juillet – septembre 2023</div>
+      <h3>Stagiaire développement logiciel</h3>
+      <p class="org">easyTEK, Ariana</p>
+      <ul><li>Application de pointage des employés par badge RFID (Spring Boot, Angular)</li></ul>
+    </article>
+    <article class="job past">
+      <div class="when">2018 – 2021</div>
+      <h3>Technicien climatisation et froid</h3>
+      <p class="org">Clean Air Technologie, Tunisie</p>
+      <ul><li>Installation, mise en service et maintenance de systèmes CVC et frigorifiques chez les clients</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="projets"><div class="wrap">
+  <h2>Projets</h2>
+  <div class="feature">
+    <div>
+      <h3 style="font-size:clamp(24px,3vw,32px)">EnergySense</h3>
+      <p>Une plateforme IoT qui suit en temps réel la consommation des installations de climatisation. Mon ancien métier et le nouveau dans un même projet : un git push construit, publie et déploie toute la stack.</p>
+      <div class="tags"><span>Spring Boot</span><span>Angular</span><span>MQTT</span><span>Terraform</span><span>Checkov</span><span>Prometheus</span><span>Grafana</span></div>
+      <p style="margin:18px 0 0"><a class="lnk" href="https://github.com/Oussemamsehli/energysense">Voir le code sur GitHub</a></p>
+    </div>
+    <div class="flow" aria-label="Pipeline de déploiement d'EnergySense">
+      <span>git push</span><b>›</b><span>Jenkins</span><b>›</b><span>Docker Hub</span><b>›</b><span>ArgoCD</span><b>›</b><span>Kubernetes</span>
+    </div>
+  </div>
+  <div class="list">
+    <div class="row">
+      <h3>TrustedWork Tunisia</h3>
+      <div><p>Plateforme freelance (projet intégré de 4e année, en équipe) : microservices Spring Boot, front et back-office Angular, service ML en Flask, sur un cluster Kubernetes hybride de 3 nœuds, OpenStack et Azure.</p><div class="tags"><span>Kubernetes (kubeadm)</span><span>OpenStack Heat</span><span>Azure</span><span>GitHub Actions</span><span>SonarQube</span></div></div>
+      <a class="lnk" href="https://github.com/Oussemamsehli/Trusted-Work-Tunisia">Code</a>
+    </div>
+    <div class="row">
+      <h3>Data center Tier III</h3>
+      <div><p>Chef d'un groupe de 6 pour répondre à l'appel d'offres d'un groupe de santé : 15 serveurs en 3 baies, 904 To, 37 kW, PUE visé de 1,7, disponibilité de 99,98 %, coûts sur 5 ans et choix entre construire et louer.</p><div class="tags"><span>Uptime Tier III</span><span>Dimensionnement</span><span>Reprise après sinistre</span></div></div>
+      <span class="when">ESPRIT, 2026</span>
+    </div>
+    <div class="row">
+      <h3>BadgeFlow</h3>
+      <div><p>Gestion des visiteurs par badges RFID, développée en stage chez ASE : cycle de vie des badges, historique des visites, scan simulé, tableau de bord.</p><div class="tags"><span>Spring Boot</span><span>JWT</span><span>Angular Material</span><span>MySQL</span></div></div>
+      <a class="lnk" href="https://github.com/Oussemamsehli/ASE_project">Code</a>
+    </div>
+    <div class="row">
+      <h3>World Cup Predictor</h3>
+      <div><p>Prédiction des matchs de Coupe du monde à partir du classement Elo, de la forme récente et des confrontations directes, avec un modèle Random Forest servi par Flask.</p><div class="tags"><span>Python</span><span>scikit-learn</span><span>Flask</span></div></div>
+      <a class="lnk" href="https://github.com/Oussemamsehli/wc_deployment">Code</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="competences"><div class="wrap">
+  <h2>Ce que je sais faire</h2>
+  <div class="cols">
+    <div><h3>Sécurité des pipelines</h3><p>Trivy, Gitleaks, OWASP ZAP, SonarQube, fail2ban</p></div>
+    <div><h3>Conteneurs et GitOps</h3><p>Docker, Kubernetes, ArgoCD, Kustomize</p></div>
+    <div><h3>CI/CD</h3><p>GitLab CI, Jenkins, GitHub Actions</p></div>
+    <div><h3>Infrastructure as Code</h3><p>Terraform, Ansible, Checkov, OpenStack Heat</p></div>
+    <div><h3>Cloud et supervision</h3><p>AWS, Azure, OpenStack, Scaleway ; Prometheus, Grafana, Loki, Zabbix</p></div>
+    <div><h3>Développement et systèmes</h3><p>Java et Spring Boot, Angular, Python, Bash, Linux, réseaux</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Certifications</h2>
+    <div class="cert"><b>AWS Academy Graduate, Cloud Operations</b><span>Amazon Web Services, octobre 2026</span></div>
+    <div class="cert"><b>Multicloud Network Associate</b><span>Aviatrix, août 2025, valide jusqu'en 2028</span></div>
+    <div class="cert"><b>CCNA : Switching, Routing and Wireless Essentials</b><span>Cisco Networking Academy, juillet 2025, module du parcours CCNA</span></div>
+    <p style="color:var(--soft);margin-top:14px">En préparation : Certified Kubernetes Administrator (CKA), avril 2027.</p>
+  </div>
+  <div>
+    <h2>Formation et langues</h2>
+    <div class="cert"><b>Diplôme d'ingénieur, Cloud Computing (option ArcTIC)</b><span>ESPRIT, Tunis, 2021 – 2027. 4e année validée avec encouragements.</span></div>
+    <div class="cert"><b>Projet de fin d'études</b><span>Monitoring d'infrastructure assisté par l'IA, de janvier à mai 2027</span></div>
+    <div class="cert"><b>Langues</b><span>Arabe (natif), français (courant), anglais (B2), allemand (B1)</span></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Travaillons ensemble</h2>
+  <p style="color:var(--soft);max-width:36em">Je cherche un poste Cloud, DevOps ou DevSecOps à la fin de mon PFE, en 2027. Le plus simple est de m'écrire.</p>
+  <a class="mail" href="mailto:oussema.msehli@esprit.tn">oussema.msehli@esprit.tn</a>
+  <div class="actions">
+    <a class="btn main" href="CV_Oussema_Msehli_ATS.pdf">Télécharger mon CV</a>
+    <a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a>
+    <a class="btn" href="https://github.com/Oussemamsehli">GitHub</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Oussema Msehli, 2026</span><span>Ben Arous, Tunisie</span></div></footer>
+
+<script>
+{
+const S={
+  26:{cap:"Le même circuit, deux métiers. En 2026, c'est une pipeline : le code est construit, contrôlé, déployé, puis surveillé avant de repartir.",lh:"Côté build et contrôle",lc:"Côté production",st:[["Build","Kaniko, Jenkins"],["Scan","Trivy, Gitleaks, ZAP"],["Deploy","ArgoCD, Kustomize"],["Monitor","Prometheus, Grafana"]]},
+  18:{cap:"Le même circuit, deux métiers. En 2018, c'est un circuit frigorifique : le fluide est comprimé, refroidi, détendu, puis absorbe la chaleur avant de repartir.",lh:"Haute pression, côté chaud",lc:"Basse pression, côté froid",st:[["Compresseur","met le fluide sous pression"],["Condenseur","évacue la chaleur"],["Détendeur","fait chuter la pression"],["Évaporateur","absorbe la chaleur"]]}
+};
+let era=26;
+const s=document.getElementById('loop');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const narrow=W<560,m=narrow?20:Math.max(60,W*.08),top=narrow?58:64,bot=H-(narrow?58:64),l=m+(narrow?30:60),r=W-m-(narrow?30:60);
+  const st=S[era].st,cx=(l+r)/2;
+  const coil=(x1,x2,y,dir)=>{let d='';const n=narrow?4:7,w=(x2-x1)/n,a=narrow?12:16;for(let i=0;i<n;i++){const x=x1+i*w;d+=` Q ${x+w/4} ${y+dir*a} ${x+w/2} ${y} Q ${x+3*w/4} ${y-dir*a} ${x+w} ${y}`;}return d;};
+  const c1=cx-(r-l)*.22,c2=cx+(r-l)*.22;
+  const hotPath=`M ${l} ${bot} L ${l} ${top} L ${c1} ${top}${coil(c1,c2,top,1)} L ${r} ${top} L ${r} ${(top+bot)/2}`;
+  const coldPath=`M ${r} ${(top+bot)/2} L ${r} ${bot} L ${c2} ${bot}${coil(c2,c1,bot,-1).replace(/Q ([\d.]+)/g,(q,x)=>'Q '+x)} L ${l} ${bot}`;
+  const full=hotPath+' '+coldPath.replace(/^M [\d.]+ [\d.]+/,'');
+  const sta=[[l,(top+bot)/2,'start'],[cx,top,'mid'],[r,(top+bot)/2,'end'],[cx,bot,'mid']];
+  const lab=sta.map(([x,y,a],i)=>{
+    const [t,sub]=st[i];
+    let tx=x,ty=y,anc='middle';
+    if(i===0){tx=x+(narrow?16:22);anc='start';}
+    if(i===2){tx=x-(narrow?16:22);anc='end';}
+    if(i===1){ty=y-(narrow?26:30);}
+    if(i===3){ty=y+(narrow?38:42);}
+    const subY=i===1?ty+(narrow?0:0):ty+20;
+    const tY=i===1?ty-18:ty;
+    const sY=i===1?ty+2:ty+20;
+    return `<text x="${tx}" y="${tY}" text-anchor="${anc}" font-size="${narrow?15:17}" font-weight="600" fill="var(--ink)">${t}</text>`+(narrow&&i%2===0?'':`<text x="${tx}" y="${sY}" text-anchor="${anc}" font-size="14" fill="var(--soft)">${sub}</text>`);
+  }).join('');
+  const box=(x,y,w,h,c)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="8" fill="var(--bg)" stroke="${c}" stroke-width="3"/>`;
+  const comp=box(l,(top+bot)/2,narrow?26:34,narrow?40:52,'var(--hot)')+`<circle cx="${l}" cy="${(top+bot)/2}" r="${narrow?6:8}" fill="var(--hot)"/>`;
+  const valve=`<path d="M ${r-12} ${(top+bot)/2-14} L ${r+12} ${(top+bot)/2+14} L ${r+12} ${(top+bot)/2-14} L ${r-12} ${(top+bot)/2+14} Z" fill="var(--bg)" stroke="var(--cold)" stroke-width="3" stroke-linejoin="round"/>`;
+  s.innerHTML=`<path d="${hotPath}" fill="none" stroke="var(--hot)" stroke-width="${narrow?6:8}" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${coldPath}" fill="none" stroke="var(--cold)" stroke-width="${narrow?6:8}" stroke-linecap="round" stroke-linejoin="round"/>
+  ${comp}${valve}${lab}
+  ${reduce?'':`<circle class="tok" r="${narrow?6:7}" fill="var(--ink)" stroke="var(--panel)" stroke-width="3"><animateMotion dur="9s" repeatCount="indefinite" path="${full}"/></circle>`}`;
+};
+const set=e=>{era=e;const d=S[e];document.getElementById('cap').textContent=d.cap;document.getElementById('lh').textContent=d.lh;document.getElementById('lc').textContent=d.lc;document.getElementById('b18').setAttribute('aria-pressed',e===18);document.getElementById('b26').setAttribute('aria-pressed',e===26);draw();};
+document.getElementById('b18').addEventListener('click',()=>set(18));
+document.getElementById('b26').addEventListener('click',()=>set(26));
+const ro=new ResizeObserver(draw);ro.observe(s);
+set(26);
+
+const y0=2018,y1=2027.6,pos=y=>((y-y0)/(y1-y0)*100);
+const seg=[[2018,2021.6,'Technicien froid, Clean Air Technologie','var(--hot)'],[2021.6,y1,'Ingénierie Cloud à ESPRIT','var(--cold)']];
+const tr=document.getElementById('track');
+const rs=()=>{const n=tr.clientWidth<560;tr.innerHTML=seg.map(([a,b,t,c])=>`<div style="width:${pos(b)-pos(a)}%;background:${c}">${n?(c.includes('hot')?'Froid':'Cloud, ESPRIT'):t}</div>`).join('');};
+const ro2=new ResizeObserver(rs);ro2.observe(tr);rs();
+document.getElementById('years').innerHTML=[2018,2020,2022,2024,2026].map(y=>`<span style="left:${Math.max(2,pos(y))}%">${y}</span>`).join('');
+document.getElementById('marks').innerHTML=[[2023.6,'easyTEK'],[2025.55,'ASE'],[2026.6,'Core-Edge']].map(([y,t])=>`<span style="left:${Math.min(94,pos(y))}%">${t}</span>`).join('');
+}
+</script>
+</body>
+</html>
