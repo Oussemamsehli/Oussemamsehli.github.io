@@ -33,11 +33,13 @@ p{margin:0}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
-.logo{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;text-decoration:none;font-size:18px}
+.top .wrap{display:flex;align-items:center;gap:8px 16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{margin-right:auto;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;text-decoration:none;font-size:18px}
 .nav{display:flex;gap:6px;flex-wrap:wrap}
 .nav a{text-decoration:none;color:var(--soft);padding:10px 12px;border-radius:8px;font-size:15px}
 .nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--panel)}
+.lang{font:600 15px "IBM Plex Sans",sans-serif;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;min-height:42px;cursor:pointer}
+.lang:hover{border-color:var(--cold)}
 :focus-visible{outline:3px solid var(--cold);outline-offset:2px}
 .hero{padding-bottom:24px}
 .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
@@ -104,7 +106,7 @@ li::marker{color:var(--cold)}
 footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.intro,.feature,.two{grid-template-columns:minmax(0,1fr)}.jobs{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.nav a{padding:10px 8px;font-size:14px}.track div{font-size:13px;padding:0 10px}.marks{height:58px}.marks span:nth-child(even){padding-top:34px}.marks span:nth-child(even)::before{height:31px}}
+@media(max-width:600px){.nav{order:3;width:100%}.lang{order:2}.nav a{padding:10px 8px;font-size:14px}.track div{font-size:13px;padding:0 10px}.marks{height:58px}.marks span:nth-child(even){padding-top:34px}.marks span:nth-child(even)::before{height:31px}}
 @media(prefers-reduced-motion:reduce){.tok{display:none}}
 </style>
 </head>
@@ -114,6 +116,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <nav class="nav" aria-label="Sections">
     <a href="#parcours">Parcours</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#contact">Contact</a>
   </nav>
+  <button type="button" class="lang" id="lang" lang="en" aria-label="Switch to English">EN</button>
 </div></header>
 
 <main id="top">
@@ -267,33 +270,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <script>
 {
-const S={
+const EN={"Parcours": "Background", "Projets": "Projects", "Compétences": "Skills", "Contact": "Contact", "<strong>Étudiant ingénieur Cloud &amp; DevSecOps</strong> en dernière année à ESPRIT. Je sécurise et j'automatise des infrastructures : Kubernetes, GitOps, pipelines CI/CD. Avant ça, pendant trois ans, j'entretenais des installations frigorifiques.": "<strong>Cloud &amp; DevSecOps engineering student</strong> in my final year at ESPRIT. I secure and automate infrastructure: Kubernetes, GitOps, CI/CD pipelines. Before that, I spent three years maintaining refrigeration systems.", "Voir mon CV": "View my CV", "2018 : le froid": "2018: refrigeration", "2026 : le cloud": "2026: cloud", "Du terrain au cluster": "From the field to the cluster", "Juillet – septembre 2026": "July – September 2026", "Stagiaire ingénieur DevSecOps": "DevSecOps Engineering Intern", "Trivy et Gitleaks intégrés à la CI GitLab de 7 dépôts": "Trivy and Gitleaks integrated into GitLab CI across 7 repositories", "Scans DAST OWASP ZAP sur 4 services sur Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)": "OWASP ZAP DAST scans on 4 services running on Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)", "Audit de 12 000+ commits d'un dépôt GitOps, tri automatisé en Python": "Audit of 12,000+ commits in a GitOps repository, with automated Python triage", "fail2ban en préproduction, dashboard CI/CD Prometheus et Grafana, documentation de passation": "fail2ban in pre-production, CI/CD dashboard with Prometheus and Grafana, handover documentation", "Juillet – août 2025": "July – August 2025", "Stagiaire développement logiciel, R&amp;D": "Software Development Intern, R&amp;D", "BadgeFlow, gestion des visiteurs par badges RFID : API Spring Boot avec JWT, dashboard Angular Material, exports PDF et Excel": "BadgeFlow, RFID visitor management: Spring Boot API with JWT, Angular Material dashboard, PDF and Excel exports", "Livré en 4 releases Scrum": "Delivered in 4 Scrum releases", "Juillet – septembre 2023": "July – September 2023", "Stagiaire développement logiciel": "Software Development Intern", "Application de pointage des employés par badge RFID (Spring Boot, Angular)": "RFID employee time-tracking application (Spring Boot, Angular)", "Technicien climatisation et froid": "HVAC &amp; Refrigeration Technician", "Clean Air Technologie, Tunisie": "Clean Air Technologie, Tunisia", "Installation, mise en service et maintenance de systèmes CVC et frigorifiques chez les clients": "Installation, commissioning and maintenance of HVAC and refrigeration systems on client sites", "Une plateforme IoT qui suit en temps réel la consommation des installations de climatisation. Mon ancien métier et le nouveau dans un même projet : un git push construit, publie et déploie toute la stack.": "An IoT platform that tracks the energy use of air-conditioning systems in real time. My old trade and my new one in a single project: one git push builds, ships and deploys the whole stack.", "<a class=\"lnk\" href=\"https://github.com/Oussemamsehli/energysense\">Voir le code sur GitHub</a>": "<a class=\"lnk\" href=\"https://github.com/Oussemamsehli/energysense\">See the code on GitHub</a>", "Plateforme freelance (projet intégré de 4e année, en équipe) : microservices Spring Boot, front et back-office Angular, service ML en Flask, sur un cluster Kubernetes hybride de 3 nœuds, OpenStack et Azure.": "Freelance platform (4th-year team project): Spring Boot microservices, Angular front office and back office, Flask ML service, on a 3-node hybrid Kubernetes cluster across OpenStack and Azure.", "Chef d'un groupe de 6 pour répondre à l'appel d'offres d'un groupe de santé : 15 serveurs en 3 baies, 904 To, 37 kW, PUE visé de 1,7, disponibilité de 99,98 %, coûts sur 5 ans et choix entre construire et louer.": "Led a team of 6 answering a healthcare group's tender: 15 servers in 3 racks, 904 TB, 37 kW, target PUE of 1.7, 99.98% availability, 5-year costs and a build-versus-colocate decision.", "Gestion des visiteurs par badges RFID, développée en stage chez ASE : cycle de vie des badges, historique des visites, scan simulé, tableau de bord.": "RFID visitor management built during my internship at ASE: badge lifecycle, visit history, simulated scanning, dashboard.", "Prédiction des matchs de Coupe du monde à partir du classement Elo, de la forme récente et des confrontations directes, avec un modèle Random Forest servi par Flask.": "World Cup match prediction from Elo ratings, recent form and head-to-head records, with a Random Forest model served by Flask.", "Ce que je sais faire": "What I can do", "Sécurité des pipelines": "Pipeline security", "Conteneurs et GitOps": "Containers and GitOps", "Cloud et supervision": "Cloud and monitoring", "Développement et systèmes": "Development and systems", "Java et Spring Boot, Angular, Python, Bash, Linux, réseaux": "Java and Spring Boot, Angular, Python, Bash, Linux, networking", "Amazon Web Services, octobre 2026": "Amazon Web Services, October 2026", "Aviatrix, août 2025, valide jusqu'en 2028": "Aviatrix, August 2025, valid until 2028", "Cisco Networking Academy, juillet 2025, module du parcours CCNA": "Cisco Networking Academy, July 2025, a module of the CCNA track", "En préparation : Certified Kubernetes Administrator (CKA), avril 2027.": "In preparation: Certified Kubernetes Administrator (CKA), April 2027.", "Formation et langues": "Education and languages", "Diplôme d'ingénieur, Cloud Computing (option ArcTIC)": "Engineering degree, Cloud Computing (ArcTIC track)", "ESPRIT, Tunis, 2021 – 2027. 4e année validée avec encouragements.": "ESPRIT, Tunis, 2021 – 2027. 4th year passed with honours.", "Projet de fin d'études": "Final-year project", "Monitoring d'infrastructure assisté par l'IA, de janvier à mai 2027": "AI-assisted infrastructure monitoring, January to May 2027", "Langues": "Languages", "Arabe (natif), français (courant), anglais (B2), allemand (B1)": "Arabic (native), French (fluent), English (B2), German (B1)", "Travaillons ensemble": "Let's work together", "Je cherche un poste Cloud, DevOps ou DevSecOps à la fin de mon PFE, en 2027. Le plus simple est de m'écrire.": "I am looking for a Cloud, DevOps or DevSecOps role after my final-year project, in 2027. The easiest way is to email me.", "Ben Arous, Tunisie": "Ben Arous, Tunisia"};
+const S={fr:{
   26:{cap:"Le même circuit, deux métiers. En 2026, c'est une pipeline : le code est construit, contrôlé, déployé, puis surveillé avant de repartir.",lh:"Côté build et contrôle",lc:"Côté production",st:[["Build","Kaniko, Jenkins"],["Scan","Trivy, Gitleaks, ZAP"],["Deploy","ArgoCD, Kustomize"],["Monitor","Prometheus, Grafana"]]},
   18:{cap:"Le même circuit, deux métiers. En 2018, c'est un circuit frigorifique : le fluide est comprimé, refroidi, détendu, puis absorbe la chaleur avant de repartir.",lh:"Haute pression, côté chaud",lc:"Basse pression, côté froid",st:[["Compresseur","met le fluide sous pression"],["Condenseur","évacue la chaleur"],["Détendeur","fait chuter la pression"],["Évaporateur","absorbe la chaleur"]]}
-};
-let era=26;
+},en:{
+  26:{cap:"One loop, two trades. In 2026 it is a pipeline: code is built, checked, deployed, then monitored before it goes round again.",lh:"Build and checks side",lc:"Production side",st:[["Build","Kaniko, Jenkins"],["Scan","Trivy, Gitleaks, ZAP"],["Deploy","ArgoCD, Kustomize"],["Monitor","Prometheus, Grafana"]]},
+  18:{cap:"One loop, two trades. In 2018 it is a refrigeration circuit: the refrigerant is compressed, cooled, expanded, then absorbs heat before it goes round again.",lh:"High pressure, hot side",lc:"Low pressure, cold side",st:[["Compressor","pressurises the refrigerant"],["Condenser","rejects the heat"],["Expansion valve","drops the pressure"],["Evaporator","absorbs the heat"]]}
+}};
+const SEG={fr:['Technicien froid, Clean Air Technologie','Ingénierie Cloud à ESPRIT','Froid','Cloud, ESPRIT'],en:['HVAC technician, Clean Air Technologie','Cloud engineering at ESPRIT','HVAC','Cloud, ESPRIT']};
+let L='fr',era=26;
+try{L=localStorage.getItem('lang')||((navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en');}catch(e){L=(navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en';}
 const s=document.getElementById('loop');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const draw=()=>{
   const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
   const narrow=W<560,m=narrow?20:Math.max(60,W*.08),top=narrow?58:64,bot=H-(narrow?58:64),l=m+(narrow?30:60),r=W-m-(narrow?30:60);
-  const st=S[era].st,cx=(l+r)/2;
+  const st=S[L][era].st,cx=(l+r)/2;
   const coil=(x1,x2,y,dir)=>{let d='';const n=narrow?4:7,w=(x2-x1)/n,a=narrow?12:16;for(let i=0;i<n;i++){const x=x1+i*w;d+=` Q ${x+w/4} ${y+dir*a} ${x+w/2} ${y} Q ${x+3*w/4} ${y-dir*a} ${x+w} ${y}`;}return d;};
   const c1=cx-(r-l)*.22,c2=cx+(r-l)*.22;
   const hotPath=`M ${l} ${bot} L ${l} ${top} L ${c1} ${top}${coil(c1,c2,top,1)} L ${r} ${top} L ${r} ${(top+bot)/2}`;
-  const coldPath=`M ${r} ${(top+bot)/2} L ${r} ${bot} L ${c2} ${bot}${coil(c2,c1,bot,-1).replace(/Q ([\d.]+)/g,(q,x)=>'Q '+x)} L ${l} ${bot}`;
+  const coldPath=`M ${r} ${(top+bot)/2} L ${r} ${bot} L ${c2} ${bot}${coil(c2,c1,bot,-1)} L ${l} ${bot}`;
   const full=hotPath+' '+coldPath.replace(/^M [\d.]+ [\d.]+/,'');
-  const sta=[[l,(top+bot)/2,'start'],[cx,top,'mid'],[r,(top+bot)/2,'end'],[cx,bot,'mid']];
-  const lab=sta.map(([x,y,a],i)=>{
+  const sta=[[l,(top+bot)/2],[cx,top],[r,(top+bot)/2],[cx,bot]];
+  const lab=sta.map(([x,y],i)=>{
     const [t,sub]=st[i];
     let tx=x,ty=y,anc='middle';
     if(i===0){tx=x+(narrow?16:22);anc='start';}
     if(i===2){tx=x-(narrow?16:22);anc='end';}
     if(i===1){ty=y-(narrow?26:30);}
     if(i===3){ty=y+(narrow?38:42);}
-    const subY=i===1?ty+(narrow?0:0):ty+20;
-    const tY=i===1?ty-18:ty;
-    const sY=i===1?ty+2:ty+20;
+    const tY=i===1?ty-18:ty,sY=i===1?ty+2:ty+20;
     return `<text x="${tx}" y="${tY}" text-anchor="${anc}" font-size="${narrow?15:17}" font-weight="600" fill="var(--ink)">${t}</text>`+(narrow&&i%2===0?'':`<text x="${tx}" y="${sY}" text-anchor="${anc}" font-size="14" fill="var(--soft)">${sub}</text>`);
   }).join('');
   const box=(x,y,w,h,c)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="8" fill="var(--bg)" stroke="${c}" stroke-width="3"/>`;
@@ -304,19 +311,33 @@ const draw=()=>{
   ${comp}${valve}${lab}
   ${reduce?'':`<circle class="tok" r="${narrow?6:7}" fill="var(--ink)" stroke="var(--panel)" stroke-width="3"><animateMotion dur="9s" repeatCount="indefinite" path="${full}"/></circle>`}`;
 };
-const set=e=>{era=e;const d=S[e];document.getElementById('cap').textContent=d.cap;document.getElementById('lh').textContent=d.lh;document.getElementById('lc').textContent=d.lc;document.getElementById('b18').setAttribute('aria-pressed',e===18);document.getElementById('b26').setAttribute('aria-pressed',e===26);draw();};
+const caps=()=>{const d=S[L][era];document.getElementById('cap').textContent=d.cap;document.getElementById('lh').textContent=d.lh;document.getElementById('lc').textContent=d.lc;document.getElementById('b18').setAttribute('aria-pressed',era===18);document.getElementById('b26').setAttribute('aria-pressed',era===26);};
+const set=e=>{era=e;caps();draw();};
 document.getElementById('b18').addEventListener('click',()=>set(18));
 document.getElementById('b26').addEventListener('click',()=>set(26));
 const ro=new ResizeObserver(draw);ro.observe(s);
-set(26);
 
 const y0=2018,y1=2027.6,pos=y=>((y-y0)/(y1-y0)*100);
-const seg=[[2018,2021.6,'Technicien froid, Clean Air Technologie','var(--hot)'],[2021.6,y1,'Ingénierie Cloud à ESPRIT','var(--cold)']];
 const tr=document.getElementById('track');
-const rs=()=>{const n=tr.clientWidth<560;tr.innerHTML=seg.map(([a,b,t,c])=>`<div style="width:${pos(b)-pos(a)}%;background:${c}">${n?(c.includes('hot')?'Froid':'Cloud, ESPRIT'):t}</div>`).join('');};
-const ro2=new ResizeObserver(rs);ro2.observe(tr);rs();
+const rs=()=>{const n=tr.clientWidth<560,g=SEG[L];tr.innerHTML=`<div style="width:${pos(2021.6)-pos(2018)}%;background:var(--hot)">${n?g[2]:g[0]}</div><div style="width:${pos(y1)-pos(2021.6)}%;background:var(--cold)">${n?g[3]:g[1]}</div>`;};
+const ro2=new ResizeObserver(rs);ro2.observe(tr);
 document.getElementById('years').innerHTML=[2018,2020,2022,2024,2026].map(y=>`<span style="left:${Math.max(2,pos(y))}%">${y}</span>`).join('');
 document.getElementById('marks').innerHTML=[[2023.6,'easyTEK'],[2025.55,'ASE'],[2026.6,'Core-Edge']].map(([y,t])=>`<span style="left:${Math.min(94,pos(y))}%">${t}</span>`).join('');
+
+const els=[...document.querySelectorAll('nav a, h2, h3, p:not(#cap), li, a.btn, .when, .org, .cert b, .cert span, footer span, .switch button')];
+els.forEach(e=>{e.dataset.fr=e.innerHTML.trim();});
+const meta={fr:["Oussema Msehli","Oussema Msehli, étudiant ingénieur Cloud & DevSecOps à ESPRIT. Kubernetes, GitOps, sécurité CI/CD, Terraform. Ancien technicien en froid et climatisation."],en:["Oussema Msehli","Oussema Msehli, Cloud & DevSecOps engineering student at ESPRIT. Kubernetes, GitOps, CI/CD security, Terraform. Former HVAC and refrigeration technician."]};
+const lb=document.getElementById('lang');
+const apply=()=>{
+  document.documentElement.lang=L;
+  els.forEach(e=>{const f=e.dataset.fr;e.innerHTML=L==='en'&&EN[f]?EN[f]:f;});
+  document.querySelector('meta[name=description]').setAttribute('content',meta[L][1]);
+  lb.textContent=L==='fr'?'EN':'FR';lb.setAttribute('aria-label',L==='fr'?'Switch to English':'Passer en français');
+  lb.setAttribute('lang',L==='fr'?'en':'fr');
+  caps();rs();draw();
+};
+lb.addEventListener('click',()=>{L=L==='fr'?'en':'fr';try{localStorage.setItem('lang',L);}catch(e){}apply();});
+apply();
 }
 </script>
 </body>
