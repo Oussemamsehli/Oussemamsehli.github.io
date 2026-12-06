@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Source of og.png (1200x627, the LinkedIn / Open Graph preview). Regenerate with:
+     firefox --headless -profile "$(mktemp -d)" --window-size=1200,627 --screenshot og.png file://$PWD/og-card.html -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=IBM+Plex+Sans:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:627px;overflow:hidden}
+body{background:#0c1622;color:#e6eef7;font:22px/1.45 "IBM Plex Sans",sans-serif;position:relative}
+.wrap{position:absolute;inset:0;padding:64px 72px;display:grid;grid-template-columns:1fr 470px;gap:56px;align-items:center}
+.kick{font:600 18px "IBM Plex Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e08a55;margin-bottom:18px}
+h1{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:72px;line-height:1;letter-spacing:-.025em}
+.sub{color:#a9bccf;margin-top:22px;font-size:24px;max-width:15em}
+.url{position:absolute;left:72px;bottom:52px;font:600 21px "IBM Plex Sans",sans-serif;color:#e6eef7;border-bottom:3px solid #e08a55;padding-bottom:4px}
+.chat{background:#122236;border:1px solid #22364c;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.msg{padding:14px 18px;border-radius:14px;font-size:20px;line-height:1.4;max-width:92%}
+.u{align-self:flex-end;background:#e6eef7;color:#0f2a44;font-weight:500}
+.b{align-self:flex-start;background:#0c1622;border:1px solid #22364c}
+.input{margin-top:6px;display:flex;gap:10px}
+.input span{flex:1;border:1.5px solid #22364c;border-radius:10px;padding:10px 14px;color:#6f8aa5;font-size:17px}
+.input b{background:#5aa2f0;color:#0c1622;border-radius:10px;padding:10px 16px;font-size:17px}
+.line{position:absolute;left:0;right:0;height:8px;bottom:0;background:linear-gradient(90deg,#e08a55 0 45%,#5aa2f0 45% 100%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <p class="kick">Ask Oussema</p>
+    <h1>Ask my CV anything.</h1>
+    <p class="sub">An AI assistant for recruiters, built and secured by a junior DevSecOps &amp; Cloud engineer.</p>
+  </div>
+  <div class="chat" aria-hidden="true">
+    <div class="msg u">Does he hold the CKA?</div>
+    <div class="msg b">Not yet: it is in preparation, target April 2027.</div>
+    <div class="msg u">Kubernetes in production?</div>
+    <div class="msg b">Yes, at Core-Edge, on Scaleway Kapsule with ArgoCD.</div>
+    <div class="input"><span>Ask a question…</span><b>Send</b></div>
+  </div>
+</div>
+<p class="url">oussemamsehli.github.io</p>
+<div class="line"></div>
+</body>
+</html>
