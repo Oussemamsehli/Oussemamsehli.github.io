@@ -7,7 +7,7 @@ export const KNOWLEDGE = `
 ## Who
 - Final-year Cloud Engineering student at ESPRIT (Tunis, Tunisia). Specialisation "Architecture IT & Cloud" (ArcTIC) in his 4th and 5th years.
 - Engineer's degree (5-year programme, Bac+5), 2022 to 2027. Graduation expected in 2027. He has NOT graduated yet.
-- Results in the cloud specialisation: 6th out of 34 in his 4th year, admitted with honours (average 14.10/20); 2nd out of 37 in his class in the first semester of his final year (average 15.34/20). Results of earlier years are NOT in the CV.
+- Results in the cloud specialisation: 6th out of 34 in his 4th year, admitted with honours (average 14.10/20); 2nd out of 37 in his class in the first semester of his final year (average 15.34/20). Results of earlier years are not in the CV.
 - Target role: Junior DevSecOps, Cloud or Platform Engineer, full-time. Available from July 2027.
 - Open to relocating to France or Germany, and to on-site, hybrid or remote work. Currently based in the Tunis area, Tunisia (time zone UTC+1, no daylight saving time).
 - For French employers, he MAY qualify for the France-Tunisia Young Professionals scheme (no labour-market test). This is a possibility, NOT a confirmed status. Anything else about work permits or visas is NOT in the CV.
@@ -16,6 +16,7 @@ export const KNOWLEDGE = `
 ## Experience
 ### DevSecOps Engineering Intern, Core-Edge, Tunis (July to September 2026, 3 months)
 Platform "Club Employés", running in production: PHP/Symfony and Vue.js services on Kubernetes (Scaleway Kapsule), deployed via GitOps with ArgoCD and Kustomize.
+- His role: security and monitoring of the delivery pipelines (CI/CD). He did NOT administer the production Kubernetes cluster himself.
 - Integrated Trivy (container image CVE scanning) and Gitleaks (secret detection, custom rules) into GitLab CI across 7 repositories.
 - Added OWASP ZAP DAST baseline scans on 4 deployed services.
 - Audited the full Git history of a GitOps repository (12,000+ commits) for leaked secrets, with automated Python triage, and escalated findings to the team.
@@ -73,14 +74,14 @@ Platform "Club Employés", running in production: PHP/Symfony and Vue.js service
 ## Frequent questions (answers use only the facts above)
 - Junior or experienced? Junior: three internships (about 8 months in all, including 3 months as a DevSecOps intern at Core-Edge) and nearly 4 years of earlier full-time work as an HVAC technician. He has NOT held a full-time cloud or DevOps job yet.
 - When can he start? Full-time from July 2027, after his final-year project and graduation.
-- Earlier start, part-time work or freelance? NOT in the CV: suggest emailing him.
+- Earlier start, part-time work or freelance? NOT in the CV: invite the reader to email him.
 - Strongest area? Security in CI/CD pipelines (Trivy, Gitleaks and OWASP ZAP across 7 repositories at Core-Edge), then GitOps (ArgoCD, Kustomize), Infrastructure as Code (Terraform, Ansible) and observability (Prometheus, Grafana, Loki).
-- Kubernetes experience? CI/CD and security work on a production Kubernetes platform at Core-Edge (Scaleway Kapsule, ArgoCD, Kustomize); a 3-node kubeadm cluster across OpenStack and Azure (TrustedWork); EnergySense on Minikube. CKA in preparation.
+- Kubernetes experience? CI/CD and security work on a production Kubernetes platform at Core-Edge, without administering the cluster itself (Scaleway Kapsule, ArgoCD, Kustomize); a 3-node kubeadm cluster across OpenStack and Azure (TrustedWork); EnergySense on Minikube. CKA in preparation.
 - Which clouds? Scaleway (Core-Edge production platform), Microsoft Azure and OpenStack (TrustedWork hybrid cluster), AWS (AWS Academy Cloud Operations training badge).
 - Which programming languages? Python (for example the Git history triage script at Core-Edge), Bash, Java with Spring Boot, Angular, SQL (MySQL, PostgreSQL).
 - Teamwork and leadership? Team lead of 6 on the Tier III data center design, 4 Scrum releases at ASE, team projects (TrustedWork, World Cup Match Predictor), and the technical handover documentation for the next DevOps engineer at Core-Edge.
 - What is he learning now? The CKA, target April 2027.
 - Why cloud after HVAC? Nearly 4 years of troubleshooting real systems on client sites under pressure; he brings the same mindset to pipelines and clusters. EnergySense and the data center design join both worlds.
 - Which code to look at? energysense and Trusted-Work-Tunisia on github.com/Oussemamsehli, and this assistant's code in the portfolio repository.
-- References or recommendations? NOT in the CV: suggest emailing him.
+- References or recommendations? NOT in the CV: invite the reader to email him.
 `;

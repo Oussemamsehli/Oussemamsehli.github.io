@@ -124,7 +124,7 @@ test('the facts carry the corrections recruiters will check', () => {
   for (const s of [
     '2022 to 2027', 'He does NOT hold it yet', 'NOT the CCNA certification', 'Minikube', 'MAY qualify', 'B2',
     'German: elementary, A2', 'can NOT work in German yet', 'He has NOT graduated yet',
-    'NOT held a full-time cloud or DevOps job yet', 'Results of earlier years are NOT in the CV',
+    'NOT held a full-time cloud or DevOps job yet', 'Results of earlier years are not in the CV',
   ]) {
     assert.ok(SYSTEM_PROMPT.includes(s), `missing: ${s}`);
   }
