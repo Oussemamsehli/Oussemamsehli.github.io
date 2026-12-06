@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Oussema: posez vos questions à mon CV</title>
+<meta name="description" content="Un assistant IA qui répond aux questions des recruteurs à partir du CV d'Oussema Msehli, étudiant ingénieur Cloud &amp; DevSecOps.">
+<meta property="og:title" content="Ask Oussema: an AI assistant that answers from my CV">
+<meta property="og:description" content="Recruiters: rather than reading everything, ask. DevSecOps experience, Kubernetes, certifications, availability.">
+<meta property="og:url" content="https://oussemamsehli.github.io/ask/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://oussemamsehli.github.io/og/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Ask Oussema: ask my CV anything">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://oussemamsehli.github.io/ask/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* A page of its own for the assistant: the same dark ground, copper and cold blue as og/og.png,
+   so the LinkedIn thumbnail and the page it opens look like one thing. */
+:root{color-scheme:dark;--bg:#0c1622;--ink:#e6eef7;--soft:#a9bccf;--line:#22364c;--panel:#122236;--hot:#e08a55;--cold:#5aa2f0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16.5px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--hot) 0 45%,var(--cold) 45% 100%)}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+.back{text-decoration:none;color:var(--soft);font-weight:500;padding:8px 10px;margin-left:-10px;border-radius:8px}
+.back:hover{color:var(--ink);background:var(--panel)}
+.lang{font:600 15px "IBM Plex Sans",sans-serif;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;min-height:42px;cursor:pointer}
+.lang:hover{border-color:var(--cold)}
+main{flex:1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:start;padding-block:clamp(16px,4vw,48px) 40px}
+.kick{font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);margin-bottom:14px}
+h1{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(36px,5.4vw,64px);line-height:1;letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance}
+.sub{color:var(--soft);font-size:clamp(17px,1.5vw,19px);max-width:26em}
+.how{margin-top:32px;border-top:1px solid var(--line);padding-top:18px}
+.how h2{font:600 14px "IBM Plex Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
+.how ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.how li{display:flex;gap:10px}
+.how li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:2px;background:var(--cold)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);font-weight:600;text-decoration:none;font-size:15px;color:var(--ink);background:none}
+.btn:hover{border-color:var(--cold)}
+.btn.main{background:var(--cold);border-color:var(--cold);color:var(--bg);font-family:inherit;cursor:pointer}
+.btn.main:hover{background:var(--ink);border-color:var(--ink)}
+.btn.main:disabled{opacity:.55;cursor:wait}
+.chat{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,2vw,22px);display:flex;flex-direction:column;gap:14px;height:min(640px,calc(100dvh - 140px));min-height:440px}
+.log{flex:1;display:flex;flex-direction:column;gap:10px;overflow-y:auto;padding-right:4px}
+.msg{padding:11px 15px;border-radius:14px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--ink);color:var(--bg);font-weight:500}
+.msg.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.msg.wait,.msg.err{color:var(--soft);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 14.5px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;text-align:left}
+.chips button:hover{border-color:var(--cold)}
+form{display:flex;gap:8px}
+input{flex:1;font:16px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:0 14px;min-height:48px}
+input:focus{border-color:var(--cold);outline:none}
+.note{font-size:13.5px;color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:860px){main{display:flex;flex-direction:column;gap:0}main>section:first-child{display:contents}.chat{margin-top:22px}.links{order:1;margin-top:18px}.how{display:none}.chat{height:auto;min-height:0}.log{min-height:180px;max-height:52dvh}h1{font-size:clamp(32px,9vw,44px)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back" href="../" id="back">← Oussema Msehli</a>
+  <button type="button" class="lang" id="lang" lang="en" aria-label="Switch to English">EN</button>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <p class="kick">Ask Oussema</p>
+    <h1 id="h1">Posez vos questions à mon CV.</h1>
+    <p class="sub" id="sub">Recruteur ? Plutôt que de tout lire, demandez. Un assistant IA répond à partir de mon CV uniquement, et dit quand il ne sait pas.</p>
+    <div class="how">
+      <h2 id="howh">Sous le capot</h2>
+      <ul id="howl"></ul>
+    </div>
+    <div class="links">
+      <a class="btn" href="../cv.html" id="lcv">Voir mon CV</a>
+      <a class="btn" href="../" id="lsite">Portfolio</a>
+      <a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a>
+    </div>
+  </section>
+
+  <section class="chat" aria-labelledby="h1">
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form id="form">
+      <label class="sr" for="q" id="lbl">Votre question</label>
+      <input id="q" maxlength="500" autocomplete="off">
+      <button class="btn main" type="submit" id="send">Envoyer</button>
+    </form>
+    <p class="note" id="note"></p>
+  </section>
+</main>
+
+<script>
+const API='https://ask-oussema.oussema.workers.dev';
+const T={fr:{title:'Ask Oussema: posez vos questions à mon CV',h1:'Posez vos questions à mon CV.',sub:"Recruteur ? Plutôt que de tout lire, demandez. Un assistant IA répond à partir de mon CV uniquement, et dit quand il ne sait pas.",howh:'Sous le capot',how:['Cloudflare Workers AI, modèle Llama 3.3 70B','Faits du CV côté serveur, avec ce que je n\'ai PAS (ex. : la CKA)','Limite de requêtes par IP, entrées plafonnées, aucune question enregistrée','Tests et scan de secrets (Gitleaks) dans GitHub Actions'],cv:'Voir mon CV',back:'← Oussema Msehli',hello:"Bonjour ! Je réponds aux questions sur le parcours d'Oussema : expérience DevSecOps, Kubernetes, certifications, disponibilité. Que voulez-vous savoir ?",chips:["A-t-il de l'expérience en sécurité CI/CD ?","Est-il disponible pour un poste en France ?","A-t-il la certification CKA ?","Qu'a-t-il fait avec Kubernetes ?"],ph:'Ex. : A-t-il déjà utilisé ArgoCD ?',lbl:'Votre question',send:'Envoyer',note:"Assistant IA, il peut se tromper : il répond uniquement à partir de mon CV. Contact direct : oussema.msehli@esprit.tn",wait:'Je cherche dans le CV…',err:{rate_limited:'Trop de questions à la suite : réessayez dans une minute.',unavailable:"L'assistant est indisponible pour le moment. Écrivez-moi : oussema.msehli@esprit.tn",def:'Une erreur est survenue. Écrivez-moi : oussema.msehli@esprit.tn'}},
+en:{title:'Ask Oussema: ask my CV anything',h1:'Ask my CV anything.',sub:'Recruiter? Rather than reading everything, just ask. An AI assistant answers from my CV only, and says when it does not know.',howh:'Under the hood',how:['Cloudflare Workers AI, Llama 3.3 70B model','CV facts kept server-side, including what I do NOT have (e.g. the CKA)','Per-IP rate limit, capped inputs, no question is logged','Tests and secret scanning (Gitleaks) in GitHub Actions'],cv:'View my CV',back:'← Oussema Msehli',hello:"Hi! I answer questions about Oussema's background: DevSecOps experience, Kubernetes, certifications, availability. What would you like to know?",chips:['Does he have CI/CD security experience?','Is he available for a role in Germany?','Does he hold the CKA?','What has he done with Kubernetes?'],ph:'E.g. Has he used ArgoCD?',lbl:'Your question',send:'Send',note:'AI assistant, it can make mistakes: it answers from my CV only. Direct contact: oussema.msehli@esprit.tn',wait:'Looking through the CV…',err:{rate_limited:'Too many questions in a row: try again in a minute.',unavailable:'The assistant is unavailable right now. Email me: oussema.msehli@esprit.tn',def:'Something went wrong. Email me: oussema.msehli@esprit.tn'}}};
+const $=id=>document.getElementById(id);
+const pick=()=>{const p=new URLSearchParams(location.search).get('lang');if(p==='fr'||p==='en')return p;try{const s=localStorage.getItem('lang');if(s)return s;}catch(e){}return (navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en';};
+let L=pick(),busy=false,hello=null;const hist=[];
+const msg=(cls,text)=>{const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('log').append(d);$('log').scrollTop=$('log').scrollHeight;return d;};
+const apply=()=>{
+  const t=T[L];document.documentElement.lang=L;document.title=t.title;
+  for(const k of ['h1','sub','howh'])$(k).textContent=t[k];
+  $('howl').replaceChildren(...t.how.map(x=>{const li=document.createElement('li');li.textContent=x;return li;}));
+  $('lcv').textContent=t.cv;$('back').textContent=t.back;
+  $('q').placeholder=t.ph;$('lbl').textContent=t.lbl;$('send').textContent=t.send;$('note').textContent=t.note;
+  $('chips').replaceChildren(...t.chips.map(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',()=>ask(q));return b;}));
+  if(!hist.length){if(hello)hello.textContent=t.hello;else hello=msg('bot',t.hello);}
+  const lb=$('lang');lb.textContent=L==='fr'?'EN':'FR';lb.setAttribute('lang',L==='fr'?'en':'fr');lb.setAttribute('aria-label',L==='fr'?'Switch to English':'Passer en français');
+};
+const ask=async q=>{
+  q=q.trim().slice(0,500);if(!q||busy)return;
+  busy=true;$('send').disabled=true;$('q').value='';
+  msg('user',q);const w=msg('bot wait',T[L].wait);
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,history:hist.slice(-6)}),signal:ctl.signal});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&typeof d.answer==='string'){w.className='msg bot';w.textContent=d.answer;hist.push({role:'user',content:q},{role:'assistant',content:d.answer});}
+    else{w.className='msg bot err';w.textContent=T[L].err[d.error]||T[L].err.def;}
+  }catch(e){w.className='msg bot err';w.textContent=T[L].err.unavailable;}
+  finally{clearTimeout(tm);busy=false;$('send').disabled=false;$('log').scrollTop=$('log').scrollHeight;}
+};
+$('form').addEventListener('submit',e=>{e.preventDefault();ask($('q').value);});
+$('lang').addEventListener('click',()=>{L=L==='fr'?'en':'fr';try{localStorage.setItem('lang',L);}catch(e){}apply();});
+apply();
+</script>
+</body>
+</html>
