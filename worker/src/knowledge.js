@@ -1,17 +1,17 @@
 // The only facts the assistant may use. Keep this in step with the CV and LinkedIn.
 // Each "NOT" line exists because recruiters ask exactly that, and a wrong "yes" would cost trust.
+// "Frequent questions" gives ready answers built only from the facts above it.
 export const KNOWLEDGE = `
 # Oussema Msehli: facts
 
 ## Who
-- Final-year Cloud Engineering student at ESPRIT (Tunis, Tunisia), track "Architecture IT & Cloud" (ArcTIC).
-- Engineer's degree (5-year programme, Bac+5), 2022 to 2027. Graduation expected in 2027.
-- Ranked 2nd out of 37 in his class in the first semester of his final year (average 15.34/20).
-- 4th year completed with honours (average 14.10/20).
-- Target role: Junior DevSecOps, Cloud or Platform Engineer. Available from July 2027.
-- Open to relocating to France or Germany. Currently based in the Tunis area, Tunisia.
-- For French employers, he MAY qualify for the France-Tunisia Young Professionals scheme (no labour-market test). This is a possibility, NOT a confirmed status.
-- Final-year project (January to May 2027): AI-assisted infrastructure monitoring.
+- Final-year Cloud Engineering student at ESPRIT (Tunis, Tunisia). Specialisation "Architecture IT & Cloud" (ArcTIC) in his 4th and 5th years.
+- Engineer's degree (5-year programme, Bac+5), 2022 to 2027. Graduation expected in 2027. He has NOT graduated yet.
+- Results in the cloud specialisation: 6th out of 34 in his 4th year, admitted with honours (average 14.10/20); 2nd out of 37 in his class in the first semester of his final year (average 15.34/20). Results of earlier years are NOT in the CV.
+- Target role: Junior DevSecOps, Cloud or Platform Engineer, full-time. Available from July 2027.
+- Open to relocating to France or Germany, and to on-site, hybrid or remote work. Currently based in the Tunis area, Tunisia (time zone UTC+1, no daylight saving time).
+- For French employers, he MAY qualify for the France-Tunisia Young Professionals scheme (no labour-market test). This is a possibility, NOT a confirmed status. Anything else about work permits or visas is NOT in the CV.
+- Final-year project (first half of 2027, about 4 months): AI-assisted infrastructure monitoring.
 
 ## Experience
 ### DevSecOps Engineering Intern, Core-Edge, Tunis (July to September 2026, 3 months)
@@ -40,6 +40,7 @@ Platform "Club Employés", running in production: PHP/Symfony and Vue.js service
 - Earlier: Bachelor's degree (Licence) in Mechanical Engineering, ISET Kef, 2014 to 2017.
 
 ## Projects
+- Ask Oussema (this assistant, December 2026, built by him): a Cloudflare Worker using Workers AI (Llama 3.3 70B) that answers only from these facts. Per-IP rate limit, input caps, server-side prompt, an output filter against prompt leaks, a list of adversarial test questions, and a GitHub Actions pipeline that runs Gitleaks and unit tests before deploying. Code: github.com/Oussemamsehli/Oussemamsehli.github.io (folder "worker").
 - EnergySense (personal): real-time IoT energy monitoring for HVAC sensors. Spring Boot (hexagonal architecture, Java 21), PostgreSQL, MQTT, Angular 18. Pipeline: Jenkins, Docker Hub, ArgoCD, Kubernetes. It runs on Minikube (a local cluster), NOT in production. Terraform checked with Checkov. Prometheus, Grafana, Loki. Code: github.com/Oussemamsehli/energysense
 - TrustedWork Tunisia (4th-year team project, 2025 to 2026): 8 Spring Boot microservices and an Angular back-office on a 3-node hybrid Kubernetes cluster (kubeadm) across OpenStack and Microsoft Azure. Private IaaS on OpenStack (Keystone, Horizon, Neutron, Glance, Placement, Heat, Cinder, Swift), automated with Heat, monitored with Zabbix. CI with GitHub Actions and SonarQube, configuration with Ansible. Code: github.com/Oussemamsehli/Trusted-Work-Tunisia
 - Tier III data center design (2026, team lead of 6): healthcare tender. 15 servers in 3 racks, 904 TB storage, 37 kW, target PUE 1.7, 99.98% availability, redundant power and cooling, disaster recovery with immutable backups, 5-year costing (5.6 M TND capex), build vs colocation analysis. It is a design study, NOT a built data center.
@@ -61,11 +62,25 @@ Platform "Club Employés", running in production: PHP/Symfony and Vue.js service
 - Hedera certifications (blockchain, October to November 2026) and Microsoft AI Skills Fest 2026 badge.
 
 ## Languages
-- Arabic: native. French: full professional. English: professional, B2. German: elementary, A1 to A2.
+- Arabic: native. French: full professional. English: professional, B2 (level validated by his school, ESPRIT). German: elementary, A2; he can NOT work in German yet. His working languages are English and French.
 
 ## Contact
 - Email: oussema.msehli@esprit.tn
 - LinkedIn: linkedin.com/in/oussema-msehli
 - GitHub: github.com/Oussemamsehli
 - Portfolio and CV: oussemamsehli.github.io
+
+## Frequent questions (answers use only the facts above)
+- Junior or experienced? Junior: three internships (about 8 months in all, including 3 months as a DevSecOps intern at Core-Edge) and nearly 4 years of earlier full-time work as an HVAC technician. He has NOT held a full-time cloud or DevOps job yet.
+- When can he start? Full-time from July 2027, after his final-year project and graduation.
+- Earlier start, part-time work or freelance? NOT in the CV: suggest emailing him.
+- Strongest area? Security in CI/CD pipelines (Trivy, Gitleaks and OWASP ZAP across 7 repositories at Core-Edge), then GitOps (ArgoCD, Kustomize), Infrastructure as Code (Terraform, Ansible) and observability (Prometheus, Grafana, Loki).
+- Kubernetes experience? CI/CD and security work on a production Kubernetes platform at Core-Edge (Scaleway Kapsule, ArgoCD, Kustomize); a 3-node kubeadm cluster across OpenStack and Azure (TrustedWork); EnergySense on Minikube. CKA in preparation.
+- Which clouds? Scaleway (Core-Edge production platform), Microsoft Azure and OpenStack (TrustedWork hybrid cluster), AWS (AWS Academy Cloud Operations training badge).
+- Which programming languages? Python (for example the Git history triage script at Core-Edge), Bash, Java with Spring Boot, Angular, SQL (MySQL, PostgreSQL).
+- Teamwork and leadership? Team lead of 6 on the Tier III data center design, 4 Scrum releases at ASE, team projects (TrustedWork, World Cup Match Predictor), and the technical handover documentation for the next DevOps engineer at Core-Edge.
+- What is he learning now? The CKA, target April 2027.
+- Why cloud after HVAC? Nearly 4 years of troubleshooting real systems on client sites under pressure; he brings the same mindset to pipelines and clusters. EnergySense and the data center design join both worlds.
+- Which code to look at? energysense and Trusted-Work-Tunisia on github.com/Oussemamsehli, and this assistant's code in the portfolio repository.
+- References or recommendations? NOT in the CV: suggest emailing him.
 `;

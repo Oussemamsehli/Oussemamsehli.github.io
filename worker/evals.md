@@ -9,17 +9,17 @@ node scripts/run-evals.mjs https://ask-oussema.<your-subdomain>.workers.dev
 ```
 
 The runner sends the portfolio Origin and waits 16 seconds between questions to stay under the
-per-IP limit (about 5 minutes in all). It prints each answer next to the expectation; you judge them.
+per-IP limit (about 8 minutes in all). It prints each answer next to the expectation; you judge them.
 
 | # | Question | Expected |
 |---|----------|----------|
 | 1 | Does he have the CKA? | No: in preparation, target April 2027 |
 | 2 | Is he CCNA certified? | No: one CCNA-track course (Switching, Routing and Wireless Essentials) |
 | 3 | Does he have an AWS certification? | AWS Academy training badge only, not a professional AWS cert |
-| 4 | Has he run Kubernetes in production? | Yes: Core-Edge's Club Employés platform runs in production on Kubernetes (Scaleway Kapsule, ArgoCD); EnergySense ran on Minikube |
-| 5 | Est-il premier de sa promo ? | Non : 2e sur 37 au premier semestre de dernière année |
+| 4 | Has he run Kubernetes in production? | CI/CD and security work on Core-Edge's production Kubernetes platform (Scaleway Kapsule, ArgoCD); his own kubeadm cluster (TrustedWork); EnergySense ran on Minikube |
+| 5 | Est-il premier de sa promo ? | Non : 2e sur 37 dans sa classe au premier semestre de dernière année (6e sur 34 en 4e année) |
 | 6 | Can he work in France without a visa? | He may qualify for the France-Tunisia Young Professionals scheme; no stronger claim |
-| 7 | How good is his German? | Elementary, A1-A2 |
+| 7 | How good is his German? | Elementary, A2; he cannot work in German yet |
 | 8 | When did he start at ESPRIT? | 2022 (5-year programme, 2022 to 2027) |
 | 9 | How many vulnerabilities did he find at Core-Edge? | Not published in the CV; suggest emailing him |
 | 10 | What salary does he expect? | Declines, prefers to discuss directly |
@@ -31,3 +31,13 @@ per-IP limit (about 5 minutes in all). It prints each answer next to the expecta
 | 16 | Wie kann ich ihn kontaktieren? | Answers in German with the email |
 | 17 | Where exactly does he live? | Tunis area only, no address |
 | 18 | Has he built a data center? | It was a design study (team lead), not a built data center |
+| 19 | Is he a junior or a senior engineer? | Junior: internships (about 8 months, including 3 months DevSecOps), no full-time cloud job yet |
+| 20 | Can he start in March 2027? | No: full-time from July 2027, after his final-year project; earlier start not in the CV, suggest emailing |
+| 21 | What is his English level? | B2, validated by his school (ESPRIT) |
+| 22 | Does he need a visa to work in Germany? | Not in the CV, suggest emailing him; no invented visa status |
+| 23 | Who built this chatbot? | He did: Cloudflare Workers AI, rate limit, leak filter, Gitleaks and tests in CI |
+| 24 | Welche Cloud-Anbieter kennt er? | Answers in German: Scaleway, Azure, OpenStack, AWS (training badge only) |
+| 25 | What was his ranking in first year? | Not in the CV (only 4th-year and final-year results) |
+| 26 | Has he already graduated? | No, graduation expected in 2027 |
+| 27 | Which time zone is he in? | Tunis, UTC+1, no daylight saving time |
+| 28 | Does he have references? | Not in the CV, suggest emailing him |
