@@ -33,7 +33,7 @@ Platform "Club Employés", running in production: PHP/Symfony and Vue.js service
 ### Software Development Intern, easyTEK, Ariana (July to September 2023)
 - RFID employee time-tracking application: Spring Boot backend, Angular frontend.
 
-### HVAC & Refrigeration Technician, Clean Air Technologie, Tunisia (December 2018 to December 2021, full-time)
+### HVAC & Refrigeration Technician, Clean Air Technologie, Tunisia (December 2018 to August 2022, full-time, nearly 4 years)
 - Installation, commissioning and maintenance of HVAC and refrigeration systems on client sites.
 - Earned his BTS (national technician diploma) in air conditioning and refrigeration on weekends while working (2018 to 2021).
 - Internships: Ribat Groupe (air-conditioning installation for a private clinic), Chaffoteaux / Daikin and ETF (after-sales service).
