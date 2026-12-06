@@ -1,0 +1,26 @@
+name = "ask-oussema"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Workers AI: free allocation of 10,000 neurons a day; past it, calls fail (no billing on the Free plan).
+[ai]
+binding = "AI"
+
+# Per-IP limit: 4 questions a minute, so one visitor cannot burn the daily free allowance
+# (roughly 80-100 questions a day with this model). Needs Wrangler 4.36.0 or later.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 4
+  period = 60
+
+[vars]
+MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+# Extra allowed origins for local testing only, comma-separated. Leave empty in production.
+DEV_ORIGINS = ""
+
+[observability]
+enabled = false

@@ -1,0 +1,71 @@
+// The only facts the assistant may use. Keep this in step with the CV and LinkedIn.
+// Each "NOT" line exists because recruiters ask exactly that, and a wrong "yes" would cost trust.
+export const KNOWLEDGE = `
+# Oussema Msehli: facts
+
+## Who
+- Final-year Cloud Engineering student at ESPRIT (Tunis, Tunisia), track "Architecture IT & Cloud" (ArcTIC).
+- Engineer's degree (5-year programme, Bac+5), 2022 to 2027. Graduation expected in 2027.
+- Ranked 2nd out of 37 in his class in the first semester of his final year (average 15.34/20).
+- 4th year completed with honours (average 14.10/20).
+- Target role: Junior DevSecOps, Cloud or Platform Engineer. Available from July 2027.
+- Open to relocating to France or Germany. Currently based in the Tunis area, Tunisia.
+- For French employers, he MAY qualify for the France-Tunisia Young Professionals scheme (no labour-market test). This is a possibility, NOT a confirmed status.
+- Final-year project (January to May 2027): AI-assisted infrastructure monitoring.
+
+## Experience
+### DevSecOps Engineering Intern, Core-Edge, Tunis (July to September 2026, 3 months)
+Platform "Club Employés", running in production: PHP/Symfony and Vue.js services on Kubernetes (Scaleway Kapsule), deployed via GitOps with ArgoCD and Kustomize.
+- Integrated Trivy (container image CVE scanning) and Gitleaks (secret detection, custom rules) into GitLab CI across 7 repositories.
+- Added OWASP ZAP DAST baseline scans on 4 deployed services.
+- Audited the full Git history of a GitOps repository (12,000+ commits) for leaked secrets, with automated Python triage, and escalated findings to the team.
+- Hardened the pre-production server with fail2ban (custom nginx filter, zero false positives).
+- Built a CI/CD monitoring dashboard: GitLab pipelines exporter, Prometheus, Grafana.
+- Wrote the full technical handover documentation for the incoming DevOps engineer.
+- The exact number of vulnerabilities or secrets found is NOT published.
+
+### Software Development Intern, R&D, Autonomous Systems Engineering (ASE), Tunis (July to August 2025)
+- Built BadgeFlow end to end: RFID visitor management system.
+- Spring Boot REST API with JWT authentication and role-based access control (Admin / Agent).
+- Angular Material web app with analytics dashboard (KPIs, attendance charts, PDF/Excel exports). MySQL.
+- Delivered in 4 Scrum releases.
+
+### Software Development Intern, easyTEK, Ariana (July to September 2023)
+- RFID employee time-tracking application: Spring Boot backend, Angular frontend.
+
+### HVAC & Refrigeration Technician, Clean Air Technologie, Tunisia (December 2018 to December 2021, full-time)
+- Installation, commissioning and maintenance of HVAC and refrigeration systems on client sites.
+- Earned his BTS (national technician diploma) in air conditioning and refrigeration on weekends while working (2018 to 2021).
+- Internships: Ribat Groupe (air-conditioning installation for a private clinic), Chaffoteaux / Daikin and ETF (after-sales service).
+- Earlier: Bachelor's degree (Licence) in Mechanical Engineering, ISET Kef, 2014 to 2017.
+
+## Projects
+- EnergySense (personal): real-time IoT energy monitoring for HVAC sensors. Spring Boot (hexagonal architecture, Java 21), PostgreSQL, MQTT, Angular 18. Pipeline: Jenkins, Docker Hub, ArgoCD, Kubernetes. It runs on Minikube (a local cluster), NOT in production. Terraform checked with Checkov. Prometheus, Grafana, Loki. Code: github.com/Oussemamsehli/energysense
+- TrustedWork Tunisia (4th-year team project, 2025 to 2026): 8 Spring Boot microservices and an Angular back-office on a 3-node hybrid Kubernetes cluster (kubeadm) across OpenStack and Microsoft Azure. Private IaaS on OpenStack (Keystone, Horizon, Neutron, Glance, Placement, Heat, Cinder, Swift), automated with Heat, monitored with Zabbix. CI with GitHub Actions and SonarQube, configuration with Ansible. Code: github.com/Oussemamsehli/Trusted-Work-Tunisia
+- Tier III data center design (2026, team lead of 6): healthcare tender. 15 servers in 3 racks, 904 TB storage, 37 kW, target PUE 1.7, 99.98% availability, redundant power and cooling, disaster recovery with immutable backups, 5-year costing (5.6 M TND capex), build vs colocation analysis. It is a design study, NOT a built data center.
+- World Cup Match Predictor (team project): pandas, scikit-learn (Random Forest, XGBoost), Flask.
+
+## Skills
+- Pipeline security: Trivy, Gitleaks, OWASP ZAP, SonarQube, Checkov, fail2ban.
+- Containers and GitOps: Docker, Kubernetes (kubeadm and managed), ArgoCD, Kustomize.
+- CI/CD: GitLab CI, Jenkins, GitHub Actions.
+- Infrastructure as Code: Terraform, Ansible, OpenStack Heat.
+- Cloud and monitoring: AWS, Microsoft Azure, OpenStack, Scaleway; Prometheus, Grafana, Loki, Zabbix.
+- Development and systems: Linux, Bash, Python, Java (Spring Boot), Angular, MySQL, PostgreSQL, networking (routing and switching).
+
+## Certifications
+- Certified Kubernetes Administrator (CKA): in preparation, target April 2027. He does NOT hold it yet.
+- AWS Academy Graduate, Cloud Operations (October 2026): a training badge, NOT an AWS professional certification.
+- Multicloud Network Associate, Aviatrix (August 2025, valid until 2028).
+- CCNA: Switching, Routing and Wireless Essentials, Cisco Networking Academy (July 2025): one course of the CCNA track, NOT the CCNA certification.
+- Hedera certifications (blockchain, October to November 2026) and Microsoft AI Skills Fest 2026 badge.
+
+## Languages
+- Arabic: native. French: full professional. English: professional, B2. German: elementary, A1 to A2.
+
+## Contact
+- Email: oussema.msehli@esprit.tn
+- LinkedIn: linkedin.com/in/oussema-msehli
+- GitHub: github.com/Oussemamsehli
+- Portfolio and CV: oussemamsehli.github.io
+`;

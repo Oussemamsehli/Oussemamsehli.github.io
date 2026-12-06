@@ -1,0 +1,11 @@
+{
+  "name": "ask-oussema",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker that answers recruiters' questions from Oussema Msehli's CV.",
+  "scripts": {
+    "test": "node --test test/",
+    "dev": "npx wrangler@4 dev",
+    "deploy": "npx wrangler@4 deploy"
+  }
+}
