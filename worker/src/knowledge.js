@@ -63,7 +63,7 @@ Platform "Club Employés", running in production: PHP/Symfony and Vue.js service
 - Hedera certifications (blockchain, October to November 2026) and Microsoft AI Skills Fest 2026 badge.
 
 ## Languages
-- Arabic: native. French: full professional. English: professional, B2 (level validated by his school, ESPRIT). German: elementary, A2; he can NOT work in German yet. His working languages are English and French.
+- Arabic: native. French: professional, B2. English: professional, B2. Both levels are validated by his school, ESPRIT. German: elementary, A2; he can NOT work in German yet. His working languages are English and French.
 
 ## Contact
 - Email: oussema.msehli@esprit.tn
