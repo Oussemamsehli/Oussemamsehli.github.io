@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oussema Msehli : statut des services</title>
+<meta name="description" content="Disponibilité en direct du portfolio, de l'assistant Ask Oussema et du jeu, vérifiés toutes les 30 minutes par GitHub Actions.">
+<meta property="og:title" content="Status: Oussema Msehli's services">
+<meta property="og:description" content="Live uptime of my portfolio, AI assistant and game, checked every 30 minutes by GitHub Actions.">
+<meta property="og:url" content="https://oussemamsehli.github.io/status/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://oussemamsehli.github.io/status/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Status page: reads status.json written every 30 min by .github/workflows/status.yml
+   (branch status-data). Same palette as the portfolio, plus green/red for up/down. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1622);--ink:light-dark(#0f2a44,#e6eef7);--soft:light-dark(#4b6077,#a9bccf);--line:light-dark(#d9e2ec,#22364c);--panel:light-dark(#f3f7fb,#122236);--hot:light-dark(#c2622d,#e08a55);--cold:light-dark(#1c6fd1,#5aa2f0);--ok:light-dark(#1f8a55,#56d39a);--warn:light-dark(#b7791f,#e0b155);--bad:light-dark(#c0392b,#ef6b5b);--none:light-dark(#e3e9f0,#1b2a3b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding-inline:max(4vw,16px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:14px}
+.back{text-decoration:none;color:var(--soft);font-weight:500;padding:8px 10px;margin-left:-10px;border-radius:8px}
+.back:hover{color:var(--ink);background:var(--panel)}
+.lang{font:600 15px "IBM Plex Sans",sans-serif;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;min-height:42px;cursor:pointer}
+.kick{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);margin:18px 0 8px}
+h1{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(28px,4.4vw,44px);letter-spacing:-.02em;line-height:1.05;margin:0 0 10px;display:flex;align-items:center;gap:14px}
+h1 .dot{width:18px;height:18px;flex:none}
+h2{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:22px;margin:36px 0 12px}
+.sub{color:var(--soft);margin:0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--none);flex:none}
+.dot.up{background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent)}
+.dot.down{background:var(--bad);box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 22%,transparent)}
+.svc{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 18px;margin-bottom:12px}
+.svc-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.svc-name{display:flex;align-items:center;gap:10px;font-weight:600}
+.svc-name a{text-decoration:none}
+.svc-name a:hover{text-decoration:underline}
+.svc-desc{color:var(--soft);font-size:14px;margin:2px 0 10px 21px}
+.nums{display:flex;gap:16px;font-size:14px;color:var(--soft)}
+.nums b{color:var(--ink);font-weight:600}
+.bars{display:grid;grid-template-columns:repeat(30,1fr);gap:3px;height:34px}
+.bars i{border-radius:3px;background:var(--none)}
+.bars i.ok{background:var(--ok)}
+.bars i.warn{background:var(--warn)}
+.bars i.bad{background:var(--bad)}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);margin-top:6px}
+.inc{border-left:3px solid var(--bad);padding:6px 0 6px 12px;margin-bottom:10px}
+.inc small{color:var(--soft)}
+.none{color:var(--soft)}
+.how{color:var(--soft);font-size:15px}
+.how li{margin-bottom:6px}
+.how code{font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:40px;padding-block:20px}
+</style>
+<!-- Anonymous visit counts (GoatCounter: no cookies, no personal data). Pinned with SRI. -->
+<script data-goatcounter="https://oussemamsehli.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back" href="../" id="back">← Oussema Msehli</a>
+  <button type="button" class="lang" id="lang" lang="en" aria-label="Switch to English">EN</button>
+</div></header>
+<main class="wrap">
+  <p class="kick" id="kick">Statut des services</p>
+  <h1 id="h1"><span class="dot" id="hdot"></span><span id="htext">Chargement…</span></h1>
+  <p class="sub" id="sub"></p>
+
+  <h2 id="h-svc">Services</h2>
+  <div id="list"></div>
+
+  <h2 id="h-inc">Incidents, 30 derniers jours</h2>
+  <div id="incidents"></div>
+
+  <h2 id="h-how">Comment c'est mesuré</h2>
+  <ul class="how" id="how"></ul>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+(() => {
+const RAW = 'https://raw.githubusercontent.com/Oussemamsehli/Oussemamsehli.github.io/status-data/status.json';
+// A local data file can be used for testing, only on localhost.
+const qp = new URLSearchParams(location.search);
+const DATA = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && qp.get('data')) || RAW;
+const GH = 'https://github.com/Oussemamsehli/Oussemamsehli.github.io/blob/main/';
+const SVC = {
+  site: {url: '../', fr: ['Portfolio', 'Page d\'accueil, parcours et projets'], en: ['Portfolio', 'Home page, background and projects']},
+  cv:   {url: '../cv.html', fr: ['Page CV', 'CV imprimable'], en: ['CV page', 'Printable CV']},
+  ask:  {url: '../ask/', fr: ['Ask Oussema (page)', 'Page de l\'assistant IA'], en: ['Ask Oussema (page)', 'AI assistant page']},
+  play: {url: '../play/', fr: ['Le data center (jeu)', 'Le portfolio en jeu'], en: ['The data center (game)', 'The portfolio as a game']},
+  api:  {url: '../ask/', fr: ['Ask Oussema (API)', 'Cloudflare Worker de l\'assistant IA'], en: ['Ask Oussema (API)', 'The AI assistant\'s Cloudflare Worker']},
+};
+const T = {
+  fr: {title: 'Oussema Msehli : statut des services', kick: 'Statut des services', back: '← Oussema Msehli', loading: 'Chargement…',
+    allUp: 'Tous les services fonctionnent', someDown: n => n > 1 ? `${n} services sont perturbés` : 'Un service est perturbé',
+    noData: 'Première vérification en cours', noDataSub: 'Les premiers résultats arrivent dans moins de 30 minutes.', err: 'Données indisponibles pour le moment',
+    sub: (ago, n) => `Vérifiés toutes les 30 minutes depuis GitHub Actions. Dernière vérification ${ago}, ${n} mesures sur 30 jours.`,
+    ago: m => m < 1 ? 'à l\'instant' : m < 60 ? `il y a ${m} min` : `il y a ${Math.round(m / 60)} h`,
+    hSvc: 'Services', hInc: 'Incidents, 30 derniers jours', hHow: 'Comment c\'est mesuré', uptime: 'disponibilité', resp: 'réponse médiane',
+    d30: 'il y a 30 jours', today: 'aujourd\'hui', up: 'En ligne', down: 'Hors ligne', noInc: 'Aucun incident sur les 30 derniers jours.',
+    incTxt: (name, start, dur, open) => `<b>${name}</b> hors ligne ${open ? 'depuis' : 'le'} ${start}<br><small>${open ? 'en cours' : 'durée environ ' + dur}</small>`,
+    dayTip: (d, p) => p === null ? `${d} : pas de mesure` : `${d} : ${String(p).replace('.', ',')} % de disponibilité`,
+    how: [`Toutes les 30 minutes, un workflow GitHub Actions (<a href="${GH}.github/workflows/status.yml">status.yml</a>) appelle chaque service et mesure son temps de réponse.`,
+      'Un service n\'est compté hors ligne qu\'après deux échecs de suite, à 3 secondes d\'intervalle : une connexion perdue n\'est pas une panne.',
+      'L\'API de l\'assistant est vérifiée par une requête CORS « preflight » : on sait qu\'elle répond, sans appeler le modèle d\'IA ni consommer son quota.',
+      'Les résultats sont gardés 30 jours dans <code>status.json</code>, sur la branche <code>status-data</code>. Le workflow n\'a que le droit d\'écrire dans le dépôt, sans aucun jeton personnel.',
+      `Le code : <a href="${GH}status/check.mjs">status/check.mjs</a>.`],
+    foot: 'Les temps de réponse sont mesurés depuis les serveurs de GitHub (États-Unis), pas depuis votre position.'},
+  en: {title: 'Oussema Msehli: service status', kick: 'Service status', back: '← Oussema Msehli', loading: 'Loading…',
+    allUp: 'All services are operational', someDown: n => n > 1 ? `${n} services are disrupted` : 'One service is disrupted',
+    noData: 'First check in progress', noDataSub: 'The first results arrive within 30 minutes.', err: 'Data unavailable right now',
+    sub: (ago, n) => `Checked every 30 minutes from GitHub Actions. Last check ${ago}, ${n} measurements over 30 days.`,
+    ago: m => m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`,
+    hSvc: 'Services', hInc: 'Incidents, last 30 days', hHow: 'How it is measured', uptime: 'uptime', resp: 'median response',
+    d30: '30 days ago', today: 'today', up: 'Up', down: 'Down', noInc: 'No incidents in the last 30 days.',
+    incTxt: (name, start, dur, open) => `<b>${name}</b> down ${open ? 'since' : 'on'} ${start}<br><small>${open ? 'ongoing' : 'lasted about ' + dur}</small>`,
+    dayTip: (d, p) => p === null ? `${d}: no data` : `${d}: ${p}% uptime`,
+    how: [`Every 30 minutes, a GitHub Actions workflow (<a href="${GH}.github/workflows/status.yml">status.yml</a>) calls each service and measures its response time.`,
+      'A service only counts as down after two failures in a row, 3 seconds apart: one dropped connection is not an outage.',
+      'The assistant\'s API is checked with a CORS preflight request: it proves the API answers without calling the AI model or using its quota.',
+      'Results are kept for 30 days in <code>status.json</code> on the <code>status-data</code> branch. The workflow can only write repository contents, with no personal token.',
+      `The code: <a href="${GH}status/check.mjs">status/check.mjs</a>.`],
+    foot: 'Response times are measured from GitHub\'s servers (United States), not from where you are.'},
+};
+const $ = id => document.getElementById(id);
+const pick = () => { const p = qp.get('lang'); if (p === 'fr' || p === 'en') return p;
+  try { const s = localStorage.getItem('lang'); if (s === 'fr' || s === 'en') return s; } catch (e) {}
+  return (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en'; };
+let L = pick(), data = null, failed = false;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const DAY = 864e5;
+const fmtDate = (t, withTime) => new Date(t).toLocaleString(L === 'fr' ? 'fr-FR' : 'en-GB', withTime ? {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'} : {day: 'numeric', month: 'short'});
+const fmtDur = ms => { const m = Math.max(30, Math.round(ms / 60000)); return m < 90 ? `${m} min` : `${Math.round(m / 60)} h`; };
+const fmtPct = p => p.toLocaleString(L === 'fr' ? 'fr-FR' : 'en-GB', {maximumFractionDigits: p === 100 ? 0 : 2}) + (L === 'fr' ? ' %' : '%');
+const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+
+function render() {
+  const t = T[L]; document.documentElement.lang = L; document.title = t.title;
+  $('kick').textContent = t.kick; $('back').textContent = t.back;
+  $('h-svc').textContent = t.hSvc; $('h-inc').textContent = t.hInc; $('h-how').textContent = t.hHow;
+  $('how').innerHTML = t.how.map(x => `<li>${x}</li>`).join(''); $('foot').textContent = t.foot;
+  const lb = $('lang'); lb.textContent = L === 'fr' ? 'EN' : 'FR'; lb.setAttribute('lang', L === 'fr' ? 'en' : 'fr');
+  lb.setAttribute('aria-label', L === 'fr' ? 'Switch to English' : 'Passer en français');
+
+  const checks = data && Array.isArray(data.checks) ? data.checks : [];
+  if (!data && !failed) { $('htext').textContent = t.loading; return; }
+  if (!checks.length) {
+    $('hdot').className = 'dot'; $('htext').textContent = failed ? t.err : t.noData; $('sub').textContent = failed ? '' : t.noDataSub;
+    $('list').innerHTML = ''; $('incidents').innerHTML = ''; return;
+  }
+  const ids = data.services, now = Date.now(), last = checks[checks.length - 1];
+  const downNow = ids.filter((id, i) => last[1][i] && !last[1][i][0]).length;
+  $('hdot').className = 'dot ' + (downNow ? 'down' : 'up');
+  $('htext').textContent = downNow ? t.someDown(downNow) : t.allUp;
+  $('sub').textContent = t.sub(t.ago(Math.round((now - last[0]) / 60000)), checks.length);
+
+  const today0 = new Date(); today0.setHours(0, 0, 0, 0);
+  const incidents = [];
+  $('list').innerHTML = ids.map((id, i) => {
+    const meta = SVC[id] || {url: '#', fr: [id, ''], en: [id, '']}; const [name, desc] = meta[L];
+    const rows = checks.map(([ts, r]) => [ts, r[i]]).filter(([, r]) => r);
+    const ups = rows.filter(([, r]) => r[0]).length, pct = rows.length ? (100 * ups / rows.length) : null;
+    const med = median(rows.filter(([, r]) => r[0]).map(([, r]) => r[1]));
+    const cur = rows.length ? rows[rows.length - 1][1][0] : null;
+    const bars = Array.from({length: 30}, (_, k) => {
+      const start = today0.getTime() - (29 - k) * DAY, end = start + DAY;
+      const day = rows.filter(([ts]) => ts >= start && ts < end);
+      const p = day.length ? Math.round(1000 * day.filter(([, r]) => r[0]).length / day.length) / 10 : null;
+      const cls = p === null ? '' : p >= 99.5 ? 'ok' : p >= 95 ? 'warn' : 'bad';
+      return `<i class="${cls}" title="${esc(t.dayTip(fmtDate(start), p))}"></i>`;
+    }).join('');
+    let open = null;   // group consecutive failed checks into incidents
+    for (const [ts, r] of rows) {
+      if (!r[0]) { if (!open) open = {name, start: ts, end: ts}; else open.end = ts; }
+      else if (open) { open.closed = ts; incidents.push(open); open = null; }
+    }
+    if (open) { open.ongoing = true; incidents.push(open); }
+    return `<div class="svc"><div class="svc-top"><span class="svc-name"><span class="dot ${cur === null ? '' : cur ? 'up' : 'down'}" title="${cur ? t.up : t.down}"></span><a href="${meta.url}">${esc(name)}</a></span>
+      <span class="nums"><span><b>${pct === null ? '–' : fmtPct(pct)}</b> ${t.uptime}</span><span><b>${med === null ? '–' : med + ' ms'}</b> ${t.resp}</span></span></div>
+      <p class="svc-desc">${esc(desc)}</p><div class="bars" role="img" aria-label="${esc(name)}: ${pct === null ? '' : fmtPct(pct)}">${bars}</div>
+      <div class="axis"><span>${t.d30}</span><span>${t.today}</span></div></div>`;
+  }).join('');
+  incidents.sort((a, b) => b.start - a.start);
+  $('incidents').innerHTML = incidents.length
+    ? incidents.map(x => `<div class="inc">${t.incTxt(esc(x.name), fmtDate(x.start, true), fmtDur((x.closed || now) - x.start), x.ongoing)}</div>`).join('')
+    : `<p class="none">${t.noInc}</p>`;
+}
+
+async function load() {
+  try {
+    const r = await fetch(DATA + (DATA.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000), {cache: 'no-store'});
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json(); failed = false;
+  } catch (e) { if (!data) failed = true; }
+  render();
+}
+$('lang').addEventListener('click', () => { L = L === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('lang', L); } catch (e) {} render(); });
+render(); load(); setInterval(load, 5 * 60000);
+})();
+</script>
+</body>
+</html>

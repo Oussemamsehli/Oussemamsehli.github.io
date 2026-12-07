@@ -1,0 +1,50 @@
+# Uptime checks for the status page (https://oussemamsehli.github.io/status/).
+# Every 30 minutes: check each service (status/check.mjs) and save the result in status.json
+# on the "status-data" branch. That branch holds a single commit that is amended each run, so
+# the history lives in the JSON (rolling 30 days), not in thousands of commits. Pushing to it
+# does not rebuild GitHub Pages; the page reads the JSON from raw.githubusercontent.com.
+name: Status checks
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+# Least privilege: the built-in token can write repository contents, nothing else.
+# No personal access token is stored anywhere.
+permissions:
+  contents: write
+
+concurrency:
+  group: status-checks
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Get the check script (main, read only)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: main
+          sparse-checkout: status
+          persist-credentials: false
+
+      - name: Get the data branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: status-data
+          path: data
+
+      - name: Check the services
+        run: node main/status/check.mjs data/status.json
+
+      - name: Save the results
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json
+          git commit --amend -q -m "Status data (rolling 30 days)"
+          git push -q --force-with-lease origin status-data
