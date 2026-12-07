@@ -9,6 +9,11 @@
 <meta property="og:description" content="My portfolio as a small game: walk between the racks, each one opens a part of my Cloud &amp; DevSecOps background.">
 <meta property="og:url" content="https://oussemamsehli.github.io/play/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://oussemamsehli.github.io/og/play.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Pixel-art data center with labelled racks and an avatar">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://oussemamsehli.github.io/play/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -433,6 +438,8 @@ function frame(t) {
 document.addEventListener('visibilitychange', () => { lastT = 0; keys.clear(); });
 
 apply(); resize();
+if (new URLSearchParams(location.search).has('cover')) $('intro').hidden = true; // used to render og/play.png
+render(0); // draw at once, so the room shows before the fonts finish loading
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(frame));
 })();
 </script>
