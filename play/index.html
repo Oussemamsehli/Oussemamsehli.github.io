@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oussema Msehli: le data center</title>
+<meta name="description" content="Le portfolio d'Oussema Msehli en jeu : promenez-vous dans un data center et ouvrez chaque baie pour découvrir son parcours Cloud &amp; DevSecOps.">
+<meta property="og:title" content="Walk through my data center">
+<meta property="og:description" content="My portfolio as a small game: walk between the racks, each one opens a part of my Cloud &amp; DevSecOps background.">
+<meta property="og:url" content="https://oussemamsehli.github.io/play/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://oussemamsehli.github.io/play/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* The portfolio as a walkable data center. The engine (movement, collision, zones) knows nothing
+   about the content: the room layout is the STATIONS data below, the text is the T dictionary,
+   reusing the portfolio's own FR/EN strings. */
+:root{color-scheme:dark;--bg:#0c1622;--ink:#e6eef7;--soft:#a9bccf;--line:#22364c;--panel:#122236;--hot:#e08a55;--cold:#5aa2f0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-inline:max(3vw,12px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:12px;flex-wrap:wrap}
+.logo{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;text-decoration:none;font-size:18px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);font-weight:600;text-decoration:none;font-size:14.5px;color:var(--ink);background:none;font-family:inherit;cursor:pointer}
+.btn:hover{border-color:var(--cold)}
+.btn.main{background:var(--cold);border-color:var(--cold);color:var(--bg)}
+.btn.main:hover{background:var(--ink);border-color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:wait}
+h1{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(24px,3.4vw,36px);letter-spacing:-.02em;margin:4px 0 4px;line-height:1.05}
+.kick{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);margin:0}
+.sub{color:var(--soft);margin:0 0 12px;font-size:15px}
+.stage{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#08111b;touch-action:none}
+canvas{display:block;width:100%;image-rendering:pixelated;cursor:pointer}
+.hint{color:var(--soft);font-size:14px;margin:10px 0 0}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 28px}
+.jump button{font:500 14px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;min-height:38px;cursor:pointer}
+.jump button:hover{border-color:var(--cold)}
+[hidden]{display:none!important}
+.intro{position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,12,20,.72);padding:16px}
+.intro .card{max-width:430px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.intro .card p{margin:0 0 14px;color:var(--soft)}
+.intro .card b{color:var(--ink)}
+.badge{display:inline-block;font:600 12px "IBM Plex Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--bg);background:var(--hot);border-radius:6px;padding:3px 8px;margin-bottom:10px}
+#panel{position:absolute;top:12px;right:12px;bottom:12px;width:min(400px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;flex-direction:column}
+#panel[hidden]{display:none}
+.ph{display:flex;align-items:start;justify-content:space-between;gap:10px;padding:16px 16px 6px}
+.ph h2{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:22px;margin:0;line-height:1.1}
+.ph .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cold);margin:0 0 4px}
+.x{flex:none;width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.x:hover{border-color:var(--cold)}
+.pb{padding:4px 16px 16px;overflow-y:auto;flex:1}
+.pb p{margin:0 0 10px}
+.pb ul{margin:0 0 12px;padding-left:18px}
+.pb li{margin-bottom:4px}
+.pb li::marker{color:var(--cold)}
+.pb .meta{color:var(--soft);font-size:14px;margin-bottom:6px}
+.pb h3{font-size:15px;margin:14px 0 4px}
+.pb .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;margin:6px 0 10px}
+.flow span{padding:4px 9px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.flow b{color:var(--hot)}
+.mail{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:19px;text-decoration:none;border-bottom:3px solid var(--hot);overflow-wrap:anywhere}
+.log{display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto;margin:8px 0}
+.log:empty{display:none}
+.msg{padding:8px 12px;border-radius:12px;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+.msg.user{align-self:flex-end;background:var(--ink);color:var(--bg)}
+.msg.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.msg.wait,.msg.err{color:var(--soft);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips button{font:500 13.5px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;text-align:left}
+.chips button:hover{border-color:var(--cold)}
+.askf{display:flex;gap:6px;margin-top:6px}
+.askf input{flex:1;font:15px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px}
+.askf input:focus{border-color:var(--cold);outline:none}
+.note{font-size:12.5px;color:var(--soft);margin-top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:700px){
+  #panel{position:fixed;top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:68dvh;z-index:10}
+  .top-actions .btn{min-height:38px;padding:0 10px;font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../">O. Msehli</a>
+  <div class="top-actions">
+    <a class="btn" href="../" id="classic">Version classique</a>
+    <button type="button" class="btn" id="lang" lang="en" aria-label="Switch to English">EN</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <p class="kick" id="kick">Data center · DC-TUN-01</p>
+  <h1 id="h1">Promenez-vous dans mon data center</h1>
+  <p class="sub" id="sub">Chaque baie ouvre une partie de mon parcours. Le robot répond à vos questions.</p>
+
+  <div class="stage" id="stage">
+    <canvas id="c" aria-describedby="hint"></canvas>
+    <div class="intro" id="intro">
+      <div class="card">
+        <span class="badge" id="ibadge">Badge activé</span>
+        <p id="itext"></p>
+        <button type="button" class="btn main" id="start">Entrer</button>
+      </div>
+    </div>
+    <aside id="panel" hidden aria-labelledby="ptitle">
+      <div class="ph">
+        <div><p class="tag" id="ptag"></p><h2 id="ptitle" tabindex="-1"></h2></div>
+        <button type="button" class="x" id="pclose" aria-label="Fermer">×</button>
+      </div>
+      <div class="pb" id="pbody"></div>
+    </aside>
+  </div>
+  <p class="hint" id="hint"></p>
+  <nav class="jump" id="jump" aria-label="Sections"></nav>
+</main>
+
+<script>
+(() => {
+const API = 'https://ask-oussema.oussema.workers.dev';
+const EMAIL = 'oussema.msehli@esprit.tn';   // one place to change it
+const TILE = 32, COLS = 26, ROWS = 16, W = COLS * TILE, H = ROWS * TILE;
+
+// ---------- Room layout (data, in tiles) ----------
+// kind: drawing style. box: the solid furniture. zone: the floor area that opens the section.
+const STATIONS = [
+  {id:'core',     kind:'rack',    box:[2,2,4,2],  zone:[2,4,4,1]},
+  {id:'parcours', kind:'rack',    box:[7,2,4,2],  zone:[7,4,4,1]},
+  {id:'energy',   kind:'rack',    box:[12,2,4,2], zone:[12,4,4,1]},
+  {id:'trusted',  kind:'rack',    box:[17,2,4,2], zone:[17,4,4,1]},
+  {id:'projets',  kind:'rack',    box:[22,2,3,2], zone:[22,4,3,1]},
+  {id:'accueil',  kind:'gate',    box:[4,11,1,1], zone:[3,12,3,1]},
+  {id:'ask',      kind:'robot',   box:[10,10,2,2],zone:[9,12,4,1]},
+  {id:'skills',   kind:'cabinet', box:[15,10,2,2],zone:[14,12,4,1]},
+  {id:'contact',  kind:'desk',    box:[20,10,3,2],zone:[19,12,5,1]},
+];
+const SPAWN = {x: 2 * TILE + 16, y: 8 * TILE + 24};
+const COLD_ROWS = [4, 5], HOT_ROWS = [1];
+
+// ---------- Text (FR/EN, same wording as the portfolio) ----------
+const GH = 'https://github.com/Oussemamsehli/';
+const T = {
+fr:{title:'Oussema Msehli : le data center',classic:'Version classique',kick:'Data center · DC-TUN-01',h1:'Promenez-vous dans mon data center',
+ sub:'Chaque baie ouvre une partie de mon parcours. Le robot répond à vos questions.',
+ badge:'Badge activé',intro:"Déplacez-vous avec <b>les flèches</b> ou <b>ZQSD / WASD</b>, ou <b>cliquez</b> là où vous voulez aller. Approchez-vous d'une baie pour l'ouvrir.",start:'Entrer',
+ hint:"Flèches, ZQSD ou WASD pour bouger · clic ou toucher pour marcher · Échap pour fermer. Pressé ? Utilisez les raccourcis ci-dessous.",
+ close:'Fermer',tag:'Baie',
+ labels:{core:'Core-Edge',parcours:'Parcours',energy:'EnergySense',trusted:'TrustedWork',projets:'Projets',accueil:'Accueil',ask:'Ask Oussema',skills:'Compétences',contact:'Contact'},
+ tags:{core:'Expérience',parcours:'Expérience',energy:'Projet',trusted:'Projet',projets:'Projets',accueil:'Bienvenue',ask:'Assistant IA',skills:'Compétences',contact:'Contact'},
+ enter:'Entrée pour ouvrir',
+ sec:{
+  accueil:['Oussema Msehli',`<p><strong>Étudiant ingénieur Cloud &amp; DevSecOps</strong> en dernière année à ESPRIT. Je sécurise et j'automatise des infrastructures : Kubernetes, GitOps, pipelines CI/CD. Avant l'école d'ingénieurs, j'ai passé près de quatre ans à dépanner de vrais systèmes sur le terrain.</p><p>Disponible en juillet 2027, mobilité France et Allemagne.</p><div class="row"><a class="btn main" href="../cv.html">Voir mon CV</a><a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div>`],
+  core:['Core-Edge',`<p class="meta">Juillet – septembre 2026 · Core-Edge, Tunis</p><h3>Stagiaire ingénieur DevSecOps</h3><ul><li>Trivy et Gitleaks intégrés à la CI GitLab de 7 dépôts</li><li>Scans DAST OWASP ZAP sur 4 services sur Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)</li><li>Audit de 12 000+ commits d'un dépôt GitOps, tri automatisé en Python</li><li>fail2ban en préproduction, dashboard CI/CD Prometheus et Grafana, documentation de passation</li></ul>`],
+  parcours:['Parcours',`<p class="meta">Juillet – août 2025 · Autonomous Systems Engineering (ASE), Tunis</p><h3>Stagiaire développement logiciel, R&amp;D</h3><ul><li>BadgeFlow, gestion des visiteurs par badges RFID : API Spring Boot avec JWT, dashboard Angular Material, exports PDF et Excel</li><li>Livré en 4 releases Scrum</li></ul><p class="meta">Juillet – septembre 2023 · easyTEK, Ariana</p><h3>Stagiaire développement logiciel</h3><ul><li>Application de pointage des employés par badge RFID (Spring Boot, Angular)</li></ul><p class="meta">2018 – 2022 · Clean Air Technologie, Tunisie</p><h3>Technicien climatisation et froid</h3><ul><li>Installation, mise en service et dépannage de systèmes techniques chez les clients</li></ul>`],
+  energy:['EnergySense',`<p>Une plateforme IoT qui suit en temps réel la consommation d'énergie mesurée par des capteurs. Un git push construit, publie et déploie toute la stack, et chaque push est contrôlé par Gitleaks, Trivy et Checkov.</p><div class="flow"><span>git push</span><b>›</b><span>Jenkins</span><b>›</b><span>Docker Hub</span><b>›</b><span>ArgoCD</span><b>›</b><span>Kubernetes</span></div><div class="row"><a class="btn" href="${GH}energysense">Voir le code sur GitHub</a></div>`],
+  trusted:['TrustedWork Tunisia',`<p>Plateforme freelance (projet intégré de 4e année, en équipe) : microservices Spring Boot, front et back-office Angular, service ML en Flask, sur un cluster Kubernetes hybride de 3 nœuds, OpenStack et Azure.</p><div class="row"><a class="btn" href="${GH}Trusted-Work-Tunisia">Code</a></div>`],
+  projets:['Projets',`<h3>Data center Tier III</h3><p>Chef d'un groupe de 6 pour répondre à l'appel d'offres d'un groupe de santé : 15 serveurs en 3 baies, 904 To, 37 kW, PUE visé de 1,7, disponibilité de 99,98 %, coûts sur 5 ans et choix entre construire et louer.</p><h3>BadgeFlow</h3><p>Gestion des visiteurs par badges RFID, développée en stage chez ASE : cycle de vie des badges, historique des visites, scan simulé, tableau de bord. <a href="${GH}ASE_project">Code</a></p><h3>World Cup Predictor</h3><p>Prédiction des matchs de Coupe du monde à partir du classement Elo, de la forme récente et des confrontations directes, avec un modèle Random Forest servi par Flask. <a href="${GH}wc_deployment">Code</a></p>`],
+  skills:['Ce que je sais faire',`<ul><li><strong>Sécurité des pipelines</strong> : Trivy, Gitleaks, OWASP ZAP, SonarQube, fail2ban</li><li><strong>Conteneurs et GitOps</strong> : Docker, Kubernetes, ArgoCD, Kustomize</li><li><strong>CI/CD</strong> : GitLab CI, Jenkins, GitHub Actions</li><li><strong>Infrastructure as Code</strong> : Terraform, Ansible, Checkov, OpenStack Heat</li><li><strong>Cloud et supervision</strong> : AWS, Azure, OpenStack, Scaleway ; Prometheus, Grafana, Loki, Zabbix</li><li><strong>Développement et systèmes</strong> : Java et Spring Boot, Angular, Python, Bash, Linux, réseaux</li></ul><h3>Certifications</h3><ul><li>AWS Academy Graduate, Cloud Operations · Amazon Web Services, octobre 2026</li><li>Multicloud Network Associate · Aviatrix, août 2025, valide jusqu'en 2028</li><li>CCNA : Switching, Routing and Wireless Essentials · Cisco Networking Academy, juillet 2025, module du parcours CCNA</li></ul><p>En préparation : Certified Kubernetes Administrator (CKA), avril 2027.</p><h3>Formation et langues</h3><p>Diplôme d'ingénieur, Cloud Computing (option ArcTIC) · ESPRIT, Tunis, 2022 – 2027. 2e sur 37 au premier semestre de 5e année ; 4e année validée avec encouragements.</p><p>Projet de fin d'études : monitoring d'infrastructure assisté par l'IA, de janvier à mai 2027</p><p>Langues : arabe (natif), français (B2), anglais (B2), allemand (A2)</p>`],
+  contact:['Travaillons ensemble',`<p>Je cherche un poste Cloud, DevOps ou DevSecOps à la fin de mon PFE, en 2027. Le plus simple est de m'écrire.</p><p><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a></p><div class="row"><a class="btn main" href="../cv.html">Voir mon CV</a><a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div><p class="meta" style="margin-top:12px">Grand Tunis, Tunisie</p>`],
+  ask:['Ask Oussema',`<p>Recruteur ? Plutôt que de tout lire, demandez. Un assistant IA répond à partir de mon CV uniquement. Pour tout le reste, écrivez-moi.</p>`],
+ },
+ chat:{chips:["A-t-il de l'expérience en sécurité CI/CD ?","A-t-il la certification CKA ?","Est-il disponible pour un poste en France ?"],ph:'Votre question',send:'Envoyer',wait:'Je cherche dans le CV…',note:`Assistant IA, il peut se tromper : il répond uniquement à partir de mon CV. Contact direct : ${EMAIL}`,
+  err:{rate_limited:'Trop de questions à la suite : réessayez dans une minute.',unavailable:`L'assistant est indisponible pour le moment. Écrivez-moi : ${EMAIL}`,def:`Une erreur est survenue. Écrivez-moi : ${EMAIL}`}}},
+en:{title:'Oussema Msehli: the data center',classic:'Classic version',kick:'Data center · DC-TUN-01',h1:'Walk through my data center',
+ sub:'Each rack opens a part of my background. The robot answers your questions.',
+ badge:'Badge activated',intro:'Move with <b>the arrow keys</b> or <b>WASD</b>, or <b>click</b> where you want to go. Walk up to a rack to open it.',start:'Enter',
+ hint:'Arrow keys or WASD to move · click or tap to walk · Esc to close. In a hurry? Use the shortcuts below.',
+ close:'Close',tag:'Rack',
+ labels:{core:'Core-Edge',parcours:'Background',energy:'EnergySense',trusted:'TrustedWork',projets:'Projects',accueil:'Welcome',ask:'Ask Oussema',skills:'Skills',contact:'Contact'},
+ tags:{core:'Experience',parcours:'Experience',energy:'Project',trusted:'Project',projets:'Projects',accueil:'Welcome',ask:'AI assistant',skills:'Skills',contact:'Contact'},
+ enter:'Enter to open',
+ sec:{
+  accueil:['Oussema Msehli',`<p><strong>Cloud &amp; DevSecOps engineering student</strong> in my final year at ESPRIT. I secure and automate infrastructure: Kubernetes, GitOps, CI/CD pipelines. Before engineering school, I spent nearly four years troubleshooting real systems in the field.</p><p>Available from July 2027, open to France and Germany.</p><div class="row"><a class="btn main" href="../cv.html">View my CV</a><a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div>`],
+  core:['Core-Edge',`<p class="meta">July – September 2026 · Core-Edge, Tunis</p><h3>DevSecOps Engineering Intern</h3><ul><li>Trivy and Gitleaks integrated into GitLab CI across 7 repositories</li><li>OWASP ZAP DAST scans on 4 services running on Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)</li><li>Audit of 12,000+ commits in a GitOps repository, with automated Python triage</li><li>fail2ban in pre-production, CI/CD dashboard with Prometheus and Grafana, handover documentation</li></ul>`],
+  parcours:['Background',`<p class="meta">July – August 2025 · Autonomous Systems Engineering (ASE), Tunis</p><h3>Software Development Intern, R&amp;D</h3><ul><li>BadgeFlow, RFID visitor management: Spring Boot API with JWT, Angular Material dashboard, PDF and Excel exports</li><li>Delivered in 4 Scrum releases</li></ul><p class="meta">July – September 2023 · easyTEK, Ariana</p><h3>Software Development Intern</h3><ul><li>RFID employee time-tracking application (Spring Boot, Angular)</li></ul><p class="meta">2018 – 2022 · Clean Air Technologie, Tunisia</p><h3>HVAC &amp; Refrigeration Technician</h3><ul><li>Installation, commissioning and troubleshooting of technical systems on client sites</li></ul>`],
+  energy:['EnergySense',`<p>An IoT platform that tracks energy use from sensors in real time. One git push builds, ships and deploys the whole stack, and every push is checked by Gitleaks, Trivy and Checkov.</p><div class="flow"><span>git push</span><b>›</b><span>Jenkins</span><b>›</b><span>Docker Hub</span><b>›</b><span>ArgoCD</span><b>›</b><span>Kubernetes</span></div><div class="row"><a class="btn" href="${GH}energysense">See the code on GitHub</a></div>`],
+  trusted:['TrustedWork Tunisia',`<p>Freelance platform (4th-year team project): Spring Boot microservices, Angular front office and back office, Flask ML service, on a 3-node hybrid Kubernetes cluster across OpenStack and Azure.</p><div class="row"><a class="btn" href="${GH}Trusted-Work-Tunisia">Code</a></div>`],
+  projets:['Projects',`<h3>Tier III data center</h3><p>Led a team of 6 answering a healthcare group's tender: 15 servers in 3 racks, 904 TB, 37 kW, target PUE of 1.7, 99.98% availability, 5-year costs and a build-versus-colocate decision.</p><h3>BadgeFlow</h3><p>RFID visitor management built during my internship at ASE: badge lifecycle, visit history, simulated scanning, dashboard. <a href="${GH}ASE_project">Code</a></p><h3>World Cup Predictor</h3><p>World Cup match prediction from Elo ratings, recent form and head-to-head records, with a Random Forest model served by Flask. <a href="${GH}wc_deployment">Code</a></p>`],
+  skills:['What I can do',`<ul><li><strong>Pipeline security</strong>: Trivy, Gitleaks, OWASP ZAP, SonarQube, fail2ban</li><li><strong>Containers and GitOps</strong>: Docker, Kubernetes, ArgoCD, Kustomize</li><li><strong>CI/CD</strong>: GitLab CI, Jenkins, GitHub Actions</li><li><strong>Infrastructure as Code</strong>: Terraform, Ansible, Checkov, OpenStack Heat</li><li><strong>Cloud and monitoring</strong>: AWS, Azure, OpenStack, Scaleway; Prometheus, Grafana, Loki, Zabbix</li><li><strong>Development and systems</strong>: Java and Spring Boot, Angular, Python, Bash, Linux, networking</li></ul><h3>Certifications</h3><ul><li>AWS Academy Graduate, Cloud Operations · Amazon Web Services, October 2026</li><li>Multicloud Network Associate · Aviatrix, August 2025, valid until 2028</li><li>CCNA: Switching, Routing and Wireless Essentials · Cisco Networking Academy, July 2025, a module of the CCNA track</li></ul><p>In preparation: Certified Kubernetes Administrator (CKA), April 2027.</p><h3>Education and languages</h3><p>Engineering degree, Cloud Computing (ArcTIC track) · ESPRIT, Tunis, 2022 – 2027. Ranked 2nd of 37 in the first semester of the final year; 4th year passed with honours.</p><p>Final-year project: AI-assisted infrastructure monitoring, January to May 2027</p><p>Languages: Arabic (native), French (B2), English (B2), German (A2)</p>`],
+  contact:["Let's work together",`<p>I am looking for a Cloud, DevOps or DevSecOps role after my final-year project, in 2027. The easiest way is to email me.</p><p><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a></p><div class="row"><a class="btn main" href="../cv.html">View my CV</a><a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div><p class="meta" style="margin-top:12px">Grand Tunis, Tunisia</p>`],
+  ask:['Ask Oussema',`<p>Recruiter? Rather than reading everything, just ask. An AI assistant answers from my CV only. For anything else, email me.</p>`],
+ },
+ chat:{chips:['Does he have CI/CD security experience?','Does he hold the CKA?','Is he available for a role in Germany?'],ph:'Your question',send:'Send',wait:'Looking through the CV…',note:`AI assistant, it can make mistakes: it answers from my CV only. Direct contact: ${EMAIL}`,
+  err:{rate_limited:'Too many questions in a row: try again in a minute.',unavailable:`The assistant is unavailable right now. Email me: ${EMAIL}`,def:`Something went wrong. Email me: ${EMAIL}`}}}
+};
+
+// ---------- State ----------
+const $ = id => document.getElementById(id);
+const pick = () => { const p = new URLSearchParams(location.search).get('lang'); if (p === 'fr' || p === 'en') return p;
+  try { const s = localStorage.getItem('lang'); if (s === 'fr' || s === 'en') return s; } catch (e) {}
+  return (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en'; };
+let L = pick();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv = $('c'), ctx = cv.getContext('2d');
+const me = {x: SPAWN.x, y: SPAWN.y, dir: 'down', step: 0, moving: false};
+const keys = new Set();
+let target = null, started = false, openId = null, insideId = null, cam = {x: 0, y: 0, w: W, h: H, s: 1}, lastT = 0, stuck = 0;
+
+// ---------- Collision grid ----------
+const solid = Array.from({length: ROWS}, (_, y) => Array.from({length: COLS}, (_, x) => x === 0 || y === 0 || x === COLS - 1 || y === ROWS - 1));
+for (const s of STATIONS) { const [x, y, w, h] = s.box; for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) solid[j][i] = true; }
+const hits = (px, py) => { // feet box 18 x 10 px
+  const l = Math.floor((px - 9) / TILE), r = Math.floor((px + 9) / TILE), t = Math.floor((py - 10) / TILE), b = Math.floor(py / TILE);
+  for (let j = t; j <= b; j++) for (let i = l; i <= r; i++) if (!solid[j] || solid[j][i] !== false) return true;
+  return false;
+};
+const inZone = (s, px, py) => { const [x, y, w, h] = s.zone; return px >= x * TILE && px < (x + w) * TILE && py >= y * TILE && py < (y + h) * TILE + 6; };
+
+// ---------- Panel ----------
+let chatEl = null; const hist = []; let busy = false;
+function buildChat() {
+  const box = document.createElement('div');
+  box.innerHTML = '<div class="log" aria-live="polite"></div><div class="chips"></div><form class="askf"><label class="sr" for="askq"></label><input id="askq" maxlength="500" autocomplete="off"><button class="btn main" type="submit"></button></form><p class="note"></p>';
+  box.querySelector('form').addEventListener('submit', e => { e.preventDefault(); ask(box.querySelector('input').value); });
+  return box;
+}
+function chatI18n() {
+  if (!chatEl) return; const t = T[L].chat;
+  chatEl.querySelector('label').textContent = t.ph; chatEl.querySelector('input').placeholder = t.ph;
+  chatEl.querySelector('form button').textContent = t.send; chatEl.querySelector('.note').textContent = t.note;
+  chatEl.querySelector('.chips').replaceChildren(...t.chips.map(q => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.addEventListener('click', () => ask(q)); return b; }));
+}
+function msg(cls, text) { const log = chatEl.querySelector('.log'); const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text; log.append(d); log.scrollTop = log.scrollHeight; return d; }
+async function ask(q) {
+  q = q.trim().slice(0, 500); if (!q || busy) return;
+  busy = true; const btn = chatEl.querySelector('form button'); btn.disabled = true; chatEl.querySelector('input').value = '';
+  msg('user', q); const w = msg('bot wait', T[L].chat.wait);
+  const c = new AbortController(), tm = setTimeout(() => c.abort(), 25000);
+  try {
+    const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: q, history: hist.slice(-6)}), signal: c.signal});
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && typeof d.answer === 'string') { w.className = 'msg bot'; w.textContent = d.answer; hist.push({role: 'user', content: q}, {role: 'assistant', content: d.answer}); }
+    else { w.className = 'msg bot err'; w.textContent = T[L].chat.err[d.error] || T[L].chat.err.def; }
+  } catch (e) { w.className = 'msg bot err'; w.textContent = T[L].chat.err.unavailable; }
+  finally { clearTimeout(tm); busy = false; btn.disabled = false; }
+}
+function openPanel(id, focus) {
+  const [title, html] = T[L].sec[id];
+  $('ptag').textContent = T[L].tags[id]; $('ptitle').textContent = title; $('pbody').innerHTML = html;
+  if (id === 'ask') { if (!chatEl) chatEl = buildChat(); $('pbody').append(chatEl); chatI18n(); }
+  $('pclose').setAttribute('aria-label', T[L].close);
+  $('panel').hidden = false; openId = id;
+  if (focus) $('ptitle').focus();
+}
+function closePanel() { $('panel').hidden = true; openId = null; if (document.activeElement && $('panel').contains(document.activeElement)) cv.focus(); }
+$('pclose').addEventListener('click', closePanel);
+
+// ---------- Text on the page ----------
+function apply() {
+  const t = T[L]; document.documentElement.lang = L; document.title = t.title;
+  for (const k of ['kick', 'h1', 'sub', 'hint']) $(k).textContent = t[k];
+  $('classic').textContent = t.classic; $('ibadge').textContent = t.badge; $('itext').innerHTML = t.intro; $('start').textContent = t.start;
+  $('jump').replaceChildren(...STATIONS.slice().sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)).map(s => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = t.labels[s.id];
+    b.addEventListener('click', () => teleport(s.id)); return b; }));
+  const lb = $('lang'); lb.textContent = L === 'fr' ? 'EN' : 'FR'; lb.setAttribute('lang', L === 'fr' ? 'en' : 'fr');
+  lb.setAttribute('aria-label', L === 'fr' ? 'Switch to English' : 'Passer en français');
+  if (openId) openPanel(openId, false);
+}
+const ORDER = ['accueil', 'core', 'parcours', 'energy', 'trusted', 'projets', 'skills', 'ask', 'contact'];
+$('lang').addEventListener('click', () => { L = L === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('lang', L); } catch (e) {} apply(); });
+
+function begin() { if (started) return; started = true; $('intro').hidden = true; cv.focus({preventScroll: true}); }
+$('start').addEventListener('click', begin);
+function teleport(id) {
+  begin(); const s = STATIONS.find(v => v.id === id); const [x, y, w] = s.zone;
+  me.x = (x + w / 2) * TILE; me.y = y * TILE + 26; me.dir = 'up'; target = null; insideId = id; openPanel(id, true);
+}
+
+// ---------- Input ----------
+const MOVE = {ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right'};
+const typing = () => { const a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'); };
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (openId) { closePanel(); e.preventDefault(); } return; }
+  if (typing() || e.altKey || e.ctrlKey || e.metaKey) return;
+  const onGame = document.activeElement === cv || document.activeElement === document.body;
+  if (MOVE[e.code]) { if (!onGame && e.code.startsWith('Key')) return; begin(); keys.add(MOVE[e.code]); target = null; if (onGame) e.preventDefault(); }
+  else if (onGame && (e.code === 'Enter' || e.code === 'Space' || e.code === 'KeyE')) {
+    if (!started) { begin(); e.preventDefault(); return; }
+    const s = STATIONS.find(v => inZone(v, me.x, me.y)); if (s) { openPanel(s.id, true); e.preventDefault(); }
+  }
+});
+addEventListener('keyup', e => { if (MOVE[e.code]) keys.delete(MOVE[e.code]); });
+addEventListener('blur', () => keys.clear());
+cv.tabIndex = 0;
+cv.addEventListener('pointerdown', e => {
+  begin(); const r = cv.getBoundingClientRect();
+  target = {x: cam.x + (e.clientX - r.left) / cam.s, y: cam.y + (e.clientY - r.top) / cam.s + 8}; stuck = 0;
+});
+
+// ---------- Layout ----------
+function resize() {
+  const cssW = cv.parentElement.clientWidth, dpr = Math.min(devicePixelRatio || 1, 2);
+  const s = Math.max(0.78, Math.min(cssW / W, 1.4));
+  const viewW = Math.min(W, cssW / s), viewH = Math.min(H, Math.max(300, innerHeight * 0.66) / s);
+  cam.s = s; cam.w = viewW; cam.h = viewH;
+  cv.style.height = Math.round(viewH * s) + 'px';
+  cv.width = Math.round(cssW * dpr); cv.height = Math.round(viewH * s * dpr);
+  ctx.setTransform(s * dpr, 0, 0, s * dpr, 0, 0); ctx.imageSmoothingEnabled = false;
+}
+addEventListener('resize', resize);
+
+// ---------- Update ----------
+function update(dt) {
+  let dx = 0, dy = 0;
+  if (keys.has('left')) dx -= 1; if (keys.has('right')) dx += 1; if (keys.has('up')) dy -= 1; if (keys.has('down')) dy += 1;
+  if (!dx && !dy && target) { const tx = target.x - me.x, ty = target.y - me.y, d = Math.hypot(tx, ty); if (d < 4) target = null; else { dx = tx / d; dy = ty / d; } }
+  me.moving = !!(dx || dy);
+  if (me.moving) {
+    const n = Math.hypot(dx, dy), v = 150 * dt; dx = dx / n * v; dy = dy / n * v;
+    me.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
+    const ox = me.x, oy = me.y;
+    if (!hits(me.x + dx, me.y)) me.x += dx; if (!hits(me.x, me.y + dy)) me.y += dy;
+    me.step += dt * 9;
+    if (target) { stuck = (Math.abs(me.x - ox) + Math.abs(me.y - oy) < 0.2) ? stuck + dt : 0; if (stuck > 0.25) target = null; }
+  }
+  const s = STATIONS.find(v => inZone(v, me.x, me.y));
+  if (s && s.id !== insideId) { insideId = s.id; if (started) openPanel(s.id, false); }
+  else if (!s && insideId) { if (openId === insideId) closePanel(); insideId = null; }
+  cam.x = Math.max(0, Math.min(W - cam.w, me.x - cam.w / 2)); cam.y = Math.max(0, Math.min(H - cam.h, me.y - cam.h / 2));
+}
+
+// ---------- Drawing (original pixel art, drawn in code) ----------
+const C = {floor: '#0f1a27', grid: '#16263a', cold: '#10233b', coldDot: '#1d3a5e', hot: '#24180f', hotDot: '#3b2616', wall: '#070e17', wallTop: '#1a2c42',
+  rack: '#16212e', rackEdge: '#2c4058', unit: '#1d2b3b', led: ['#5aa2f0', '#56d39a', '#e08a55'], label: '#e6eef7'};
+const R = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+function floor(t) {
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    const px = x * TILE, py = y * TILE;
+    if (solid[y][x] && (x === 0 || y === 0 || x === COLS - 1 || y === ROWS - 1)) { R(px, py, TILE, TILE, C.wall); if (y === 0 || x === 0 || x === COLS - 1) R(px, py + TILE - 4, TILE, 4, y === 0 ? C.wallTop : C.wall); continue; }
+    const cold = COLD_ROWS.includes(y), hot = HOT_ROWS.includes(y);
+    R(px, py, TILE, TILE, cold ? C.cold : hot ? C.hot : C.floor);
+    R(px, py, TILE, 1, C.grid); R(px, py, 1, TILE, C.grid);
+    if (cold || hot) for (let j = 6; j < TILE; j += 8) for (let i = 6; i < TILE; i += 8) R(px + i, py + j, 2, 2, cold ? C.coldDot : C.hotDot);
+  }
+  // wall sign
+  ctx.fillStyle = '#5a7590'; ctx.font = '600 11px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'left'; ctx.fillText('DC-TUN-01', 2 * TILE, 20);
+}
+function zoneGlow(s, t) {
+  const [x, y, w, h] = s.zone, a = reduce ? 0.35 : 0.25 + 0.15 * Math.sin(t / 400 + x);
+  ctx.strokeStyle = `rgba(90,162,240,${a + (insideId === s.id ? 0.4 : 0)})`; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+  ctx.strokeRect(x * TILE + 3, y * TILE + 3, w * TILE - 6, h * TILE - 6); ctx.setLineDash([]);
+}
+function led(x, y, i, t) { const on = reduce ? (i % 3 !== 0) : ((Math.floor(t / 300) + i * 7) % 5 !== 0); R(x, y, 3, 3, on ? C.led[i % 3] : '#0b141f'); }
+function rack(s, t) {
+  const [x, y, w, h] = s.box.map(v => v * TILE);
+  R(x + 2, y - 10, w - 4, h + 10, C.rack); R(x + 2, y - 10, w - 4, 3, C.rackEdge);
+  for (let i = 0; i < w / TILE; i++) {
+    const cx = x + i * TILE + 5; R(cx, y - 4, TILE - 8, h + 2, '#101923');
+    for (let u = 0; u < 8; u++) { R(cx + 2, y - 2 + u * 8, TILE - 12, 6, C.unit); led(cx + TILE - 15, y + u * 8, u + i, t); led(cx + TILE - 11, y + u * 8, u + i + 1, t); }
+  }
+  R(x + 2, y + h - 2, w - 4, 2, C.rackEdge);
+}
+function gate(s, t) {
+  const [x, y] = s.box.map(v => v * TILE);
+  R(x + 10, y + 6, 12, 24, '#2c4058'); R(x + 8, y + 2, 16, 10, '#16212e'); R(x + 11, y + 5, 10, 4, reduce || Math.floor(t / 500) % 2 ? '#e08a55' : '#7a4a2d');
+}
+function robot(s, t) {
+  const [x, y] = s.box.map(v => v * TILE), bob = reduce ? 0 : Math.round(Math.sin(t / 350) * 2);
+  R(x + 8, y + 50, 48, 10, '#0a131d'); // shadow
+  R(x + 14, y + 22 + bob, 36, 30, '#2c4058'); R(x + 18, y + 26 + bob, 28, 18, '#0c1622'); // body + screen
+  R(x + 22, y + 32 + bob, 6, 6, '#5aa2f0'); R(x + 36, y + 32 + bob, 6, 6, '#5aa2f0'); // eyes
+  R(x + 20, y + 6 + bob, 24, 16, '#3a5472'); R(x + 31, y - 2 + bob, 2, 8, '#a9bccf'); R(x + 29, y - 5 + bob, 6, 4, '#e08a55'); // head + antenna
+  R(x + 24, y + 11 + bob, 4, 3, '#e6eef7'); R(x + 36, y + 11 + bob, 4, 3, '#e6eef7');
+  R(x + 8, y + 28 + bob, 6, 14, '#3a5472'); R(x + 50, y + 28 + bob, 6, 14, '#3a5472');
+}
+function cabinet(s) {
+  const [x, y] = s.box.map(v => v * TILE);
+  R(x + 4, y - 6, 56, 66, '#1d2b3b'); R(x + 4, y - 6, 56, 3, '#3a5472'); R(x + 31, y - 3, 2, 60, '#0c1622');
+  R(x + 12, y + 6, 14, 18, '#e6eef7'); R(x + 14, y + 9, 10, 2, '#5aa2f0'); R(x + 14, y + 14, 8, 2, '#a9bccf'); // certificate
+  R(x + 40, y + 6, 12, 12, '#e08a55'); R(x + 44, y + 18, 4, 6, '#e08a55'); R(x + 40, y + 24, 12, 3, '#e08a55'); // trophy
+  R(x + 12, y + 34, 40, 4, '#2c4058'); R(x + 14, y + 40, 8, 12, '#5aa2f0'); R(x + 24, y + 42, 8, 10, '#56d39a'); R(x + 34, y + 38, 8, 14, '#e08a55'); // books
+}
+function desk(s, t) {
+  const [x, y] = s.box.map(v => v * TILE);
+  R(x + 4, y + 18, 88, 30, '#3a2a1e'); R(x + 4, y + 18, 88, 4, '#5a4130'); R(x + 8, y + 48, 6, 14, '#2a1e16'); R(x + 82, y + 48, 6, 14, '#2a1e16');
+  R(x + 30, y + 4, 34, 18, '#2c4058'); R(x + 33, y + 7, 28, 12, '#0c1622'); R(x + 36, y + 10, 16, 2, '#5aa2f0'); R(x + 36, y + 14, 10, 2, '#a9bccf'); // laptop
+  R(x + 72, y + 8, 12, 12, '#e6eef7'); R(x + 72, y + 8, 12, 3, '#e08a55'); // envelope
+  if (!reduce && Math.floor(t / 600) % 2) R(x + 54, y + 10, 4, 2, '#56d39a');
+}
+function label(s) {
+  const text = T[L].labels[s.id]; const [x, y, w] = s.box; const cx = (x + w / 2) * TILE;
+  const ty = s.kind === 'rack' ? y * TILE - 20 : s.kind === 'robot' ? y * TILE - 12 : y * TILE - 14;
+  ctx.font = '600 12px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'center';
+  const tw = ctx.measureText(text).width + 14;
+  ctx.fillStyle = insideId === s.id ? '#5aa2f0' : 'rgba(6,12,20,.85)'; roundRect(cx - tw / 2, ty - 13, tw, 18, 6); ctx.fill();
+  ctx.fillStyle = insideId === s.id ? '#0c1622' : C.label; ctx.fillText(text, cx, ty);
+}
+function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function hero() {
+  const x = Math.round(me.x), y = Math.round(me.y), f = me.moving ? Math.floor(me.step) % 4 : 0, sw = [0, 2, 0, -2][f];
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(x, y, 10, 4, 0, 0, Math.PI * 2); ctx.fill();
+  const side = me.dir === 'left' || me.dir === 'right';
+  if (side) { R(x - 4 + sw, y - 10, 5, 10, '#0f2a44'); R(x - 1 - sw, y - 10, 5, 10, '#183a5c'); }
+  else { R(x - 6, y - 10 + (sw > 0 ? -1 : 0), 5, 10, '#0f2a44'); R(x + 1, y - 10 + (sw < 0 ? -1 : 0), 5, 10, '#0f2a44'); }
+  R(x - 8, y - 24, 16, 15, '#5aa2f0'); R(x - 8, y - 24, 16, 2, '#7ab6f5'); // shirt
+  if (me.dir !== 'up') R(me.dir === 'left' ? x - 6 : x + 1, y - 20, 4, 5, '#e08a55'); // badge
+  R(me.dir === 'left' ? x - 10 : x - 11, y - 22, 3, 10, '#5aa2f0'); R(me.dir === 'right' ? x + 7 : x + 8, y - 22, 3, 10, '#5aa2f0'); // arms
+  R(x - 7, y - 37, 14, 13, '#c68a5b'); // head
+  R(x - 8, y - 39, 16, 5, '#1b1410'); // hair top
+  if (me.dir === 'up') R(x - 8, y - 36, 16, 9, '#1b1410');
+  else if (me.dir === 'left') { R(x + 3, y - 36, 5, 7, '#1b1410'); R(x - 5, y - 31, 2, 2, '#0c1622'); }
+  else if (me.dir === 'right') { R(x - 8, y - 36, 5, 7, '#1b1410'); R(x + 3, y - 31, 2, 2, '#0c1622'); }
+  else { R(x - 8, y - 36, 2, 5, '#1b1410'); R(x + 6, y - 36, 2, 5, '#1b1410'); R(x - 4, y - 31, 2, 2, '#0c1622'); R(x + 2, y - 31, 2, 2, '#0c1622'); }
+}
+const DRAW = {rack, gate, robot, cabinet, desk};
+function render(t) {
+  ctx.save(); ctx.translate(-cam.x, -cam.y);
+  floor(t);
+  for (const s of STATIONS) zoneGlow(s, t);
+  const items = STATIONS.map(s => ({y: (s.box[1] + s.box[3]) * TILE, draw: () => DRAW[s.kind](s, t)}));
+  items.push({y: me.y, draw: hero}); items.sort((a, b) => a.y - b.y); items.forEach(i => i.draw());
+  for (const s of STATIONS) label(s);
+  const here = STATIONS.find(v => inZone(v, me.x, me.y));
+  if (started && here && openId !== here.id) {
+    const text = T[L].enter; ctx.font = '600 12px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'center';
+    const tw = ctx.measureText(text).width + 14; ctx.fillStyle = '#e08a55'; roundRect(me.x - tw / 2, me.y - 64, tw, 18, 6); ctx.fill();
+    ctx.fillStyle = '#0c1622'; ctx.fillText(text, me.x, me.y - 51);
+  }
+  ctx.restore();
+}
+function frame(t) {
+  const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t;
+  if (started) update(dt); else { cam.x = Math.max(0, Math.min(W - cam.w, me.x - cam.w / 2)); cam.y = Math.max(0, Math.min(H - cam.h, me.y - cam.h / 2)); }
+  render(t); requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange', () => { lastT = 0; keys.clear(); });
+
+apply(); resize();
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(frame));
+})();
+</script>
+</body>
+</html>
