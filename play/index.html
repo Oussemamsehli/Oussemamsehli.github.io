@@ -90,6 +90,8 @@ canvas{display:block;width:100%;image-rendering:pixelated;cursor:pointer}
   .top-actions .btn{min-height:38px;padding:0 10px;font-size:13.5px}
 }
 </style>
+<!-- Anonymous visit counts (GoatCounter: no cookies, no personal data). Pinned with SRI. -->
+<script data-goatcounter="https://oussemamsehli.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -129,6 +131,7 @@ canvas{display:block;width:100%;image-rendering:pixelated;cursor:pointer}
 <script>
 (() => {
 const API = 'https://ask-oussema.oussema.workers.dev';
+const track=p=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:p,event:true});}catch(e){}};
 const EMAIL = 'oussema.msehli@esprit.tn';   // one place to change it
 const TILE = 32, COLS = 26, ROWS = 16, W = COLS * TILE, H = ROWS * TILE;
 
@@ -234,7 +237,7 @@ function chatI18n() {
 function msg(cls, text) { const log = chatEl.querySelector('.log'); const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text; log.append(d); log.scrollTop = log.scrollHeight; return d; }
 async function ask(q) {
   q = q.trim().slice(0, 500); if (!q || busy) return;
-  busy = true; const btn = chatEl.querySelector('form button'); btn.disabled = true; chatEl.querySelector('input').value = '';
+  busy = true; track('play/ask-question'); const btn = chatEl.querySelector('form button'); btn.disabled = true; chatEl.querySelector('input').value = '';
   msg('user', q); const w = msg('bot wait', T[L].chat.wait);
   const c = new AbortController(), tm = setTimeout(() => c.abort(), 25000);
   try {
@@ -245,7 +248,8 @@ async function ask(q) {
   } catch (e) { w.className = 'msg bot err'; w.textContent = T[L].chat.err.unavailable; }
   finally { clearTimeout(tm); busy = false; btn.disabled = false; }
 }
-function openPanel(id, focus) {
+function openPanel(id, focus, quiet) {
+  if (!quiet) track('play/open/' + id);
   const [title, html] = T[L].sec[id];
   $('ptag').textContent = T[L].tags[id]; $('ptitle').textContent = title; $('pbody').innerHTML = html;
   if (id === 'ask') { if (!chatEl) chatEl = buildChat(); $('pbody').append(chatEl); chatI18n(); }
@@ -266,12 +270,12 @@ function apply() {
     b.addEventListener('click', () => teleport(s.id)); return b; }));
   const lb = $('lang'); lb.textContent = L === 'fr' ? 'EN' : 'FR'; lb.setAttribute('lang', L === 'fr' ? 'en' : 'fr');
   lb.setAttribute('aria-label', L === 'fr' ? 'Switch to English' : 'Passer en français');
-  if (openId) openPanel(openId, false);
+  if (openId) openPanel(openId, false, true);
 }
 const ORDER = ['accueil', 'core', 'parcours', 'energy', 'trusted', 'projets', 'skills', 'ask', 'contact'];
 $('lang').addEventListener('click', () => { L = L === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('lang', L); } catch (e) {} apply(); });
 
-function begin() { if (started) return; started = true; $('intro').hidden = true; cv.focus({preventScroll: true}); }
+function begin() { if (started) return; started = true; track('play/start'); $('intro').hidden = true; cv.focus({preventScroll: true}); }
 $('start').addEventListener('click', begin);
 function teleport(id) {
   begin(); const s = STATIONS.find(v => v.id === id); const [x, y, w] = s.zone;
