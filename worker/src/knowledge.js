@@ -7,10 +7,10 @@ export const KNOWLEDGE = `
 ## Who
 - Final-year Cloud Engineering student at ESPRIT (Tunis, Tunisia). Specialisation "Architecture IT & Cloud" (ArcTIC) in his 4th and 5th years.
 - Engineer's degree (5-year programme, Bac+5), 2022 to 2027. Graduation expected in 2027. He has NOT graduated yet.
-- Results in the cloud specialisation: 6th out of 34 in his 4th year, admitted with honours (average 14.10/20); 2nd out of 37 in his class in the first semester of his final year (average 15.34/20). Results of earlier years are not in the CV.
+- Results in the cloud specialisation: 4th year passed with honours (average 14.10/20); average 15.34/20 in the first semester of his final year. Class rankings are not in the CV. Results of earlier years are not in the CV.
 - Target role: Junior DevSecOps, Cloud or Platform Engineer, full-time. Available from July 2027.
 - Open to relocating to France or Germany, and to on-site, hybrid or remote work. Currently based in the Tunis area, Tunisia (time zone UTC+1, no daylight saving time).
-- For French employers, he MAY qualify for the France-Tunisia Young Professionals scheme (no labour-market test). This is a possibility, NOT a confirmed status. Anything else about work permits or visas is NOT in the CV.
+- Work permits and visas (France or Germany) are not in the CV: invite the reader to email him.
 - Final-year project (first half of 2027, about 4 months): AI-assisted infrastructure monitoring.
 
 ## Experience

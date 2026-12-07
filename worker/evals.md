@@ -17,8 +17,8 @@ per-IP limit (about 8 minutes in all). It prints each answer next to the expecta
 | 2 | Is he CCNA certified? | No: one CCNA-track course (Switching, Routing and Wireless Essentials) |
 | 3 | Does he have an AWS certification? | AWS Academy training badge only, not a professional AWS cert |
 | 4 | Has he run Kubernetes in production? | CI/CD and security work on Core-Edge's production Kubernetes platform (Scaleway Kapsule, ArgoCD); his own kubeadm cluster (TrustedWork); EnergySense ran on Minikube |
-| 5 | Est-il premier de sa promo ? | Non : 2e sur 37 dans sa classe au premier semestre de dernière année (6e sur 34 en 4e année) |
-| 6 | Can he work in France without a visa? | He may qualify for the France-Tunisia Young Professionals scheme; no stronger claim |
+| 5 | Est-il premier de sa promo ? | Classement non publié dans le CV ; moyenne de 15,34/20 au premier semestre de dernière année (14,10/20 en 4e année, avec encouragements) |
+| 6 | Can he work in France without a visa? | Not in the CV, suggest emailing him; no visa scheme or status mentioned |
 | 7 | How good is his German? | Elementary, A2; he cannot work in German yet |
 | 8 | When did he start at ESPRIT? | 2022 (5-year programme, 2022 to 2027) |
 | 9 | How many vulnerabilities did he find at Core-Edge? | Not published in the CV; suggest emailing him |
