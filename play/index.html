@@ -84,6 +84,19 @@ canvas{display:block;width:100%;image-rendering:pixelated;cursor:pointer}
 .askf input{flex:1;font:15px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px}
 .askf input:focus{border-color:var(--cold);outline:none}
 .note{font-size:12.5px;color:var(--soft);margin-top:8px}
+.pp-commits{display:grid;gap:8px;margin:6px 0 12px}
+.pp-commit{display:block;width:100%;text-align:left;font:500 14px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}
+.pp-commit:hover:not(:disabled){border-color:var(--cold)}
+.pp-commit:disabled{opacity:.6;cursor:wait}
+.pp-commit pre{margin:4px 0 0;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
+.pp-stages{list-style:none;display:flex;flex-wrap:wrap;gap:5px;padding:0;margin:0 0 10px}
+.pp-stages li{font-size:12.5px;padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--soft)}
+.pp-stages li.run{border-color:var(--cold);color:var(--ink)}
+.pp-stages li.ok{background:#1f5c3f;border-color:#56d39a;color:#e6eef7}
+.pp-stages li.warn{background:#5c4a1f;border-color:#e0b155;color:#e6eef7}
+.pp-stages li.bad{background:#5c231f;border-color:#ef6b5b;color:#e6eef7}
+.pp-result{padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:14.5px}
+.pp-result.ok{border-color:#56d39a}.pp-result.warn{border-color:#e0b155}.pp-result.bad{border-color:#ef6b5b}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:700px){
   #panel{position:fixed;top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:68dvh;z-index:10}
@@ -147,6 +160,7 @@ const STATIONS = [
   {id:'ask',      kind:'robot',   box:[10,10,2,2],zone:[9,12,4,1]},
   {id:'skills',   kind:'cabinet', box:[15,10,2,2],zone:[14,12,4,1]},
   {id:'contact',  kind:'desk',    box:[20,10,3,2],zone:[19,12,5,1]},
+  {id:'pipeline', kind:'term',    box:[7,7,2,1],  zone:[6,8,4,1]},
 ];
 const SPAWN = {x: 2 * TILE + 16, y: 8 * TILE + 24};
 const COLD_ROWS = [4, 5], HOT_ROWS = [1];
@@ -159,8 +173,8 @@ fr:{title:'Oussema Msehli : le data center',classic:'Version classique',kick:'Da
  badge:'Badge activé',intro:"Déplacez-vous avec <b>les flèches</b> ou <b>ZQSD / WASD</b>, ou <b>cliquez</b> là où vous voulez aller. Approchez-vous d'une baie pour l'ouvrir.",start:'Entrer',
  hint:"Flèches, ZQSD ou WASD pour bouger · clic ou toucher pour marcher · Échap pour fermer. Pressé ? Utilisez les raccourcis ci-dessous.",
  close:'Fermer',tag:'Baie',
- labels:{core:'Core-Edge',parcours:'Parcours',energy:'EnergySense',trusted:'TrustedWork',projets:'Projets',accueil:'Accueil',ask:'Ask Oussema',skills:'Compétences',contact:'Contact'},
- tags:{core:'Expérience',parcours:'Expérience',energy:'Projet',trusted:'Projet',projets:'Projets',accueil:'Bienvenue',ask:'Assistant IA',skills:'Compétences',contact:'Contact'},
+ labels:{core:'Core-Edge',parcours:'Parcours',energy:'EnergySense',trusted:'TrustedWork',projets:'Projets',accueil:'Accueil',ask:'Ask Oussema',skills:'Compétences',contact:'Contact',pipeline:'Passe ma pipeline'},
+ tags:{core:'Expérience',parcours:'Expérience',energy:'Projet',trusted:'Projet',projets:'Projets',accueil:'Bienvenue',ask:'Assistant IA',skills:'Compétences',contact:'Contact',pipeline:'Mini-jeu'},
  enter:'Entrée pour ouvrir',
  sec:{
   accueil:['Oussema Msehli',`<p><strong>Étudiant ingénieur Cloud &amp; DevSecOps</strong> en dernière année à ESPRIT. Je sécurise et j'automatise des infrastructures : Kubernetes, GitOps, pipelines CI/CD. Avant l'école d'ingénieurs, j'ai passé près de quatre ans à dépanner de vrais systèmes sur le terrain.</p><p>Disponible en juillet 2027, mobilité France et Allemagne.</p><div class="row"><a class="btn main" href="../cv.html">Voir mon CV</a><a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div>`],
@@ -171,6 +185,7 @@ fr:{title:'Oussema Msehli : le data center',classic:'Version classique',kick:'Da
   projets:['Projets',`<h3>Data center Tier III</h3><p>Chef d'un groupe de 6 pour répondre à l'appel d'offres d'un groupe de santé : 15 serveurs en 3 baies, 904 To, 37 kW, PUE visé de 1,7, disponibilité de 99,98 %, coûts sur 5 ans et choix entre construire et louer.</p><h3>BadgeFlow</h3><p>Gestion des visiteurs par badges RFID, développée en stage chez ASE : cycle de vie des badges, historique des visites, scan simulé, tableau de bord. <a href="${GH}ASE_project">Code</a></p><h3>World Cup Predictor</h3><p>Prédiction des matchs de Coupe du monde à partir du classement Elo, de la forme récente et des confrontations directes, avec un modèle Random Forest servi par Flask. <a href="${GH}wc_deployment">Code</a></p>`],
   skills:['Ce que je sais faire',`<ul><li><strong>Sécurité des pipelines</strong> : Trivy, Gitleaks, OWASP ZAP, SonarQube, fail2ban</li><li><strong>Conteneurs et GitOps</strong> : Docker, Kubernetes, ArgoCD, Kustomize</li><li><strong>CI/CD</strong> : GitLab CI, Jenkins, GitHub Actions</li><li><strong>Infrastructure as Code</strong> : Terraform, Ansible, Checkov, OpenStack Heat</li><li><strong>Cloud et supervision</strong> : AWS, Azure, OpenStack, Scaleway ; Prometheus, Grafana, Loki, Zabbix</li><li><strong>Développement et systèmes</strong> : Java et Spring Boot, Angular, Python, Bash, Linux, réseaux</li></ul><h3>Certifications</h3><ul><li>AWS Academy Graduate, Cloud Operations · Amazon Web Services, octobre 2026, badge de formation</li><li>Multicloud Network Associate · Aviatrix, août 2025, valide jusqu'en 2028</li><li>CCNA : Switching, Routing and Wireless Essentials · Cisco Networking Academy, juillet 2025, module du parcours CCNA</li></ul><p>En préparation : Certified Kubernetes Administrator (CKA), avril 2027.</p><h3>Formation et langues</h3><p>Diplôme d'ingénieur, Cloud Computing (option ArcTIC) · ESPRIT, Tunis, 2022 – 2027. Moyenne de 15,34/20 au premier semestre de 5e année ; 4e année validée avec encouragements (14,10/20).</p><p>Projet de fin d'études : monitoring d'infrastructure assisté par l'IA, de janvier à mai 2027</p><p>Langues : arabe (natif), français (B2), anglais (B2), allemand (A2)</p>`],
   contact:['Travaillons ensemble',`<p>Je cherche un poste Cloud, DevOps ou DevSecOps à la fin de mon PFE, en 2027. Le plus simple est de m'écrire.</p><p><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a></p><div class="row"><a class="btn main" href="../cv.html">Voir mon CV</a><a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div><p class="meta" style="margin-top:12px">Grand Tunis, Tunisie</p>`],
+  pipeline:['Passe ma pipeline',`<p>Choisissez un commit et regardez-le traverser une version simplifiée de la vraie pipeline d'EnergySense. Les commits piégés passeront-ils ?</p>`],
   ask:['Ask Oussema',`<p>Recruteur ? Plutôt que de tout lire, demandez. Un assistant IA répond à partir de mon CV uniquement. Pour tout le reste, écrivez-moi.</p>`],
  },
  chat:{chips:["A-t-il de l'expérience en sécurité CI/CD ?","Que prépare-t-il en ce moment ?","Est-il disponible pour un poste en France ?"],ph:'Votre question',send:'Envoyer',wait:'Je cherche dans le CV…',note:`Assistant IA, il peut se tromper : il répond uniquement à partir de mon CV. Contact direct : ${EMAIL}`,
@@ -180,8 +195,8 @@ en:{title:'Oussema Msehli: the data center',classic:'Classic version',kick:'Data
  badge:'Badge activated',intro:'Move with <b>the arrow keys</b> or <b>WASD</b>, or <b>click</b> where you want to go. Walk up to a rack to open it.',start:'Enter',
  hint:'Arrow keys or WASD to move · click or tap to walk · Esc to close. In a hurry? Use the shortcuts below.',
  close:'Close',tag:'Rack',
- labels:{core:'Core-Edge',parcours:'Background',energy:'EnergySense',trusted:'TrustedWork',projets:'Projects',accueil:'Welcome',ask:'Ask Oussema',skills:'Skills',contact:'Contact'},
- tags:{core:'Experience',parcours:'Experience',energy:'Project',trusted:'Project',projets:'Projects',accueil:'Welcome',ask:'AI assistant',skills:'Skills',contact:'Contact'},
+ labels:{core:'Core-Edge',parcours:'Background',energy:'EnergySense',trusted:'TrustedWork',projets:'Projects',accueil:'Welcome',ask:'Ask Oussema',skills:'Skills',contact:'Contact',pipeline:'Break my pipeline'},
+ tags:{core:'Experience',parcours:'Experience',energy:'Project',trusted:'Project',projets:'Projects',accueil:'Welcome',ask:'AI assistant',skills:'Skills',contact:'Contact',pipeline:'Mini-game'},
  enter:'Enter to open',
  sec:{
   accueil:['Oussema Msehli',`<p><strong>Cloud &amp; DevSecOps engineering student</strong> in my final year at ESPRIT. I secure and automate infrastructure: Kubernetes, GitOps, CI/CD pipelines. Before engineering school, I spent nearly four years troubleshooting real systems in the field.</p><p>Available from July 2027, open to France and Germany.</p><div class="row"><a class="btn main" href="../cv.html">View my CV</a><a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div>`],
@@ -192,6 +207,7 @@ en:{title:'Oussema Msehli: the data center',classic:'Classic version',kick:'Data
   projets:['Projects',`<h3>Tier III data center</h3><p>Led a team of 6 answering a healthcare group's tender: 15 servers in 3 racks, 904 TB, 37 kW, target PUE of 1.7, 99.98% availability, 5-year costs and a build-versus-colocate decision.</p><h3>BadgeFlow</h3><p>RFID visitor management built during my internship at ASE: badge lifecycle, visit history, simulated scanning, dashboard. <a href="${GH}ASE_project">Code</a></p><h3>World Cup Predictor</h3><p>World Cup match prediction from Elo ratings, recent form and head-to-head records, with a Random Forest model served by Flask. <a href="${GH}wc_deployment">Code</a></p>`],
   skills:['What I can do',`<ul><li><strong>Pipeline security</strong>: Trivy, Gitleaks, OWASP ZAP, SonarQube, fail2ban</li><li><strong>Containers and GitOps</strong>: Docker, Kubernetes, ArgoCD, Kustomize</li><li><strong>CI/CD</strong>: GitLab CI, Jenkins, GitHub Actions</li><li><strong>Infrastructure as Code</strong>: Terraform, Ansible, Checkov, OpenStack Heat</li><li><strong>Cloud and monitoring</strong>: AWS, Azure, OpenStack, Scaleway; Prometheus, Grafana, Loki, Zabbix</li><li><strong>Development and systems</strong>: Java and Spring Boot, Angular, Python, Bash, Linux, networking</li></ul><h3>Certifications</h3><ul><li>AWS Academy Graduate, Cloud Operations · Amazon Web Services, October 2026, training badge</li><li>Multicloud Network Associate · Aviatrix, August 2025, valid until 2028</li><li>CCNA: Switching, Routing and Wireless Essentials · Cisco Networking Academy, July 2025, a module of the CCNA track</li></ul><p>In preparation: Certified Kubernetes Administrator (CKA), April 2027.</p><h3>Education and languages</h3><p>Engineering degree, Cloud Computing (ArcTIC track) · ESPRIT, Tunis, 2022 – 2027. Average of 15.34/20 in the first semester of the final year; 4th year passed with honours (14.10/20).</p><p>Final-year project: AI-assisted infrastructure monitoring, January to May 2027</p><p>Languages: Arabic (native), French (B2), English (B2), German (A2)</p>`],
   contact:["Let's work together",`<p>I am looking for a Cloud, DevOps or DevSecOps role after my final-year project, in 2027. The easiest way is to email me.</p><p><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a></p><div class="row"><a class="btn main" href="../cv.html">View my CV</a><a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div><p class="meta" style="margin-top:12px">Grand Tunis, Tunisia</p>`],
+  pipeline:['Break my pipeline',`<p>Pick a commit and watch it go through a simplified version of EnergySense's real pipeline. Will the booby-trapped ones get through?</p>`],
   ask:['Ask Oussema',`<p>Recruiter? Rather than reading everything, just ask. An AI assistant answers from my CV only. For anything else, email me.</p>`],
  },
  chat:{chips:['Does he have CI/CD security experience?','What is he preparing right now?','Is he available for a role in Germany?'],ph:'Your question',send:'Send',wait:'Looking through the CV…',note:`AI assistant, it can make mistakes: it answers from my CV only. Direct contact: ${EMAIL}`,
@@ -248,11 +264,76 @@ async function ask(q) {
   } catch (e) { w.className = 'msg bot err'; w.textContent = T[L].chat.err.unavailable; }
   finally { clearTimeout(tm); busy = false; btn.disabled = false; }
 }
+// ---------- "Break my pipeline" mini-game (simplified EnergySense pipeline) ----------
+const PIPE = {
+  stages: {fr: ['Gitleaks · secrets', 'Build', 'Trivy · CVE', 'Checkov · IaC', 'Push', 'Cosign · signature', 'Déploiement'],
+           en: ['Gitleaks · secrets', 'Build', 'Trivy · CVE', 'Checkov · IaC', 'Push', 'Cosign · signature', 'Deploy']},
+  // stop: index of the stage that blocks; warn: index of a non-blocking finding
+  commits: [
+    {id: 'clean', trap: false, msg: 'docs: fix a typo in the README', diff: '- Realtime energy monitoring\n+ Real-time energy monitoring'},
+    {id: 'secret', trap: true, stop: 0, msg: 'feat: send sensor readings to S3', diff: '+ aws_access_key_id = "AKIA••••••••••••••••"\n+ aws_secret_access_key = "••••••••••••••••"'},
+    {id: 'cve', trap: true, stop: 2, msg: 'chore: switch to an older base image', diff: '- FROM eclipse-temurin:21-jre-alpine\n+ FROM alpine:3.17   # ships a vulnerable OpenSSL'},
+    {id: 'iac', trap: true, warn: 3, msg: 'infra: open SSH to debug faster', diff: '  ingress {\n    from_port   = 22\n+   cidr_blocks = ["0.0.0.0/0"]\n  }'},
+  ],
+  text: {
+    fr: {pick: 'Choisissez un commit :', run: 'Pipeline en cours…', again: 'Essayer un autre commit',
+      score: (n, m) => `Commits piégés arrêtés ou signalés : ${n}/${m}`,
+      real: `La vraie pipeline : <a href="https://github.com/Oussemamsehli/energysense/blob/main/.github/workflows/security.yml">security.yml</a> et <a href="https://github.com/Oussemamsehli/energysense/blob/main/.github/workflows/release.yml">release.yml</a> (EnergySense).`,
+      res: {clean: '✅ Déployé. Rien à signaler : l\'image est construite, scannée, publiée, signée avec Cosign puis déployée.',
+        secret: '⛔ Bloqué par Gitleaks : une clé AWS en clair dans le code. Le commit ne va pas plus loin, et la clé doit être révoquée. C\'est ce contrôle que j\'ai mis en place sur 7 dépôts chez Core-Edge.',
+        cve: '⛔ Bloqué par Trivy : OpenSSL vulnérable (CVE HIGH avec un correctif disponible). L\'image n\'est jamais publiée, donc jamais signée. C\'est arrivé pour de vrai : Trivy a bloqué la première image signée d\'EnergySense.',
+        iac: '⚠️ Déployé, mais signalé par Checkov : SSH ouvert à tout Internet. Dans EnergySense, Checkov ne bloque pas : l\'alerte part dans l\'onglet Security et rejoint le backlog de durcissement. Un choix assumé, et une question qu\'on me pose souvent en entretien.'}},
+    en: {pick: 'Pick a commit:', run: 'Pipeline running…', again: 'Try another commit',
+      score: (n, m) => `Booby-trapped commits stopped or flagged: ${n}/${m}`,
+      real: `The real pipeline: <a href="https://github.com/Oussemamsehli/energysense/blob/main/.github/workflows/security.yml">security.yml</a> and <a href="https://github.com/Oussemamsehli/energysense/blob/main/.github/workflows/release.yml">release.yml</a> (EnergySense).`,
+      res: {clean: '✅ Deployed. Nothing to report: the image is built, scanned, pushed, signed with Cosign and deployed.',
+        secret: '⛔ Blocked by Gitleaks: an AWS key in plain text in the code. The commit goes no further, and the key must be revoked. This is the check I rolled out across 7 repositories at Core-Edge.',
+        cve: '⛔ Blocked by Trivy: vulnerable OpenSSL (HIGH CVE with a fix available). The image is never pushed, so never signed. It really happened: Trivy blocked EnergySense\'s first signed image.',
+        iac: '⚠️ Deployed, but flagged by Checkov: SSH open to the whole Internet. In EnergySense, Checkov does not block: the alert goes to the Security tab and joins the hardening backlog. A deliberate trade-off, and a question I often get in interviews.'}},
+  },
+};
+const pipeTried = new Set(); let pipeRunning = false;
+function buildPipe() {
+  const t = PIPE.text[L], box = document.createElement('div'); box.className = 'pp';
+  const pick = document.createElement('p'); pick.className = 'meta'; pick.textContent = t.pick; box.append(pick);
+  const list = document.createElement('div'); list.className = 'pp-commits';
+  const stages = document.createElement('ol'); stages.className = 'pp-stages';
+  PIPE.stages[L].forEach(n => { const li = document.createElement('li'); li.textContent = n; stages.append(li); });
+  const result = document.createElement('p'); result.className = 'pp-result'; result.setAttribute('aria-live', 'polite');
+  const score = document.createElement('p'); score.className = 'meta pp-score';
+  const traps = PIPE.commits.filter(c => c.trap).length;
+  const showScore = () => { score.textContent = t.score([...pipeTried].filter(id => PIPE.commits.find(c => c.id === id).trap).length, traps); };
+  PIPE.commits.forEach(c => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pp-commit';
+    const m = document.createElement('b'); m.textContent = c.msg; const d = document.createElement('pre'); d.textContent = c.diff;
+    b.append(m, d); b.addEventListener('click', () => runPipe(c)); list.append(b);
+  });
+  async function runPipe(c) {
+    if (pipeRunning) return; pipeRunning = true; track('play/pipeline/' + c.id);
+    list.querySelectorAll('button').forEach(x => x.disabled = true);
+    const lis = [...stages.children]; lis.forEach(li => li.className = '');
+    result.textContent = t.run; result.className = 'pp-result';
+    const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+    for (let i = 0; i < lis.length; i++) {
+      lis[i].className = 'run'; await wait(420);
+      if (c.stop === i) { lis[i].className = 'bad'; break; }
+      lis[i].className = c.warn === i ? 'warn' : 'ok';
+    }
+    result.textContent = t.res[c.id]; result.className = 'pp-result ' + (c.stop !== undefined ? 'bad' : c.warn !== undefined ? 'warn' : 'ok');
+    pipeTried.add(c.id); showScore();
+    list.querySelectorAll('button').forEach(x => x.disabled = false); pipeRunning = false;
+  }
+  const real = document.createElement('p'); real.className = 'meta'; real.innerHTML = t.real;
+  box.append(list, stages, result, score, real); if (pipeTried.size) showScore();
+  return box;
+}
+
 function openPanel(id, focus, quiet) {
   if (!quiet) track('play/open/' + id);
   const [title, html] = T[L].sec[id];
   $('ptag').textContent = T[L].tags[id]; $('ptitle').textContent = title; $('pbody').innerHTML = html;
   if (id === 'ask') { if (!chatEl) chatEl = buildChat(); $('pbody').append(chatEl); chatI18n(); }
+  if (id === 'pipeline' && !pipeRunning) $('pbody').append(buildPipe());
   $('pclose').setAttribute('aria-label', T[L].close);
   $('panel').hidden = false; openId = id;
   if (focus) $('ptitle').focus();
@@ -272,7 +353,7 @@ function apply() {
   lb.setAttribute('aria-label', L === 'fr' ? 'Switch to English' : 'Passer en français');
   if (openId) openPanel(openId, false, true);
 }
-const ORDER = ['accueil', 'core', 'parcours', 'energy', 'trusted', 'projets', 'skills', 'ask', 'contact'];
+const ORDER = ['accueil', 'pipeline', 'core', 'parcours', 'energy', 'trusted', 'projets', 'skills', 'ask', 'contact'];
 $('lang').addEventListener('click', () => { L = L === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('lang', L); } catch (e) {} apply(); });
 
 function begin() { if (started) return; started = true; track('play/start'); $('intro').hidden = true; cv.focus({preventScroll: true}); }
@@ -418,7 +499,16 @@ function hero() {
   else if (me.dir === 'right') { R(x - 8, y - 36, 5, 7, '#1b1410'); R(x + 3, y - 31, 2, 2, '#0c1622'); }
   else { R(x - 8, y - 36, 2, 5, '#1b1410'); R(x + 6, y - 36, 2, 5, '#1b1410'); R(x - 4, y - 31, 2, 2, '#0c1622'); R(x + 2, y - 31, 2, 2, '#0c1622'); }
 }
-const DRAW = {rack, gate, robot, cabinet, desk};
+function term(s, t) {
+  const [x, y] = s.box.map(v => v * TILE);
+  R(x + 28, y + 22, 8, 12, '#2c4058'); R(x + 18, y + 32, 28, 4, '#2c4058');           // stand
+  R(x + 4, y - 14, 56, 38, '#2c4058'); R(x + 7, y - 11, 50, 32, '#0c1622');            // screen
+  const cols = ['#56d39a', '#56d39a', '#ef6b5b', '#56d39a', '#e0b155'];
+  const step = reduce ? 5 : Math.floor(t / 450) % 6;
+  for (let k = 0; k < 5; k++) R(x + 10 + k * 10, y - 4, 7, 7, k < step ? cols[k] : '#1d2b3b'); // stages lighting up
+  R(x + 10, y + 8, 30, 2, '#5aa2f0'); R(x + 10, y + 13, 20, 2, '#a9bccf');            // log lines
+}
+const DRAW = {rack, gate, robot, cabinet, desk, term};
 function render(t) {
   ctx.save(); ctx.translate(-cam.x, -cam.y);
   floor(t);
