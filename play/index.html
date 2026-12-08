@@ -9,7 +9,7 @@
 <meta property="og:description" content="My portfolio as a small game: walk between the racks, each one opens a part of my Cloud &amp; DevSecOps background.">
 <meta property="og:url" content="https://oussemamsehli.github.io/play/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://oussemamsehli.github.io/og/play.png?v=2">
+<meta property="og:image" content="https://oussemamsehli.github.io/og/play.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Pixel-art data center with labelled racks and an avatar">
@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://oussemamsehli.github.io/play/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* The portfolio as a walkable data center. The engine (movement, collision, zones) knows nothing
    about the content: the room layout is the STATIONS data below, the text is the T dictionary,
@@ -25,7 +25,7 @@
 :root{color-scheme:dark;--bg:#0c1622;--ink:#e6eef7;--soft:#a9bccf;--line:#22364c;--panel:#122236;--hot:#e08a55;--cold:#5aa2f0}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--cold);outline-offset:2px}
 .wrap{width:100%;max-width:1180px;margin:0 auto;padding-inline:max(3vw,12px)}
@@ -44,14 +44,14 @@ h1{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:cl
 canvas{display:block;width:100%;image-rendering:pixelated;cursor:pointer}
 .hint{color:var(--soft);font-size:14px;margin:10px 0 0}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 28px}
-.jump button{font:500 14px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;min-height:38px;cursor:pointer}
+.jump button{font:500 14px "Inter",sans-serif;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;min-height:38px;cursor:pointer}
 .jump button:hover{border-color:var(--cold)}
 [hidden]{display:none!important}
 .intro{position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,12,20,.72);padding:16px}
 .intro .card{max-width:430px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
 .intro .card p{margin:0 0 14px;color:var(--soft)}
 .intro .card b{color:var(--ink)}
-.badge{display:inline-block;font:600 12px "IBM Plex Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--bg);background:var(--hot);border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.badge{display:inline-block;font:600 12px "Inter",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--bg);background:var(--hot);border-radius:6px;padding:3px 8px;margin-bottom:10px}
 #panel{position:absolute;top:12px;right:12px;bottom:12px;width:min(400px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;flex-direction:column}
 #panel[hidden]{display:none}
 .ph{display:flex;align-items:start;justify-content:space-between;gap:10px;padding:16px 16px 6px}
@@ -78,14 +78,14 @@ canvas{display:block;width:100%;image-rendering:pixelated;cursor:pointer}
 .msg.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
 .msg.wait,.msg.err{color:var(--soft);font-style:italic}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.chips button{font:500 13.5px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;text-align:left}
+.chips button{font:500 13.5px "Inter",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;text-align:left}
 .chips button:hover{border-color:var(--cold)}
 .askf{display:flex;gap:6px;margin-top:6px}
-.askf input{flex:1;font:15px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px}
+.askf input{flex:1;font:15px "Inter",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:0 12px;min-height:44px}
 .askf input:focus{border-color:var(--cold);outline:none}
 .note{font-size:12.5px;color:var(--soft);margin-top:8px}
 .pp-commits{display:grid;gap:8px;margin:6px 0 12px}
-.pp-commit{display:block;width:100%;text-align:left;font:500 14px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}
+.pp-commit{display:block;width:100%;text-align:left;font:500 14px "Inter",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}
 .pp-commit:hover:not(:disabled){border-color:var(--cold)}
 .pp-commit:disabled{opacity:.6;cursor:wait}
 .pp-commit pre{margin:4px 0 0;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
@@ -432,7 +432,7 @@ function floor(t) {
     if (cold || hot) for (let j = 6; j < TILE; j += 8) for (let i = 6; i < TILE; i += 8) R(px + i, py + j, 2, 2, cold ? C.coldDot : C.hotDot);
   }
   // wall sign
-  ctx.fillStyle = '#5a7590'; ctx.font = '500 11px "IBM Plex Mono", monospace'; ctx.textAlign = 'left'; ctx.fillText('DC-TUN-01', 2 * TILE, 20);
+  ctx.fillStyle = '#5a7590'; ctx.font = '500 11px "JetBrains Mono", monospace'; ctx.textAlign = 'left'; ctx.fillText('DC-TUN-01', 2 * TILE, 20);
 }
 function zoneGlow(s, t) {
   const [x, y, w, h] = s.zone, a = reduce ? 0.35 : 0.25 + 0.15 * Math.sin(t / 400 + x);
@@ -479,9 +479,9 @@ function desk(s, t) {
 function label(s) {
   const text = T[L].labels[s.id]; const [x, y, w] = s.box; const cx = (x + w / 2) * TILE;
   const ty = s.kind === 'rack' ? y * TILE - 20 : s.kind === 'robot' ? y * TILE - 12 : y * TILE - 14;
-  ctx.font = '500 11.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+  ctx.font = '500 11.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
   const tw = ctx.measureText(text).width + 14;
-  ctx.fillStyle = insideId === s.id ? '#ffb224' : 'rgba(7,9,12,.88)'; roundRect(cx - tw / 2, ty - 13, tw, 18, 2); ctx.fill();
+  ctx.fillStyle = insideId === s.id ? '#FF4D00' : 'rgba(7,9,12,.88)'; roundRect(cx - tw / 2, ty - 13, tw, 18, 2); ctx.fill();
   ctx.fillStyle = insideId === s.id ? '#0c1622' : C.label; ctx.fillText(text, cx, ty);
 }
 function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
@@ -520,8 +520,8 @@ function render(t) {
   for (const s of STATIONS) label(s);
   const here = STATIONS.find(v => inZone(v, me.x, me.y));
   if (started && here && openId !== here.id) {
-    const text = T[L].enter; ctx.font = '500 11.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
-    const tw = ctx.measureText(text).width + 14; ctx.fillStyle = '#ffb224'; roundRect(me.x - tw / 2, me.y - 64, tw, 18, 2); ctx.fill();
+    const text = T[L].enter; ctx.font = '500 11.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+    const tw = ctx.measureText(text).width + 14; ctx.fillStyle = '#FF4D00'; roundRect(me.x - tw / 2, me.y - 64, tw, 18, 2); ctx.fill();
     ctx.fillStyle = '#0c1622'; ctx.fillText(text, me.x, me.y - 51);
   }
   ctx.restore();

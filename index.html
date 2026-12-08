@@ -4,380 +4,675 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oussema Msehli</title>
-<meta name="description" content="Oussema Msehli, étudiant ingénieur Cloud & DevSecOps à ESPRIT. Kubernetes, GitOps, sécurité CI/CD, Terraform. Disponible en juillet 2027, mobilité France et Allemagne.">
+<meta name="description" content="Oussema Msehli, ingénieur DevSecOps & Cloud junior. Kubernetes, GitOps, sécurité CI/CD, Terraform. Disponible en juillet 2027, mobilité France et Allemagne.">
+<meta name="theme-color" content="#0A0A0A">
 <meta property="og:title" content="Oussema Msehli, Cloud &amp; DevSecOps">
 <meta property="og:description" content="Étudiant ingénieur Cloud &amp; DevSecOps à ESPRIT : stages, projets (EnergySense, TrustedWork), compétences et CV.">
 <meta property="og:url" content="https://oussemamsehli.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://oussemamsehli.github.io/og/portfolio.png?v=2">
+<meta property="og:image" content="https://oussemamsehli.github.io/og/portfolio.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Oussema Msehli, Cloud &amp; DevSecOps: portfolio">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday, personal: calm and precise, like a well-drawn installation plan
-   IDEA a refrigeration circuit drawing that is also a DevSecOps pipeline: the career change in one loop
-   PICTURE the circuit, copper hot side and blue cold side, a token flowing, a switch between 2018 and 2026 labels
-   COLOUR white ground, ink navy, copper for the hot line and accents, cold blue for the cloud side
-   TYPE Archivo expanded for titles, IBM Plex Sans for text
-   LAYOUT laptop: name and intro across the top, circuit full width beneath; phone: name, circuit, actions */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1622);--ink:light-dark(#0f2a44,#e6eef7);--soft:light-dark(#4b6077,#a9bccf);--line:light-dark(#d9e2ec,#22364c);--panel:light-dark(#f3f7fb,#122236);--hot:light-dark(#c2622d,#e08a55);--cold:light-dark(#1c6fd1,#5aa2f0)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:112%;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:28px}
-h3{font-size:20px;font-weight:700}
-p{margin:0}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
-.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:8px 16px;padding:12px max(5vw,16px);flex-wrap:wrap}
-.logo{margin-right:auto;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;text-decoration:none;font-size:18px}
-.nav{display:flex;gap:6px;flex-wrap:wrap}
-.nav a{text-decoration:none;color:var(--soft);padding:10px 12px;border-radius:8px;font-size:15px}
-.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--panel)}
-.lang{font:600 15px "IBM Plex Sans",sans-serif;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;min-height:42px;cursor:pointer}
-.lang:hover{border-color:var(--cold)}
-:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
-.hero{padding-bottom:24px}
-.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
-.name{font-size:clamp(46px,8vw,96px);font-weight:800}
-.lede{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin-bottom:22px}
-.lede strong{color:var(--ink);font-weight:600}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.term-btn span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--hot);margin-right:6px}
-#term{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 40px);padding:0;border:1px solid #22364c;border-radius:14px;background:#0b1220;color:#d6e2ee;box-shadow:0 24px 70px rgba(0,0,0,.5);overflow:hidden}
-#term[open]{display:flex;flex-direction:column}
-#term::backdrop{background:rgba(5,10,18,.6)}
-.tw-bar{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#121c2c;border-bottom:1px solid #22364c;font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a9bccf}
-.tw-bar #termtitle{flex:1}
-.tw-dots{display:inline-flex;gap:6px}.tw-dots i{width:11px;height:11px;border-radius:50%;background:#ef6b5b}.tw-dots i:nth-child(2){background:#e0b155}.tw-dots i:nth-child(3){background:#56d39a}
-.tw-x{background:none;border:0;color:#d6e2ee;font-size:22px;line-height:1;cursor:pointer;width:36px;height:36px;border-radius:8px}
-.tw-x:hover{background:#22364c}
-.tw-out{margin:0;padding:14px 16px;overflow:auto;flex:1;min-height:240px;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:#d6e2ee}
-.tw-out .pr{color:#56d39a}.tw-out .cm{color:#e6eef7}.tw-out .cur{display:inline-block;width:8px;height:15px;background:#d6e2ee;vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.tw-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid #22364c;background:#121c2c}
-.tw-foot code{flex:1;min-width:200px;font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:#56d39a;user-select:all}
-.tw-foot .btn.main{background:#5aa2f0;border-color:#5aa2f0;color:#0b1220;min-height:38px;font-size:14px}
-.tw-link{color:#a9bccf;font-size:13.5px}
-.live{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:7px 14px 7px 12px;border:1.5px solid var(--line);border-radius:999px;font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:none;background:var(--panel)}
-.live:hover{border-color:var(--cold)}
-.live b{font-weight:600}
-.ld{width:10px;height:10px;border-radius:50%;background:light-dark(#1f8a55,#56d39a);box-shadow:0 0 0 0 light-dark(#1f8a5566,#56d39a66);animation:pulse 2s infinite;flex:none}
-.live.down .ld{background:light-dark(#c0392b,#ef6b5b);box-shadow:none;animation:none}
-.live .arr{color:var(--soft)}
-@keyframes pulse{0%{box-shadow:0 0 0 0 light-dark(#1f8a5566,#56d39a66)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);font-weight:600;text-decoration:none;font-size:15.5px}
-.btn.main{background:var(--ink);color:var(--bg)}
-.btn:hover{border-color:var(--cold)}
-.btn.main:hover{background:var(--cold);border-color:var(--cold)}
-.circuit{margin-top:clamp(24px,3vw,40px);border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:18px}
-.ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 4px 10px}
-.ctl p{color:var(--soft);font-size:15px;max-width:44em}
-.switch{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;padding:3px;background:var(--bg)}
-.switch button{font:600 15px "IBM Plex Sans",sans-serif;border:0;background:none;color:var(--soft);padding:0 14px;min-height:42px;border-radius:9px;cursor:pointer}
-.switch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.fig{position:relative;height:clamp(300px,34vw,400px)}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{paint-order:stroke;stroke:var(--panel);stroke-width:5px;font-family:"IBM Plex Sans",sans-serif}
-.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--soft);padding:8px 4px 0}
-.legend i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:8px;vertical-align:middle}
-.span{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-.track{position:relative;height:54px;border-radius:12px;overflow:hidden;display:flex}
-.track div{display:flex;align-items:center;padding:0 14px;color:#fff;font-weight:600;font-size:14.5px;white-space:nowrap}
-.years{position:relative;height:22px;font-size:13.5px;color:var(--soft)}
-.years span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.marks{position:relative;height:34px}
-.marks span{position:absolute;top:0;transform:translateX(-50%);font-size:13.5px;white-space:nowrap;padding-top:12px;color:var(--ink)}
-.marks span::before{content:"";position:absolute;left:50%;top:0;width:2px;height:9px;background:var(--ink)}
-.jobs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;margin-top:40px}
-.job{border-top:2px solid var(--line);padding-top:16px}
-.job.now{border-top-color:var(--cold)}
-.job.past{border-top-color:var(--hot)}
-.when{color:var(--soft);font-size:14.5px;white-space:nowrap}
-.org{color:var(--soft);margin:2px 0 10px}
-ul{margin:0;padding-left:20px}
-li{margin-bottom:6px}
-li::marker{color:var(--cold)}
-.feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(20px,3vw,36px);border-radius:18px;background:var(--ink);color:var(--bg)}
-.feature p{opacity:.88;margin:12px 0 18px}
-.feature .tags span{border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
-.feature a{color:var(--bg)}
-.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:15px}
-.flow span{padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--bg) 12%,transparent)}
-.flow b{color:var(--hot);font-weight:700}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:14px;white-space:nowrap}
-.list{margin-top:8px}
-.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
-.row p{color:var(--soft)}
-.row .tags{margin-top:10px}
-.lnk{font-weight:600;white-space:nowrap;text-underline-offset:3px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:28px 40px}
-.cols h3{font-size:17px;margin-bottom:8px}
-.cols p{color:var(--soft)}
-.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
-.cert{padding:14px 0;border-bottom:1px solid var(--line)}
-.cert b{display:block;font-weight:600}
-.cert span{color:var(--soft);font-size:15px}
-.contact{background:var(--panel);border-top:1px solid var(--line)}
-.mail{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(24px,4.4vw,48px);letter-spacing:-.02em;text-decoration:none;overflow-wrap:anywhere;display:inline-block;margin:8px 0 24px;border-bottom:3px solid var(--hot)}
-.mail:hover{color:var(--cold);border-color:var(--cold)}
-footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-[hidden]{display:none!important}
-.ask-lede{color:var(--soft);max-width:40em;margin:-12px 0 20px}
-.chat{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:18px;max-width:880px}
-.log{display:flex;flex-direction:column;gap:10px;max-height:440px;overflow-y:auto;margin-bottom:14px}
-.log:empty{display:none}
-.msg{padding:10px 14px;border-radius:12px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.user{align-self:flex-end;background:var(--ink);color:var(--bg)}
-.msg.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
-.msg.wait,.msg.err{color:var(--soft);font-style:italic}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.chips button{font:500 14.5px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;text-align:left}
-.chips button:hover{border-color:var(--cold)}
-.askform{display:flex;gap:8px}
-.askform input{flex:1;font:16px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:0 14px;min-height:46px}
-.askform input:focus{border-color:var(--cold)}
-.askform .btn{font-family:inherit;cursor:pointer}
-.askform .btn:disabled{opacity:.55;cursor:wait}
-.asknote{font-size:13.5px;color:var(--soft);margin-top:10px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:900px){.intro,.feature,.two{grid-template-columns:minmax(0,1fr)}.jobs{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.nav{order:3;width:100%}.lang{order:2}.nav a{padding:10px 8px;font-size:14px}.track div{font-size:13px;padding:0 10px}.marks{height:58px}.marks span:nth-child(even){padding-top:34px}.marks span:nth-child(even)::before{height:31px}}
-@media(prefers-reduced-motion:reduce){.tok{display:none}.ld{animation:none}.tw-out .cur{animation:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- Anonymous visit counts (GoatCounter: no cookies, no personal data). Pinned with SRI. -->
 <script data-goatcounter="https://oussemamsehli.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
-<!-- Shared "ops console" design system: overrides this page's tokens and components. -->
-<link rel="stylesheet" href="/assets/console.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ── Direction ────────────────────────────────────────────────────────────────
+   Editorial, quiet-brutalist. Near-black paper, warm off-white ink, ONE signal
+   colour (#FF4D00, "the leak"). Syne for display, Instrument Serif italic for the
+   human voice, JetBrains Mono for metadata, Inter for reading.
+   The idea: "Du commit à la prod, sans fuite." Secrets, CVEs, misconfigs: leaks.
+   ─────────────────────────────────────────────────────────────────────────── */
+:root{
+  --bg:#0A0A0A;--bg2:#121211;--bg3:#1A1A18;
+  --ink:#F4F3EF;--soft:#A6A49D;--dim:#6F6D67;
+  --line:rgba(244,243,239,.12);--line2:rgba(244,243,239,.22);
+  --acc:#FF4D00;--ok:#3DDC84;--bad:#FF5F5F;
+  --display:"Syne",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--sans:"Inter",system-ui,sans-serif;
+  --pad:clamp(18px,4vw,56px);--ease:cubic-bezier(.19,1,.22,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+::selection{background:var(--acc);color:#0A0A0A}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--acc);color:#0A0A0A;padding:10px 14px;font:500 13px var(--mono)}
+.skip:focus{top:12px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;text-transform:none}
+.acc{color:var(--acc)}
+.wrap{padding-inline:var(--pad);max-width:1600px;margin-inline:auto}
+
+/* grain: a fixed SVG noise layer, very faint */
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ── Reveal choreography ─────────────────────────────────────────────────── */
+.line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.line>span{display:inline-block}
+[data-fit] .line>span{white-space:nowrap}
+.js .line>span{transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.js .in .line>span,.js .line.in>span{transform:none}
+.js .in .line:nth-child(2)>span{transition-delay:.08s}.js .in .line:nth-child(3)>span{transition-delay:.16s}.js .in .line:nth-child(4)>span{transition-delay:.24s}
+.js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+/* ── Top bar + dock ──────────────────────────────────────────────────────── */
+.topbar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px var(--pad)}
+.brand{display:flex;align-items:center;gap:12px;font:700 15px var(--display);letter-spacing:-.01em}
+.brand i{width:9px;height:9px;background:var(--acc);display:inline-block}
+.topbar .mono{color:var(--soft)}
+.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:2px;padding:6px;
+  background:rgba(18,18,17,.78);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border:1px solid var(--line2);border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.55);max-width:calc(100vw - 20px)}
+.dock a,.dock button{position:relative;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:2px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);white-space:nowrap;transition:color .25s,background .25s}
+.dock a sup{font-size:9px;color:var(--dim);transition:color .25s}
+.dock a:hover,.dock button:hover{color:var(--ink);background:rgba(244,243,239,.06)}
+.dock a.on{color:var(--ink)}
+.dock a.on sup{color:var(--acc)}
+.dock a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:1px;background:var(--acc)}
+.dock .sep{width:1px;height:22px;background:var(--line2);margin:0 4px}
+.dock .cv{background:var(--acc);color:#0A0A0A!important;font-weight:500}
+.dock .cv:hover{background:var(--ink)!important}
+
+/* ── Hero ────────────────────────────────────────────────────────────────── */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--pad) clamp(28px,4vw,48px);overflow:hidden}
+.hero-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px 24px;border-top:1px solid var(--line);padding-top:14px;color:var(--soft);margin-bottom:clamp(18px,3vw,36px)}
+.hero-meta b{color:var(--ink);font-weight:500}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 0 rgba(61,220,132,.5);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.display{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(36px,8vw,170px);line-height:.86;letter-spacing:-.045em}
+.display .serif{font-size:1.06em;line-height:.8;color:var(--acc);letter-spacing:-.03em;padding-right:.08em}
+.hero-low{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,90px);align-items:end;margin-top:clamp(28px,4vw,56px)}
+.lede{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--soft);max-width:31em}
+.lede strong{color:var(--ink);font-weight:500}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 20px;border:1px solid var(--line2);border-radius:2px;font:500 12.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);overflow:hidden;isolation:isolate;transition:color .45s var(--ease),border-color .45s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:translateY(101%);transition:transform .55s var(--ease)}
+.btn:hover{color:#0A0A0A;border-color:var(--ink)}
+.btn:hover::before{transform:none}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#0A0A0A}
+.btn .k{color:var(--acc);transition:color .45s}
+.btn:hover .k{color:#0A0A0A}
+.btn .arr{display:inline-block;transition:transform .45s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--soft);border-bottom:1px solid var(--line2);padding-bottom:3px;transition:color .3s,border-color .3s}
+.live:hover{color:var(--ink);border-color:var(--acc)}
+.live b{color:var(--ink);font-weight:500}
+.live.down .dot{background:var(--bad);animation:none;box-shadow:none}
+
+/* the pipeline console */
+.console{position:relative;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(244,243,239,.035),rgba(244,243,239,.01));border-radius:2px;font:400 13px/1.75 var(--mono);color:var(--soft)}
+.console-h{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.console-h b{color:var(--ink);font-weight:500}
+.console-b{padding:14px 16px 16px;min-height:calc(8 * 1.75em + 30px);white-space:pre;overflow:hidden}
+.console-b .p{color:var(--acc)}.console-b .ok{color:var(--ok)}.console-b .w{color:var(--ink)}
+.caret{display:inline-block;width:.6em;height:1.1em;background:var(--acc);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.stages{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.stages span{padding:9px 0;text-align:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-right:1px solid var(--line);transition:color .3s,background .3s}
+.stages span:last-child{border-right:0}
+.stages span.on{color:#0A0A0A;background:var(--acc)}
+.stages span.done{color:var(--ink)}
+.scroll-cue{position:absolute;bottom:clamp(28px,4vw,48px);right:calc(var(--pad) / 3);writing-mode:vertical-rl;color:var(--dim);display:flex;align-items:center;gap:12px}
+.scroll-cue::after{content:"";width:1px;height:64px;background:linear-gradient(var(--dim),transparent)}
+
+/* ── Marquee ─────────────────────────────────────────────────────────────── */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:clamp(14px,2vw,22px) 0;user-select:none}
+.mq{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee.rev .mq{animation-direction:reverse;animation-duration:46s}
+.marquee:hover .mq{animation-play-state:paused}
+.mq span{font:800 clamp(30px,5.2vw,80px)/1 var(--display);text-transform:uppercase;letter-spacing:-.03em;padding-right:.45em;white-space:nowrap}
+.mq span.o{color:transparent;-webkit-text-stroke:1px var(--line2)}
+.mq span.s{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc);text-transform:none}
+.marquee.small .mq span{font:400 clamp(13px,1.2vw,16px)/1 var(--mono);letter-spacing:.08em;color:var(--soft);padding-right:2.6em;-webkit-text-stroke:0}
+.marquee.small .mq span::before{content:"✱";color:var(--acc);margin-right:2.6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ── Sections ────────────────────────────────────────────────────────────── */
+section{position:relative}
+.sec{padding-block:clamp(80px,11vw,170px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(40px,6vw,90px)}
+.sec-head .mono{color:var(--soft);align-self:start;padding-top:.8em;display:flex;gap:10px}
+.sec-head .mono b{color:var(--acc);font-weight:500}
+.h2{font:800 clamp(36px,5.6vw,104px)/.92 var(--display);text-transform:uppercase;letter-spacing:-.045em}
+.h2 .serif{color:var(--acc);font-size:1.05em}
+.sec-head p{grid-column:2;color:var(--soft);max-width:36em;font-size:clamp(16px,1.3vw,18px)}
+
+/* impact numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.num{padding:clamp(22px,3vw,40px) clamp(14px,2vw,28px) clamp(22px,3vw,36px) 0;border-right:1px solid var(--line)}
+.num+.num{padding-left:clamp(14px,2vw,28px)}
+.num:last-child{border-right:0}
+.num b{display:block;font:800 clamp(44px,6.4vw,104px)/.9 var(--display);letter-spacing:-.05em}
+.num b small{font-size:.45em;color:var(--acc);letter-spacing:0;margin-left:.06em}
+.num span{display:block;margin-top:14px;color:var(--soft);font-size:14.5px;max-width:15em}
+
+/* selected works */
+.works{border-top:1px solid var(--line)}
+.work{display:grid;grid-template-columns:3.2em minmax(0,1.5fr) minmax(0,1fr) 7em 40px;align-items:center;gap:16px;width:100%;text-align:left;padding:clamp(20px,2.6vw,34px) 0;border-bottom:1px solid var(--line);position:relative;isolation:isolate}
+.work::before{content:"";position:absolute;inset:0 calc(-1 * var(--pad));z-index:-1;background:var(--bg2);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease)}
+.work:hover::before,.work:focus-visible::before{transform:none}
+.work .i{font:400 12px var(--mono);color:var(--dim)}
+.work h3{font:700 clamp(26px,3.6vw,58px)/.98 var(--display);letter-spacing:-.035em;text-transform:uppercase;transition:transform .6s var(--ease),color .3s}
+.work:hover h3{transform:translateX(14px);color:var(--acc)}
+.work .what{color:var(--soft);font-size:14.5px;line-height:1.45}
+.work .what em{display:block;font:400 11.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);font-style:normal;margin-bottom:4px}
+.work .yr{font:400 12px var(--mono);color:var(--soft);text-align:right}
+.work .go{width:40px;height:40px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;transition:background .4s,border-color .4s,transform .6s var(--ease)}
+.work:hover .go{background:var(--acc);border-color:var(--acc);color:#0A0A0A;transform:rotate(-45deg)}
+.preview{position:fixed;left:0;top:0;z-index:40;width:300px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .35s,transform .45s var(--ease);background:var(--acc);color:#0A0A0A;padding:20px 20px 18px;border-radius:2px}
+.preview.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.preview b{display:block;font:800 64px/.9 var(--display);letter-spacing:-.05em}
+.preview span{display:block;font:500 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-top:12px}
+
+/* case drawer */
+.drawer{overflow-x:hidden;position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;width:min(720px,100vw);padding:0;border:0;border-left:1px solid var(--line2);background:var(--bg2);color:var(--ink);overflow:auto}
+.drawer::backdrop{background:rgba(5,5,5,.7);backdrop-filter:blur(3px)}
+.drawer[open]{animation:slide .7s var(--ease)}
+@keyframes slide{from{transform:translateX(100%)}}
+.dr-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,44px);background:rgba(18,18,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.dr-top .mono{color:var(--soft)}
+.x{width:44px;height:44px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;font-size:20px;transition:background .3s,color .3s,transform .5s var(--ease)}
+.x:hover{background:var(--ink);color:#0A0A0A;transform:rotate(90deg)}
+.dr-body{padding:clamp(28px,5vw,56px) clamp(20px,4vw,44px) 60px}
+.dr-body h3{font:800 clamp(30px,4.4vw,56px)/.95 var(--display);text-transform:uppercase;letter-spacing:-.045em;overflow-wrap:anywhere}
+.dr-sub{margin-top:14px;color:var(--soft);font-size:17px}
+.dr-metric{display:flex;align-items:baseline;gap:16px;margin:34px 0 8px;padding:20px 0;border-block:1px solid var(--line)}
+.dr-metric b{font:800 clamp(48px,8vw,88px)/.9 var(--display);color:var(--acc);letter-spacing:-.05em}
+.dr-metric span{color:var(--soft);font-size:14.5px}
+.dr-block{display:grid;grid-template-columns:9em minmax(0,1fr);gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.dr-block>.mono{color:var(--soft);padding-top:4px}
+.dr-block li{position:relative;padding-left:20px;margin-bottom:8px}
+.dr-block li::before{content:"→";position:absolute;left:0;color:var(--acc);font-family:var(--mono);font-size:13px;top:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:400 12px var(--mono);border:1px solid var(--line2);padding:5px 10px;border-radius:2px;color:var(--ink)}
+.dr-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+
+/* lab */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.exps{border-top:1px solid var(--line)}
+.exp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;transition:padding .5s var(--ease)}
+.exp:hover{padding-left:14px}
+.exp b{font:700 clamp(24px,2.6vw,38px)/1 var(--display);letter-spacing:-.03em;text-transform:uppercase;transition:color .3s}
+.exp:hover b{color:var(--acc)}
+.exp span{grid-column:1;color:var(--soft);font-size:15px}
+.exp i{grid-row:1/3;grid-column:2;font:400 12px var(--mono);font-style:normal;color:var(--soft);letter-spacing:.06em;text-transform:uppercase}
+.exp code{font:400 13px var(--mono);color:var(--acc)}
+.ask{border:1px solid var(--line2);background:var(--bg2);border-radius:2px}
+.ask .console-h{padding:13px 18px}
+.ask-in{padding:18px}
+.log{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow-y:auto;margin-bottom:14px}
+.log:empty{display:none}
+.msg{padding:11px 14px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;border-radius:2px}
+.msg.user{align-self:flex-end;background:var(--ink);color:#0A0A0A}
+.msg.bot{align-self:flex-start;background:var(--bg3);border:1px solid var(--line)}
+.msg.wait,.msg.err{color:var(--soft);font-style:italic}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.qchips button{font:400 13.5px var(--sans);text-align:left;border:1px solid var(--line2);padding:8px 12px;border-radius:2px;color:var(--soft);transition:color .3s,border-color .3s,background .3s}
+.qchips button:hover{color:var(--ink);border-color:var(--acc);background:rgba(255,77,0,.08)}
+.askform{display:flex;gap:8px;border:1px solid var(--line2);padding:4px;border-radius:2px;transition:border-color .3s}
+.askform:focus-within{border-color:var(--acc)}
+.askform input{flex:1;font:15.5px var(--sans);color:var(--ink);background:none;border:0;padding:0 10px;min-height:44px;outline:none}
+.askform .btn{height:44px}
+.askform .btn:disabled{opacity:.55;cursor:wait}
+.asknote{font-size:12.5px;color:var(--dim);margin-top:12px;line-height:1.5}
+
+/* timeline */
+.tl{position:relative;border-top:1px solid var(--line)}
+.tl-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:14px clamp(20px,4vw,60px);padding:clamp(26px,3.4vw,44px) 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tl-row .y{font:800 clamp(34px,4.6vw,72px)/.9 var(--display);letter-spacing:-.05em;color:var(--dim);transition:color .5s}
+.tl-row.in .y{color:var(--ink)}
+.tl-row.now .y{color:var(--acc)}
+.tl-row h3{font:600 clamp(19px,1.7vw,24px)/1.2 var(--sans);letter-spacing:-.015em}
+.tl-row .org{margin-top:6px;color:var(--soft)}
+.tl-row li{position:relative;padding-left:18px;color:var(--soft);margin-bottom:7px;font-size:15.5px}
+.tl-row li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--acc)}
+.tl-row .serif{font-size:1.25em;color:var(--ink)}
+
+/* expertise */
+.poles{border-top:1px solid var(--line)}
+.pole{position:relative;display:grid;grid-template-columns:3.2em minmax(0,1.2fr) minmax(0,1.6fr);gap:12px 24px;align-items:center;padding:clamp(18px,2.2vw,28px) 0;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate}
+.pole::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--acc);clip-path:inset(0 100% 0 0);transition:clip-path .7s var(--ease)}
+.pole:hover::before{clip-path:inset(0 0 0 0)}
+.pole .i{font:400 12px var(--mono);color:var(--dim);transition:color .4s}
+.pole h3{font:700 clamp(24px,3vw,46px)/1 var(--display);text-transform:uppercase;letter-spacing:-.035em;transition:color .4s}
+.pole .tools{display:flex;flex-wrap:wrap;gap:6px 14px;font:400 13.5px var(--mono);color:var(--soft);transition:color .4s}
+.pole .tools span{transition:transform .5s var(--ease)}
+.pole:hover .i,.pole:hover h3,.pole:hover .tools{color:#0A0A0A}
+.pole:hover .tools span{transform:translateX(6px)}
+.pole:hover .tools span:nth-child(2){transition-delay:.03s}.pole:hover .tools span:nth-child(3){transition-delay:.06s}.pole:hover .tools span:nth-child(4){transition-delay:.09s}.pole:hover .tools span:nth-child(5){transition-delay:.12s}.pole:hover .tools span:nth-child(6){transition-delay:.15s}
+.creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(60px,8vw,110px);border-top:1px solid var(--line)}
+.cred{padding:26px clamp(16px,2vw,28px) 26px 0;border-right:1px solid var(--line)}
+.cred+.cred{padding-left:clamp(16px,2vw,28px)}
+.cred:last-child{border-right:0}
+.cred>.mono{color:var(--acc);display:block;margin-bottom:18px}
+.cred dl{margin:0}
+.cred dt{font-weight:500;line-height:1.35}
+.cred dd{margin:3px 0 16px;color:var(--soft);font-size:14.5px}
+
+/* contact / footer */
+.contact{padding:clamp(90px,12vw,190px) 0 40px;border-top:1px solid var(--line);overflow:hidden}
+.big{font:800 clamp(64px,15.5vw,300px)/.82 var(--display);text-transform:uppercase;letter-spacing:-.06em}
+.big .serif{color:var(--acc);font-size:1.04em}
+.c-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;margin-top:clamp(36px,5vw,70px)}
+.c-row p{color:var(--soft);max-width:32em;font-size:clamp(16px,1.3vw,19px)}
+.mag{position:relative;width:clamp(150px,15vw,210px);aspect-ratio:1;border-radius:50%;background:var(--acc);color:#0A0A0A;display:grid;place-items:center;text-align:center;font:500 12.5px/1.35 var(--mono);letter-spacing:.07em;text-transform:uppercase;transition:transform .5s var(--ease),background .4s}
+.mag:hover{background:var(--ink)}
+.mag .lbl{display:block;transition:transform .5s var(--ease);pointer-events:none}
+.mail{display:inline-block;margin-top:22px;font:400 clamp(22px,2.6vw,40px)/1.1 var(--serif);font-style:italic;border-bottom:1px solid var(--line2);padding-bottom:4px;transition:color .3s,border-color .3s;overflow-wrap:anywhere}
+.mail:hover{color:var(--acc);border-color:var(--acc)}
+.foot{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:14px 30px;margin-top:clamp(60px,8vw,120px);padding-top:18px;border-top:1px solid var(--line);color:var(--soft)}
+.foot a{transition:color .3s}
+.foot a:hover{color:var(--acc)}
+.foot .links{display:flex;gap:20px;flex-wrap:wrap}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:86px;z-index:70;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#0A0A0A;padding:12px 18px;border-radius:2px;font:500 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:opacity .35s,transform .5s var(--ease);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* terminal dialog */
+#term{width:min(780px,calc(100vw - 24px));max-height:calc(100dvh - 40px);padding:0;border:1px solid var(--line2);border-radius:2px;background:#070707;color:#E6E4DE;box-shadow:0 30px 90px rgba(0,0,0,.7);overflow:hidden}
+#term[open]{display:flex;flex-direction:column;animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+#term::backdrop{background:rgba(5,5,5,.72);backdrop-filter:blur(3px)}
+.tw-bar{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;background:var(--bg2);border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--soft)}
+.tw-bar #termtitle{flex:1}
+.tw-dots{display:inline-flex;gap:6px}.tw-dots i{width:10px;height:10px;background:var(--line2)}.tw-dots i:first-child{background:var(--acc)}
+.tw-out{margin:0;padding:16px 18px;overflow:auto;flex:1;min-height:260px;font:12.5px/1.5 var(--mono);white-space:pre;color:#E6E4DE}
+.tw-out .pr{color:var(--acc)}.tw-out .cm{color:var(--ink)}.tw-out .cur{display:inline-block;width:8px;height:15px;background:var(--acc);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+.tw-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px 10px 18px;border-top:1px solid var(--line);background:var(--bg2)}
+.tw-foot code{flex:1;min-width:200px;font:13px var(--mono);color:var(--acc);user-select:all}
+.tw-foot .btn{height:40px}
+.tw-link{color:var(--soft);font:12px var(--mono);text-decoration:underline;text-underline-offset:3px}
+
+/* custom cursor (fine pointers only) */
+.cursor{position:fixed;left:0;top:0;z-index:80;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);mix-blend-mode:difference;transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),opacity .3s;display:grid;place-items:center;opacity:0}
+.cursor.on{opacity:1}
+.cursor.big{width:84px;height:84px;margin:-42px 0 0 -42px}
+.cursor.link{width:40px;height:40px;margin:-20px 0 0 -20px}
+.cursor b{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#0A0A0A;opacity:0;transition:opacity .3s}
+.cursor.big b{opacity:1}
+.has-cursor,.has-cursor a,.has-cursor button{cursor:none}
+.has-cursor input{cursor:text}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media(max-width:1300px){.scroll-cue{display:none}}
+@media(max-width:1000px){
+  .hero-low,.lab{grid-template-columns:minmax(0,1fr)}
+  .sec-head{grid-template-columns:minmax(0,1fr)}.sec-head p{grid-column:1}
+  .work{grid-template-columns:2.4em minmax(0,1fr) 40px}.work .what,.work .yr{display:none}
+  .tl-row{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.tl-row ul{grid-column:2}
+  .pole{grid-template-columns:2.4em minmax(0,1fr)}.pole .tools{grid-column:2}
+  .creds{grid-template-columns:minmax(0,1fr)}.cred{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important}
+  .scroll-cue{display:none}
+}
+@media(max-width:700px){
+  body{font-size:16px}
+  .hero{padding-top:84px}
+  .hero-meta{grid-template-columns:1fr}
+  .hero-meta span:nth-child(2){display:none}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .num{border-bottom:1px solid var(--line)}.num:nth-child(2){border-right:0}.num:nth-child(3){padding-left:0}
+  .tl-row{grid-template-columns:minmax(0,1fr)}.tl-row ul{grid-column:1}
+  .c-row{grid-template-columns:minmax(0,1fr)}
+  .foot{grid-template-columns:minmax(0,1fr)}
+  .dock{bottom:10px;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+  .dock a,.dock button{padding:0 10px;font-size:11px}
+  .dock sup,.dock .hide-s{display:none}
+  .dock{gap:0}.dock a,.dock button{padding:0 9px}
+  .num b{font-size:clamp(28px,8.6vw,44px);white-space:nowrap}
+  .dr-block{grid-template-columns:minmax(0,1fr)}
+  .console{font-size:11.5px}
+  .stages span{font-size:9px;letter-spacing:.02em}
+}
+@media(max-width:430px){.dock .hide-xs{display:none}}
+@media(max-width:599px){#h1{font-size:11.6vw;line-height:.9}#h1 .line>span{white-space:normal}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .js .line>span,.js [data-reveal]{transform:none!important;opacity:1!important}
+  .mq{animation:none!important;flex-wrap:wrap;width:auto}
+  .grain{display:none}
+}
+@media print{.dock,.grain,.cursor,.preview,.toast{display:none!important}}
+</style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#top">O. Msehli</a>
-  <nav class="nav" aria-label="Sections">
-    <a href="#ask" id="navask" hidden>Demandez-moi</a><a href="#parcours">Parcours</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#contact">Contact</a>
-  </nav>
-  <button type="button" class="lang" id="lang" lang="en" aria-label="Switch to English">EN</button>
-</div></header>
+<a class="skip" href="#travaux" data-en="Skip to content">Aller au contenu</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><b></b></div>
+<div class="preview" aria-hidden="true"><b></b><span></span></div>
+<div class="toast" role="status" aria-live="polite"></div>
 
-<main id="top">
-<section class="band hero"><div class="wrap">
-  <div class="intro">
-    <div>
-      <p class="sig">// DevSecOps &amp; Cloud Engineer · dispo juillet 2027</p>
-      <h1 class="name">Oussema Msehli</h1>
-    </div>
-    <div>
-      <p class="lede"><strong>Étudiant ingénieur Cloud &amp; DevSecOps</strong> en dernière année à ESPRIT. Je sécurise et j'automatise des infrastructures : Kubernetes, GitOps, pipelines CI/CD. Avant l'école d'ingénieurs, j'ai passé près de quatre ans à dépanner de vrais systèmes sur le terrain.</p>
-      <a class="live" id="live" href="status/" hidden><span class="ld"></span><span id="livetxt"></span><span class="arr">→</span></a>
-      <div class="actions">
-        <a class="btn main" href="cv.html">Voir mon CV</a>
-        <a class="btn term-btn" href="cv.txt" id="termbtn"><span aria-hidden="true">&gt;_</span> CV dans le terminal</a>
-        <a class="btn" href="ask/" id="heroask" hidden>Posez-moi une question</a>
-        <a class="btn" href="play/">Visiter mon data center</a>
+<header class="topbar">
+  <a class="brand" href="#top" data-cursor="link"><i aria-hidden="true"></i>Oussema Msehli</a>
+  <span class="mono" id="clock" aria-hidden="true">Tunis --:--</span>
+</header>
+
+<nav class="dock" aria-label="Sections" data-en-aria="Sections">
+  <a href="#travaux"><sup>01</sup><span data-en="Work">Travaux</span></a>
+  <a href="#labo" class="hide-xs"><sup>02</sup><span data-en="Lab">Labo</span></a>
+  <a href="#parcours" class="hide-xs"><sup>03</sup><span data-en="Path">Parcours</span></a>
+  <a href="#expertise"><sup>04</sup>Expertise</a>
+  <a href="#contact"><sup>05</sup>Contact</a>
+  <span class="sep hide-s" aria-hidden="true"></span>
+  <button type="button" id="lang" lang="en" aria-label="Switch to English">EN</button>
+  <a class="cv" href="cv.html">CV ↗</a>
+</nav>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-meta mono" data-reveal>
+    <span><span class="dot" aria-hidden="true"></span><b data-en="Available July 2027">Disponible juillet 2027</b></span>
+    <span>Junior DevSecOps &amp; Cloud Engineer</span>
+    <span data-en="Tunis → France · Germany">Tunis → France · Allemagne</span>
+  </div>
+  <h1 class="display" id="h1" data-fit="200" aria-label="Du commit à la prod, sans fuite." data-en-aria="From commit to prod, leak-free.">
+    <span class="line" aria-hidden="true"><span data-en="From commit">Du commit</span></span>
+    <span class="line" aria-hidden="true"><span data-en="to prod,">à la prod,</span></span>
+    <span class="line" aria-hidden="true"><span class="serif" data-en="leak-free.">sans fuite.</span></span>
+  </h1>
+  <div class="hero-low">
+    <div data-reveal>
+      <p class="lede" data-en="<strong>Junior DevSecOps &amp; Cloud engineer.</strong> I put guardrails into pipelines so that no secret, critical CVE or misconfiguration reaches production. Kubernetes, GitOps, signed images. Final year at ESPRIT, available from July 2027.">
+        <strong>Ingénieur DevSecOps &amp; Cloud junior.</strong> Je place des garde-fous dans les pipelines pour qu'aucun secret, aucune CVE critique ni aucune mauvaise configuration n'arrive en production. Kubernetes, GitOps, images signées. Dernière année à ESPRIT, disponible dès juillet 2027.</p>
+      <div class="ctas">
+        <a class="btn main magnetic" href="cv.html" data-cursor="link"><span data-en="View my CV">Voir mon CV</span><span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn magnetic" href="cv.txt" id="termbtn" data-cursor="link"><span class="k" aria-hidden="true">&gt;_</span><span data-en="CV in the terminal">CV dans le terminal</span></a>
       </div>
-      <p class="social"><a href="https://www.linkedin.com/in/oussema-msehli">LinkedIn ↗</a><a href="https://github.com/Oussemamsehli">GitHub ↗</a></p>
+      <a class="live mono" id="live" href="status/" hidden><span class="dot" aria-hidden="true"></span><span id="livetxt"></span><span aria-hidden="true">→</span></a>
+    </div>
+    <div class="console" data-reveal aria-label="Démonstration animée du pipeline EnergySense" data-en-aria="Animated demo of the EnergySense pipeline" role="img">
+      <div class="console-h" aria-hidden="true"><span><b>energysense</b> / pipeline #main</span><span id="pstate">running</span></div>
+      <div class="console-b" id="plog" aria-hidden="true"></div>
+      <div class="stages" aria-hidden="true"><span>commit</span><span>secrets</span><span>scan</span><span>sign</span><span>sync</span><span>run</span></div>
     </div>
   </div>
+  <div class="scroll-cue mono" aria-hidden="true" data-en="Scroll">Défiler</div>
+</section>
 
-  <div class="circuit">
-    <div class="ctl">
-      <p id="cap">Le même circuit, deux métiers : un fluide qui circule, se fait comprimer, refroidir, détendre, puis repart.</p>
-      <div class="switch" role="group" aria-label="Choisir l'époque">
-        <button type="button" id="b18" aria-pressed="false">2018 : le froid</button>
-        <button type="button" id="b26" aria-pressed="true">2026 : le cloud</button>
+<div class="marquee" aria-hidden="true"><div class="mq">
+  <span>Kubernetes</span><span class="s">sans fuite</span><span class="o">GitOps</span><span>Trivy</span><span class="s">signé</span><span class="o">Terraform</span><span>ArgoCD</span><span class="s">scanné</span><span class="o">Cosign</span><span>Gitleaks</span><span class="s">observé</span><span class="o">Prometheus</span>
+</div></div>
+<div class="marquee small rev" aria-hidden="true"><div class="mq">
+  <span>Core-Edge</span><span>ESPRIT</span><span>ASE</span><span>easyTEK</span><span>Scaleway Kapsule</span><span>Azure</span><span>OpenStack</span><span>AWS</span><span>GitLab CI</span><span>Jenkins</span><span>GitHub Actions</span><span>OWASP ZAP</span><span>Checkov</span><span>Grafana</span>
+</div></div>
+
+<!-- 01 — Selected work -->
+<section class="sec" id="travaux"><div class="wrap">
+  <div class="sec-head">
+    <span class="mono"><b>(01)</b><span data-en="Selected work">Travaux choisis</span></span>
+    <h2 class="h2" data-lines><span class="line"><span data-en="What I">Ce que j'ai</span></span><span class="line"><span class="serif" data-en="shipped.">livré.</span></span></h2>
+    <p data-reveal data-en="Real projects, real constraints. Each case opens with the context, what I did and what came out of it.">Des projets réels, des contraintes réelles. Chaque étude s'ouvre sur le contexte, ce que j'ai fait et ce qui en est sorti.</p>
+  </div>
+
+  <div class="nums" data-reveal>
+    <div class="num"><b><span data-count="7">7</span></b><span data-en="repositories with Trivy and Gitleaks in their CI">dépôts avec Trivy et Gitleaks dans leur CI</span></div>
+    <div class="num"><b><span data-count="12000">12 000</span><small>+</small></b><span data-en="commits audited in a GitOps repository">commits audités dans un dépôt GitOps</span></div>
+    <div class="num"><b><span data-count="4">4</span></b><span data-en="Kubernetes services under DAST scans (OWASP ZAP)">services Kubernetes sous scan DAST (OWASP ZAP)</span></div>
+    <div class="num"><b><span data-count="99.98" data-dec="2">99,98</span><small>%</small></b><span data-en="availability designed for a Tier III data center">de disponibilité conçue pour un data center Tier III</span></div>
+  </div>
+
+  <div class="works" id="works" style="margin-top:clamp(60px,8vw,110px)"></div>
+</div></section>
+
+<!-- 02 — Lab -->
+<section class="sec" id="labo" style="padding-top:0"><div class="wrap">
+  <div class="sec-head">
+    <span class="mono"><b>(02)</b><span data-en="The lab">Le labo</span></span>
+    <h2 class="h2" data-lines><span class="line"><span data-en="A portfolio">Un portfolio</span></span><span class="line"><span data-en="you <span class='serif'>use.</span>">qu'on <span class="serif">utilise.</span></span></span></h2>
+    <p data-reveal data-en="Rather than reading everything: ask, play, or open your terminal. Everything here is built, secured and monitored by me.">Plutôt que de tout lire : posez une question, jouez, ou ouvrez votre terminal. Tout ici est construit, sécurisé et supervisé par moi.</p>
+  </div>
+  <div class="lab">
+    <div class="exps" data-reveal>
+      <a class="exp" href="ask/" data-cursor="view" data-cursor-en="Open" data-cursor-fr="Ouvrir"><b>Ask Oussema</b><span data-en="An AI assistant that answers from my CV only. Rate-limited, filtered, tested.">Un assistant IA qui répond à partir de mon CV uniquement. Limité, filtré, testé.</span><i>Workers AI</i></a>
+      <a class="exp" href="play/" data-cursor="view" data-cursor-en="Play" data-cursor-fr="Jouer"><b data-en="Walk my data center">Visitez mon data center</b><span data-en="My background as a small game. Try to break the pipeline.">Mon parcours en petit jeu. Essayez de casser le pipeline.</span><i>Canvas</i></a>
+      <button type="button" class="exp" id="termbtn2" data-cursor="view" data-cursor-en="Run" data-cursor-fr="Lancer"><b data-en="CV in the terminal">CV dans le terminal</b><span><code>curl -L oussemamsehli.github.io/cv.txt</code></span><i>78 col</i></button>
+      <a class="exp" href="status/" data-cursor="view" data-cursor-en="Open" data-cursor-fr="Ouvrir"><b data-en="Status page">Page de statut</b><span data-en="Every service checked every 30 minutes by GitHub Actions.">Chaque service vérifié toutes les 30 minutes par GitHub Actions.</span><i>Uptime</i></a>
+    </div>
+    <div class="ask" id="ask" data-reveal hidden>
+      <div class="console-h"><span><b>ask-oussema</b> ~ <span data-en="ask your question">posez votre question</span></span><span class="acc">● online</span></div>
+      <div class="ask-in">
+        <div class="log" id="asklog" aria-live="polite"></div>
+        <div class="qchips" id="askchips"></div>
+        <form class="askform" id="askform">
+          <label class="sr" for="askq" id="asklbl">Votre question</label>
+          <input id="askq" maxlength="500" autocomplete="off">
+          <button class="btn main" type="submit" id="asksend">Envoyer</button>
+        </form>
+        <div class="asknote" id="asknote"></div>
       </div>
     </div>
-    <div class="fig"><svg id="loop" role="img" aria-labelledby="cap"></svg></div>
-    <div class="legend"><span><i style="background:var(--hot)"></i><span id="lh">Côté build et contrôle</span></span><span><i style="background:var(--cold)"></i><span id="lc">Côté production</span></span></div>
   </div>
 </div></section>
 
-<section class="band" id="ask" hidden><div class="wrap">
-  <h2>Posez votre question</h2>
-  <p class="ask-lede">Recruteur ? Plutôt que de tout lire, demandez. Un assistant IA répond à partir de mon CV uniquement. Pour tout le reste, écrivez-moi.</p>
-  <div class="chat">
-    <div class="log" id="asklog" aria-live="polite"></div>
-    <div class="chips" id="askchips"></div>
-    <form class="askform" id="askform">
-      <label class="sr" for="askq" id="asklbl">Votre question</label>
-      <input id="askq" maxlength="500" autocomplete="off">
-      <button class="btn main" type="submit" id="asksend">Envoyer</button>
-    </form>
-    <div class="asknote" id="asknote"></div>
+<!-- 03 — Path -->
+<section class="sec" id="parcours" style="padding-top:0"><div class="wrap">
+  <div class="sec-head">
+    <span class="mono"><b>(03)</b><span data-en="Path">Parcours</span></span>
+    <h2 class="h2" data-lines><span class="line"><span data-en="From the field">Du terrain</span></span><span class="line"><span data-en="to the <span class='serif'>cluster.</span>">au <span class="serif">cluster.</span></span></span></h2>
   </div>
-</div></section>
-
-<section class="band" id="parcours"><div class="wrap">
-  <h2>Du terrain au cluster</h2>
-  <div class="span" aria-label="Frise de 2018 à 2027">
-    <div class="track" id="track"></div>
-    <div class="years" id="years"></div>
-    <div class="marks" id="marks"></div>
-  </div>
-  <div class="jobs">
-    <article class="job now">
-      <div class="when">Juillet – septembre 2026</div>
-      <h3>Stagiaire ingénieur DevSecOps</h3>
-      <p class="org">Core-Edge, Tunis</p>
+  <div class="tl">
+    <div class="tl-row now" data-row>
+      <span class="y">2026</span>
+      <div><h3 data-en="DevSecOps Engineering Intern">Stagiaire ingénieur DevSecOps</h3><p class="org">Core-Edge · Tunis · <span data-en="Jul – Sep">juil. – sept.</span></p></div>
       <ul>
-        <li>Trivy et Gitleaks intégrés à la CI GitLab de 7 dépôts</li>
-        <li>Scans DAST OWASP ZAP sur 4 services sur Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)</li>
-        <li>Audit de 12 000+ commits d'un dépôt GitOps, tri automatisé en Python</li>
-        <li>fail2ban en préproduction, dashboard CI/CD Prometheus et Grafana, documentation de passation</li>
+        <li data-en="Trivy and Gitleaks integrated into GitLab CI across 7 repositories">Trivy et Gitleaks intégrés à la CI GitLab de 7 dépôts</li>
+        <li data-en="OWASP ZAP DAST scans on 4 services on Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)">Scans DAST OWASP ZAP sur 4 services sur Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)</li>
+        <li data-en="Audit of 12,000+ commits in a GitOps repository, automated Python triage">Audit de 12 000+ commits d'un dépôt GitOps, tri automatisé en Python</li>
+        <li data-en="fail2ban in pre-production, CI/CD dashboard in Prometheus and Grafana, handover docs">fail2ban en préproduction, dashboard CI/CD Prometheus et Grafana, documentation de passation</li>
       </ul>
-    </article>
-    <article class="job now">
-      <div class="when">Juillet – août 2025</div>
-      <h3>Stagiaire développement logiciel, R&amp;D</h3>
-      <p class="org">Autonomous Systems Engineering (ASE), Tunis</p>
+    </div>
+    <div class="tl-row" data-row>
+      <span class="y">2025</span>
+      <div><h3 data-en="Software Development Intern, R&amp;D">Stagiaire développement logiciel, R&amp;D</h3><p class="org">Autonomous Systems Engineering (ASE) · Tunis · <span data-en="Jul – Aug">juil. – août</span></p></div>
       <ul>
-        <li>BadgeFlow, gestion des visiteurs par badges RFID : API Spring Boot avec JWT, dashboard Angular Material, exports PDF et Excel</li>
-        <li>Livré en 4 releases Scrum</li>
+        <li data-en="BadgeFlow, RFID visitor management: Spring Boot API with JWT, Angular Material dashboard, PDF and Excel exports">BadgeFlow, gestion des visiteurs par badges RFID : API Spring Boot avec JWT, dashboard Angular Material, exports PDF et Excel</li>
+        <li data-en="Delivered in 4 Scrum releases">Livré en 4 releases Scrum</li>
       </ul>
-    </article>
-    <article class="job now">
-      <div class="when">Juillet – septembre 2023</div>
-      <h3>Stagiaire développement logiciel</h3>
-      <p class="org">easyTEK, Ariana</p>
-      <ul><li>Application de pointage des employés par badge RFID (Spring Boot, Angular)</li></ul>
-    </article>
-    <article class="job past">
-      <div class="when">2018 – 2022</div>
-      <h3>Technicien climatisation et froid</h3>
-      <p class="org">Clean Air Technologie, Tunisie</p>
-      <ul><li>Installation, mise en service et dépannage de systèmes techniques chez les clients</li></ul>
-    </article>
-  </div>
-</div></section>
-
-<section class="band" id="projets"><div class="wrap">
-  <h2>Projets</h2>
-  <div class="feature">
-    <div>
-      <h3 style="font-size:clamp(24px,3vw,32px)">EnergySense</h3>
-      <p>Une plateforme IoT qui suit en temps réel la consommation d'énergie mesurée par des capteurs. Un git push construit, publie et déploie toute la stack, et chaque push est contrôlé par Gitleaks, Trivy et Checkov. Les images publiées sont signées avec Cosign et livrées avec leur SBOM.</p>
-      <div class="tags"><span>Spring Boot</span><span>Angular</span><span>MQTT</span><span>Terraform</span><span>Checkov</span><span>Cosign</span><span>Prometheus</span><span>Grafana</span></div>
-      <p style="margin:18px 0 0"><a class="lnk" href="https://github.com/Oussemamsehli/energysense">Voir le code sur GitHub</a></p>
     </div>
-    <div class="flow" aria-label="Pipeline de déploiement d'EnergySense">
-      <span>git push</span><b>›</b><span>Jenkins</span><b>›</b><span>Docker Hub</span><b>›</b><span>ArgoCD</span><b>›</b><span>Kubernetes</span>
+    <div class="tl-row" data-row>
+      <span class="y">2023</span>
+      <div><h3 data-en="Software Development Intern">Stagiaire développement logiciel</h3><p class="org">easyTEK · Ariana · <span data-en="Jul – Sep">juil. – sept.</span></p></div>
+      <ul><li data-en="RFID employee time-tracking application (Spring Boot, Angular)">Application de pointage des employés par badge RFID (Spring Boot, Angular)</li></ul>
     </div>
-  </div>
-  <div class="list">
-    <div class="row">
-      <h3>TrustedWork Tunisia</h3>
-      <div><p>Plateforme freelance (projet intégré de 4e année, en équipe) : microservices Spring Boot, front et back-office Angular, service ML en Flask, sur un cluster Kubernetes hybride de 3 nœuds, OpenStack et Azure.</p><div class="tags"><span>Kubernetes (kubeadm)</span><span>OpenStack Heat</span><span>Azure</span><span>GitHub Actions</span><span>SonarQube</span></div></div>
-      <a class="lnk" href="https://github.com/Oussemamsehli/Trusted-Work-Tunisia">Code</a>
+    <div class="tl-row" data-row>
+      <span class="y">2022<span class="serif"> → 27</span></span>
+      <div><h3 data-en="Engineering degree, Cloud Computing (ArcTIC track)">Diplôme d'ingénieur, Cloud Computing (option ArcTIC)</h3><p class="org">ESPRIT · Tunis</p></div>
+      <ul>
+        <li data-en="Average 15.34/20 in the first semester of the final year; 4th year passed with honours (14.10/20)">Moyenne de 15,34/20 au premier semestre de 5e année ; 4e année validée avec encouragements (14,10/20)</li>
+        <li data-en="Final-year project: AI-assisted infrastructure monitoring, January to May 2027">Projet de fin d'études : monitoring d'infrastructure assisté par l'IA, de janvier à mai 2027</li>
+      </ul>
     </div>
-    <div class="row">
-      <h3>Data center Tier III</h3>
-      <div><p>Chef d'un groupe de 6 pour répondre à l'appel d'offres d'un groupe de santé : 15 serveurs en 3 baies, 904 To, 37 kW, PUE visé de 1,7, disponibilité de 99,98 %, coûts sur 5 ans et choix entre construire et louer.</p><div class="tags"><span>Uptime Tier III</span><span>Dimensionnement</span><span>Reprise après sinistre</span></div></div>
-      <span class="when">ESPRIT, 2026</span>
-    </div>
-    <div class="row">
-      <h3>BadgeFlow</h3>
-      <div><p>Gestion des visiteurs par badges RFID, développée en stage chez ASE : cycle de vie des badges, historique des visites, scan simulé, tableau de bord.</p><div class="tags"><span>Spring Boot</span><span>JWT</span><span>Angular Material</span><span>MySQL</span></div></div>
-      <a class="lnk" href="https://github.com/Oussemamsehli/ASE_project">Code</a>
-    </div>
-    <div class="row">
-      <h3>World Cup Predictor</h3>
-      <div><p>Prédiction des matchs de Coupe du monde à partir du classement Elo, de la forme récente et des confrontations directes, avec un modèle Random Forest servi par Flask.</p><div class="tags"><span>Python</span><span>scikit-learn</span><span>Flask</span></div></div>
-      <a class="lnk" href="https://github.com/Oussemamsehli/wc_deployment">Code</a>
+    <div class="tl-row" data-row>
+      <span class="y">2018<span class="serif"> → 22</span></span>
+      <div><h3 data-en="Field technician">Technicien terrain</h3><p class="org">Clean Air Technologie · <span data-en="Tunisia">Tunisie</span></p></div>
+      <ul><li data-en="Installation, commissioning and troubleshooting of technical systems on client sites">Installation, mise en service et dépannage de systèmes techniques chez les clients</li></ul>
     </div>
   </div>
 </div></section>
 
-<section class="band" id="competences"><div class="wrap">
-  <h2>Ce que je sais faire</h2>
-  <div class="cols">
-    <div><h3>Sécurité des pipelines</h3><p>Trivy, Gitleaks, OWASP ZAP, SonarQube, fail2ban</p></div>
-    <div><h3>Conteneurs et GitOps</h3><p>Docker, Kubernetes, ArgoCD, Kustomize</p></div>
-    <div><h3>CI/CD</h3><p>GitLab CI, Jenkins, GitHub Actions</p></div>
-    <div><h3>Infrastructure as Code</h3><p>Terraform, Ansible, Checkov, OpenStack Heat</p></div>
-    <div><h3>Cloud et supervision</h3><p>AWS, Azure, OpenStack, Scaleway ; Prometheus, Grafana, Loki, Zabbix</p></div>
-    <div><h3>Développement et systèmes</h3><p>Java et Spring Boot, Angular, Python, Bash, Linux, réseaux</p></div>
+<!-- 04 — Expertise -->
+<section class="sec" id="expertise" style="padding-top:0"><div class="wrap">
+  <div class="sec-head">
+    <span class="mono"><b>(04)</b>Expertise</span>
+    <h2 class="h2" data-lines><span class="line"><span data-en="Six fronts,">Six fronts,</span></span><span class="line"><span data-en="one <span class='serif'>pipeline.</span>">un seul <span class="serif">pipeline.</span></span></span></h2>
+  </div>
+  <div class="poles">
+    <div class="pole" data-reveal><span class="i">01</span><h3 data-en="Pipeline security">Sécurité des pipelines</h3><p class="tools"><span>Trivy</span><span>Gitleaks</span><span>OWASP ZAP</span><span>SonarQube</span><span>Cosign</span><span>fail2ban</span></p></div>
+    <div class="pole" data-reveal><span class="i">02</span><h3 data-en="Containers &amp; GitOps">Conteneurs &amp; GitOps</h3><p class="tools"><span>Docker</span><span>Kubernetes</span><span>ArgoCD</span><span>Kustomize</span><span>Helm</span></p></div>
+    <div class="pole" data-reveal><span class="i">03</span><h3>CI/CD</h3><p class="tools"><span>GitLab CI</span><span>GitHub Actions</span><span>Jenkins</span><span>Kaniko</span></p></div>
+    <div class="pole" data-reveal><span class="i">04</span><h3>Infrastructure as Code</h3><p class="tools"><span>Terraform</span><span>Ansible</span><span>Checkov</span><span>OpenStack Heat</span></p></div>
+    <div class="pole" data-reveal><span class="i">05</span><h3 data-en="Cloud &amp; observability">Cloud &amp; observabilité</h3><p class="tools"><span>AWS</span><span>Azure</span><span>OpenStack</span><span>Scaleway</span><span>Prometheus</span><span>Grafana</span></p></div>
+    <div class="pole" data-reveal><span class="i">06</span><h3 data-en="Code &amp; systems">Code &amp; systèmes</h3><p class="tools"><span>Java / Spring Boot</span><span>Angular</span><span>Python</span><span>Bash</span><span>Linux</span><span data-en="Networking">Réseaux</span></p></div>
+  </div>
+
+  <div class="creds" data-reveal>
+    <div class="cred"><span class="mono">Certifications</span><dl>
+      <dt>AWS Academy Graduate, Cloud Operations</dt><dd data-en="Amazon Web Services · Oct. 2026 · training badge">Amazon Web Services · oct. 2026 · badge de formation</dd>
+      <dt>Multicloud Network Associate</dt><dd data-en="Aviatrix · Aug. 2025 · valid until 2028">Aviatrix · août 2025 · valide jusqu'en 2028</dd>
+      <dt>CCNA: Switching, Routing &amp; Wireless Essentials</dt><dd data-en="Cisco Networking Academy · Jul. 2025">Cisco Networking Academy · juil. 2025</dd>
+    </dl></div>
+    <div class="cred"><span class="mono" data-en="In progress">En cours</span><dl>
+      <dt>Certified Kubernetes Administrator (CKA)</dt><dd data-en="Target: April 2027 · labs public on GitHub">Objectif : avril 2027 · labs publics sur GitHub</dd>
+      <dt data-en="Final-year project">Projet de fin d'études</dt><dd data-en="AI-assisted infrastructure monitoring · Jan – May 2027">Monitoring d'infrastructure assisté par l'IA · janv. – mai 2027</dd>
+    </dl></div>
+    <div class="cred"><span class="mono" data-en="Languages">Langues</span><dl>
+      <dt data-en="Arabic">Arabe</dt><dd data-en="Native">Natif</dd>
+      <dt data-en="French · English">Français · Anglais</dt><dd data-en="Professional, B2 · B2">Professionnel, B2 validé · B2</dd>
+      <dt data-en="German">Allemand</dt><dd>A2</dd>
+    </dl></div>
   </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap two">
-  <div>
-    <h2>Certifications</h2>
-    <div class="cert"><b>AWS Academy Graduate, Cloud Operations</b><span>Amazon Web Services, octobre 2026, badge de formation</span></div>
-    <div class="cert"><b>Multicloud Network Associate</b><span>Aviatrix, août 2025, valide jusqu'en 2028</span></div>
-    <div class="cert"><b>CCNA : Switching, Routing and Wireless Essentials</b><span>Cisco Networking Academy, juillet 2025, module du parcours CCNA</span></div>
-    <p style="color:var(--soft);margin-top:14px">En préparation : Certified Kubernetes Administrator (CKA), avril 2027.</p>
+<!-- 05 — Contact -->
+<section class="contact" id="contact"><div class="wrap">
+  <span class="mono" style="color:var(--soft);display:flex;gap:10px"><b class="acc" style="font-weight:500">(05)</b>Contact</span>
+  <h2 class="big" data-lines data-fit="320" style="margin-top:28px"><span class="line"><span data-en="Let's">Parlons-</span></span><span class="line"><span class="serif" data-en="talk.">en.</span></span></h2>
+  <div class="c-row">
+    <div data-reveal>
+      <p data-en="I am looking for a Cloud, DevOps or DevSecOps role from July 2027, in France or Germany. The fastest way is an email.">Je cherche un poste Cloud, DevOps ou DevSecOps à partir de juillet 2027, en France ou en Allemagne. Le plus rapide : un email.</p>
+      <a class="mail" href="mailto:oussema.msehli@esprit.tn" data-cursor="link">oussema.msehli@esprit.tn</a>
+    </div>
+    <button type="button" class="mag magnetic" id="copymail" data-cursor="hide"><span class="lbl" data-en="Copy<br>the email">Copier<br>l'email</span></button>
   </div>
-  <div>
-    <h2>Formation et langues</h2>
-    <div class="cert"><b>Diplôme d'ingénieur, Cloud Computing (option ArcTIC)</b><span>ESPRIT, Tunis, 2022 – 2027. Moyenne de 15,34/20 au premier semestre de 5e année ; 4e année validée avec encouragements (14,10/20).</span></div>
-    <div class="cert"><b>Projet de fin d'études</b><span>Monitoring d'infrastructure assisté par l'IA, de janvier à mai 2027</span></div>
-    <div class="cert"><b>Langues</b><span>Arabe (natif), français (B2), anglais (B2), allemand (A2)</span></div>
-  </div>
+  <footer class="foot mono">
+    <span>© 2026 Oussema Msehli</span>
+    <span class="links"><a href="https://www.linkedin.com/in/oussema-msehli">LinkedIn ↗</a><a href="https://github.com/Oussemamsehli">GitHub ↗</a><a href="cv.html">CV ↗</a></span>
+    <a href="status/" data-en="Service status">Statut des services</a>
+    <a href="#top" data-en="Back to top ↑">Haut de page ↑</a>
+  </footer>
 </div></section>
 
-<section class="band contact" id="contact"><div class="wrap">
-  <h2>Travaillons ensemble</h2>
-  <p style="color:var(--soft);max-width:36em">Je cherche un poste Cloud, DevOps ou DevSecOps à la fin de mon PFE, en 2027. Le plus simple est de m'écrire.</p>
-  <a class="mail" href="mailto:oussema.msehli@esprit.tn">oussema.msehli@esprit.tn</a>
-  <div class="actions">
-    <a class="btn main" href="cv.html">Voir mon CV</a>
-    <a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a>
-    <a class="btn" href="https://github.com/Oussemamsehli">GitHub</a>
-  </div>
-</div></section>
 <dialog id="term" aria-labelledby="termtitle">
-  <div class="tw-bar"><span class="tw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="termtitle">oussema@portfolio: ~</span><button type="button" class="tw-x" id="termclose" aria-label="Fermer">×</button></div>
+  <div class="tw-bar"><span class="tw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="termtitle">oussema@portfolio: ~</span><button type="button" class="x" id="termclose" aria-label="Fermer">×</button></div>
   <pre class="tw-out" id="termout" tabindex="0"></pre>
   <div class="tw-foot"><code id="termcmd">curl -L oussemamsehli.github.io/cv.txt</code><button type="button" class="btn main" id="termcopy">Copier la commande</button><a class="tw-link" href="cv.txt" id="termfull">cv.txt</a></div>
 </dialog>
-</main>
 
-<footer><div class="wrap"><span>Oussema Msehli, 2026</span><span><a href="status/">Statut des services</a></span><span>Grand Tunis, Tunisie</span></div></footer>
+<dialog class="drawer" id="case" aria-labelledby="case-title">
+  <div class="dr-top"><span class="mono" id="case-kicker"></span><button type="button" class="x" id="caseclose" aria-label="Fermer">×</button></div>
+  <div class="dr-body" id="case-body"></div>
+</dialog>
+</main>
 
 <script>
 {
-const EN={"Parcours": "Background", "Projets": "Projects", "Compétences": "Skills", "Contact": "Contact", "<strong>Étudiant ingénieur Cloud &amp; DevSecOps</strong> en dernière année à ESPRIT. Je sécurise et j'automatise des infrastructures : Kubernetes, GitOps, pipelines CI/CD. Avant l'école d'ingénieurs, j'ai passé près de quatre ans à dépanner de vrais systèmes sur le terrain.": "<strong>Cloud &amp; DevSecOps engineering student</strong> in my final year at ESPRIT. I secure and automate infrastructure: Kubernetes, GitOps, CI/CD pipelines. Before engineering school, I spent nearly four years troubleshooting real systems in the field.", "Voir mon CV": "View my CV", "2018 : le froid": "2018: refrigeration", "2026 : le cloud": "2026: cloud", "Du terrain au cluster": "From the field to the cluster", "Juillet – septembre 2026": "July – September 2026", "Stagiaire ingénieur DevSecOps": "DevSecOps Engineering Intern", "Trivy et Gitleaks intégrés à la CI GitLab de 7 dépôts": "Trivy and Gitleaks integrated into GitLab CI across 7 repositories", "Scans DAST OWASP ZAP sur 4 services sur Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)": "OWASP ZAP DAST scans on 4 services running on Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)", "Audit de 12 000+ commits d'un dépôt GitOps, tri automatisé en Python": "Audit of 12,000+ commits in a GitOps repository, with automated Python triage", "fail2ban en préproduction, dashboard CI/CD Prometheus et Grafana, documentation de passation": "fail2ban in pre-production, CI/CD dashboard with Prometheus and Grafana, handover documentation", "Juillet – août 2025": "July – August 2025", "Stagiaire développement logiciel, R&amp;D": "Software Development Intern, R&amp;D", "BadgeFlow, gestion des visiteurs par badges RFID : API Spring Boot avec JWT, dashboard Angular Material, exports PDF et Excel": "BadgeFlow, RFID visitor management: Spring Boot API with JWT, Angular Material dashboard, PDF and Excel exports", "Livré en 4 releases Scrum": "Delivered in 4 Scrum releases", "Juillet – septembre 2023": "July – September 2023", "Stagiaire développement logiciel": "Software Development Intern", "Application de pointage des employés par badge RFID (Spring Boot, Angular)": "RFID employee time-tracking application (Spring Boot, Angular)", "Technicien climatisation et froid": "HVAC &amp; Refrigeration Technician", "Clean Air Technologie, Tunisie": "Clean Air Technologie, Tunisia", "Installation, mise en service et dépannage de systèmes techniques chez les clients": "Installation, commissioning and troubleshooting of technical systems on client sites", "Une plateforme IoT qui suit en temps réel la consommation d'énergie mesurée par des capteurs. Un git push construit, publie et déploie toute la stack, et chaque push est contrôlé par Gitleaks, Trivy et Checkov. Les images publiées sont signées avec Cosign et livrées avec leur SBOM.": "An IoT platform that tracks energy use from sensors in real time. One git push builds, ships and deploys the whole stack, and every push is checked by Gitleaks, Trivy and Checkov. Published images are signed with Cosign and ship with their SBOM.", "<a class=\"lnk\" href=\"https://github.com/Oussemamsehli/energysense\">Voir le code sur GitHub</a>": "<a class=\"lnk\" href=\"https://github.com/Oussemamsehli/energysense\">See the code on GitHub</a>", "Plateforme freelance (projet intégré de 4e année, en équipe) : microservices Spring Boot, front et back-office Angular, service ML en Flask, sur un cluster Kubernetes hybride de 3 nœuds, OpenStack et Azure.": "Freelance platform (4th-year team project): Spring Boot microservices, Angular front office and back office, Flask ML service, on a 3-node hybrid Kubernetes cluster across OpenStack and Azure.", "Chef d'un groupe de 6 pour répondre à l'appel d'offres d'un groupe de santé : 15 serveurs en 3 baies, 904 To, 37 kW, PUE visé de 1,7, disponibilité de 99,98 %, coûts sur 5 ans et choix entre construire et louer.": "Led a team of 6 answering a healthcare group's tender: 15 servers in 3 racks, 904 TB, 37 kW, target PUE of 1.7, 99.98% availability, 5-year costs and a build-versus-colocate decision.", "Gestion des visiteurs par badges RFID, développée en stage chez ASE : cycle de vie des badges, historique des visites, scan simulé, tableau de bord.": "RFID visitor management built during my internship at ASE: badge lifecycle, visit history, simulated scanning, dashboard.", "Prédiction des matchs de Coupe du monde à partir du classement Elo, de la forme récente et des confrontations directes, avec un modèle Random Forest servi par Flask.": "World Cup match prediction from Elo ratings, recent form and head-to-head records, with a Random Forest model served by Flask.", "Ce que je sais faire": "What I can do", "Sécurité des pipelines": "Pipeline security", "Conteneurs et GitOps": "Containers and GitOps", "Cloud et supervision": "Cloud and monitoring", "Développement et systèmes": "Development and systems", "Java et Spring Boot, Angular, Python, Bash, Linux, réseaux": "Java and Spring Boot, Angular, Python, Bash, Linux, networking", "Amazon Web Services, octobre 2026, badge de formation": "Amazon Web Services, October 2026, training badge", "Aviatrix, août 2025, valide jusqu'en 2028": "Aviatrix, August 2025, valid until 2028", "Cisco Networking Academy, juillet 2025, module du parcours CCNA": "Cisco Networking Academy, July 2025, a module of the CCNA track", "En préparation : Certified Kubernetes Administrator (CKA), avril 2027.": "In preparation: Certified Kubernetes Administrator (CKA), April 2027.", "Formation et langues": "Education and languages", "Diplôme d'ingénieur, Cloud Computing (option ArcTIC)": "Engineering degree, Cloud Computing (ArcTIC track)", "ESPRIT, Tunis, 2022 – 2027. Moyenne de 15,34/20 au premier semestre de 5e année ; 4e année validée avec encouragements (14,10/20).": "ESPRIT, Tunis, 2022 – 2027. Average of 15.34/20 in the first semester of the final year; 4th year passed with honours (14.10/20).", "Projet de fin d'études": "Final-year project", "Monitoring d'infrastructure assisté par l'IA, de janvier à mai 2027": "AI-assisted infrastructure monitoring, January to May 2027", "Langues": "Languages", "Arabe (natif), français (B2), anglais (B2), allemand (A2)": "Arabic (native), French (B2), English (B2), German (A2)", "Travaillons ensemble": "Let's work together", "Je cherche un poste Cloud, DevOps ou DevSecOps à la fin de mon PFE, en 2027. Le plus simple est de m'écrire.": "I am looking for a Cloud, DevOps or DevSecOps role after my final-year project, in 2027. The easiest way is to email me.", "Grand Tunis, Tunisie": "Grand Tunis, Tunisia", "<a href=\"status/\">Statut des services</a>": "<a href=\"status/\">Service status</a>", "Demandez-moi": "Ask me", "Posez-moi une question": "Ask me a question", "Visiter mon data center": "Walk through my data center", "// DevSecOps &amp; Cloud Engineer · dispo juillet 2027": "// DevSecOps &amp; Cloud Engineer · available July 2027", "<span aria-hidden=\"true\">&gt;_</span> CV dans le terminal": "<span aria-hidden=\"true\">&gt;_</span> CV in the terminal", "Posez votre question": "Ask your question", "Recruteur ? Plutôt que de tout lire, demandez. Un assistant IA répond à partir de mon CV uniquement. Pour tout le reste, écrivez-moi.": "Recruiter? Rather than reading everything, just ask. An AI assistant answers from my CV only. For anything else, email me."};
-// Ask Oussema: the address of the Cloudflare Worker (worker/). Empty = the section stays hidden.
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
 const track=p=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:p,event:true});}catch(e){}};
-// Live status pill: last check + 30-day uptime from the status page's data (status-data branch).
+
+// ── Language ───────────────────────────────────────────────────────────────
+let L='fr';
+try{L=localStorage.getItem('lang')||((navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en');}catch(e){L=(navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en';}
+{const q=new URLSearchParams(location.search).get('lang');if(q==='fr'||q==='en')L=q;}
+const fr=()=>L==='fr';
+
+// ── Case studies (drawer) ─────────────────────────────────────────────────
+const CASES=[
+ {id:'core-edge',metric:'7',fr:{t:'Core-Edge',k:'Stage DevSecOps · 2026',what:'Sécurité CI/CD',m:'dépôts sécurisés',sub:'Ajouter de la sécurité à des pipelines existants, sur une plateforme Kubernetes en GitOps.',ctx:'Des applications déployées sur Kubernetes (Scaleway Kapsule) par GitOps avec ArgoCD et Kustomize, construites par GitLab CI.',did:['Trivy et Gitleaks intégrés à la CI GitLab de 7 dépôts','Scans DAST OWASP ZAP sur 4 services en cours d\'exécution','Audit de plus de 12 000 commits d\'un dépôt GitOps, avec un tri automatisé en Python','fail2ban en préproduction','Dashboard CI/CD dans Prometheus et Grafana, et documentation de passation'],res:'Des secrets et des vulnérabilités détectés à chaque push, et une équipe qui garde la main grâce à la documentation.'},
+   en:{t:'Core-Edge',k:'DevSecOps internship · 2026',what:'CI/CD security',m:'repositories secured',sub:'Adding security to existing pipelines on a GitOps Kubernetes platform.',ctx:'Applications deployed to Kubernetes (Scaleway Kapsule) through GitOps with ArgoCD and Kustomize, built by GitLab CI.',did:['Trivy and Gitleaks integrated into GitLab CI across 7 repositories','OWASP ZAP DAST scans on 4 running services','Audit of more than 12,000 commits in a GitOps repository, with automated Python triage','fail2ban in pre-production','CI/CD dashboard in Prometheus and Grafana, plus handover documentation'],res:'Secrets and vulnerabilities caught on every push, and a team that stays in control thanks to the documentation.'},
+   stack:['GitLab CI','Trivy','Gitleaks','OWASP ZAP','Kubernetes','ArgoCD','Kustomize','Python','Prometheus','Grafana'],links:[]},
+ {id:'energysense',metric:'1',fr:{t:'EnergySense',k:'Projet personnel',what:'Plateforme IoT, GitOps',m:'git push jusqu\'à la prod',sub:'Une plateforme IoT temps réel, livrée de bout en bout par un pipeline sécurisé.',ctx:'Des capteurs publient leur consommation d\'énergie en MQTT ; une API Spring Boot l\'enregistre et un tableau de bord Angular l\'affiche en direct.',did:['Back-end Spring Boot en architecture hexagonale (Java 21, PostgreSQL), front Angular 18','Jenkins → Docker Hub → ArgoCD → Kubernetes : un git push déploie toute la stack','Gitleaks, Trivy et Checkov à chaque push dans GitHub Actions','Images signées avec Cosign (keyless) et livrées avec leur SBOM (Syft), conteneurs non root','Terraform pour l\'infrastructure ; Prometheus, Grafana et Loki pour l\'observabilité'],res:'Une chaîne d\'approvisionnement vérifiable : chaque image publiée est scannée, signée et accompagnée de son SBOM.'},
+   en:{t:'EnergySense',k:'Personal project',what:'IoT platform, GitOps',m:'git push to production',sub:'A real-time IoT platform, shipped end to end by a secured pipeline.',ctx:'Sensors publish their energy use over MQTT; a Spring Boot API stores it and an Angular dashboard shows it live.',did:['Spring Boot back end in hexagonal architecture (Java 21, PostgreSQL), Angular 18 front end','Jenkins → Docker Hub → ArgoCD → Kubernetes: one git push deploys the whole stack','Gitleaks, Trivy and Checkov on every push in GitHub Actions','Images signed with Cosign (keyless) and shipped with their SBOM (Syft), non-root containers','Terraform for the infrastructure; Prometheus, Grafana and Loki for observability'],res:'A verifiable supply chain: every published image is scanned, signed and comes with its SBOM.'},
+   stack:['Spring Boot','Angular','MQTT','Jenkins','ArgoCD','Kubernetes','Terraform','Checkov','Cosign','Syft','Grafana'],links:[['GitHub','https://github.com/Oussemamsehli/energysense']]},
+ {id:'trustedwork',metric:'3',fr:{t:'TrustedWork',k:'Projet intégré, 4e année · équipe',what:'Kubernetes hybride',m:'nœuds, deux clouds',sub:'Une plateforme freelance en microservices, sur un cluster Kubernetes à cheval sur deux clouds.',ctx:'Projet d\'équipe de 4e année : une plateforme freelance complète, du front à l\'infrastructure.',did:['Microservices Spring Boot, front office et back-office Angular, service ML en Flask','Cluster Kubernetes de 3 nœuds monté avec kubeadm, entre OpenStack et Azure','Infrastructure OpenStack décrite avec Heat','CI GitHub Actions avec analyse SonarQube'],res:'Une plateforme multi-services qui tourne sur une infrastructure hybride montée à la main, sans service managé.'},
+   en:{t:'TrustedWork',k:'4th-year team project',what:'Hybrid Kubernetes',m:'nodes, two clouds',sub:'A microservices freelance platform on a Kubernetes cluster spanning two clouds.',ctx:'4th-year team project: a complete freelance platform, from front end to infrastructure.',did:['Spring Boot microservices, Angular front office and back office, Flask ML service','3-node Kubernetes cluster built with kubeadm across OpenStack and Azure','OpenStack infrastructure described with Heat','GitHub Actions CI with SonarQube analysis'],res:'A multi-service platform running on hand-built hybrid infrastructure, with no managed service.'},
+   stack:['Kubernetes (kubeadm)','OpenStack Heat','Azure','Spring Boot','Angular','Flask','GitHub Actions','SonarQube'],links:[['GitHub','https://github.com/Oussemamsehli/Trusted-Work-Tunisia']]},
+ {id:'tier3',metric:'99,98',metricEn:'99.98',fr:{t:'Data center Tier III',k:'ESPRIT · 2026 · chef d\'équipe',what:'Conception d\'infrastructure',m:'% de disponibilité visée',sub:'Répondre à l\'appel d\'offres d\'un groupe de santé, à la tête d\'une équipe de 6.',ctx:'Un groupe de santé veut un data center Tier III : il faut dimensionner, chiffrer et trancher entre construire et louer.',did:['Animation d\'une équipe de 6 personnes','Dimensionnement : 15 serveurs en 3 baies, 904 To, 37 kW','PUE visé de 1,7 et disponibilité de 99,98 %','Coûts sur 5 ans et décision entre construire et louer (colocation)','Plan de reprise après sinistre'],res:'Une réponse complète et chiffrée, défendue devant le jury.'},
+   en:{t:'Tier III data center',k:'ESPRIT · 2026 · team lead',what:'Infrastructure design',m:'% target availability',sub:'Answering a healthcare group\'s tender, leading a team of 6.',ctx:'A healthcare group wants a Tier III data center: size it, cost it and decide between building and colocating.',did:['Led a team of 6','Sizing: 15 servers in 3 racks, 904 TB, 37 kW','Target PUE of 1.7 and 99.98% availability','5-year costs and a build-versus-colocate decision','Disaster recovery plan'],res:'A complete, costed answer, defended in front of the jury.'},
+   stack:['Uptime Tier III','Sizing','PUE','Disaster recovery','TCO'],links:[]},
+ {id:'badgeflow',metric:'4',fr:{t:'BadgeFlow',k:'ASE · stage R&D · 2025',what:'Full-stack, Scrum',m:'releases Scrum',sub:'Une application de gestion des visiteurs par badges RFID, livrée en stage.',ctx:'Suivre les visiteurs d\'un site avec des badges RFID : attribution, historique, tableau de bord.',did:['API Spring Boot sécurisée par JWT','Tableau de bord Angular Material','Cycle de vie des badges, historique des visites, scan simulé','Exports PDF et Excel'],res:'Une application livrée en 4 releases Scrum.'},
+   en:{t:'BadgeFlow',k:'ASE · R&D internship · 2025',what:'Full stack, Scrum',m:'Scrum releases',sub:'An RFID visitor management application, delivered during an internship.',ctx:'Tracking a site\'s visitors with RFID badges: assignment, history, dashboard.',did:['Spring Boot API secured with JWT','Angular Material dashboard','Badge lifecycle, visit history, simulated scanning','PDF and Excel exports'],res:'An application delivered in 4 Scrum releases.'},
+   stack:['Spring Boot','JWT','Angular Material','MySQL','Scrum'],links:[]},
+ {id:'wc',metric:'RF',fr:{t:'World Cup Predictor',k:'Projet personnel',what:'Machine learning',m:'Random Forest',sub:'Prédire les matchs de Coupe du monde avec un modèle servi par une API.',ctx:'Un modèle qui combine plusieurs signaux pour prédire l\'issue d\'un match.',did:['Variables : classement Elo, forme récente, confrontations directes','Modèle Random Forest (scikit-learn)','Servi par une API Flask'],res:'Un modèle déployé et interrogeable par API.'},
+   en:{t:'World Cup Predictor',k:'Personal project',what:'Machine learning',m:'Random Forest',sub:'Predicting World Cup matches with a model served by an API.',ctx:'A model that combines several signals to predict a match outcome.',did:['Features: Elo rating, recent form, head-to-head records','Random Forest model (scikit-learn)','Served by a Flask API'],res:'A deployed model you can query over an API.'},
+   stack:['Python','scikit-learn','Flask'],links:[['GitHub','https://github.com/Oussemamsehli/wc_deployment']]}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const renderWorks=()=>{
+  $('works').innerHTML=CASES.map((c,i)=>{const d=c[L];return `<button type="button" class="work" data-case="${i}" data-cursor="view" data-reveal>
+    <span class="i">0${i+1}</span><h3>${esc(d.t)}</h3><span class="what"><em>${esc(d.what)}</em>${esc(d.k)}</span><span class="yr">${fr()?'Étude':'Case'} →</span><span class="go" aria-hidden="true">↗</span></button>`;}).join('');
+  $('works').querySelectorAll('.work').forEach(el=>{el.classList.add('in');});
+};
+const openCase=i=>{
+  const c=CASES[i],d=c[L],T=fr()?{ctx:'Contexte',did:'Ce que j\'ai fait',res:'Résultat',stack:'Stack'}:{ctx:'Context',did:'What I did',res:'Outcome',stack:'Stack'};
+  $('case-kicker').textContent=`0${i+1} / 0${CASES.length} · ${d.k}`;
+  $('case-body').innerHTML=`<h3 id="case-title">${esc(d.t)}</h3><p class="dr-sub">${esc(d.sub)}</p>
+   <div class="dr-metric"><b>${esc(L==='en'&&c.metricEn?c.metricEn:c.metric)}</b><span>${esc(d.m)}</span></div>
+   <div class="dr-block"><span class="mono">${T.ctx}</span><p>${esc(d.ctx)}</p></div>
+   <div class="dr-block"><span class="mono">${T.did}</span><ul>${d.did.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   <div class="dr-block"><span class="mono">${T.res}</span><p>${esc(d.res)}</p></div>
+   <div class="dr-block"><span class="mono">${T.stack}</span><div class="chips">${c.stack.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
+   ${c.links.length?`<div class="dr-links">${c.links.map(([t,u])=>`<a class="btn" href="${u}">${fr()?'Voir le code sur':'See the code on'} ${t} <span class="arr" aria-hidden="true">↗</span></a>`).join('')}</div>`:''}`;
+  $('caseclose').setAttribute('aria-label',fr()?'Fermer':'Close');
+  const dlg=$('case');dlg.showModal();dlg.scrollTop=0;track('home/case/'+c.id);
+};
+$('works').addEventListener('click',e=>{const b=e.target.closest('.work');if(b)openCase(+b.dataset.case);});
+$('caseclose').addEventListener('click',()=>$('case').close());
+$('case').addEventListener('click',e=>{if(e.target.id==='case')$('case').close();});
+
+// hover preview that follows the cursor over the work list
+const pv=document.querySelector('.preview');
+if(fine&&!reduce){
+  let px=0,py=0,tx=0,ty=0,raf=0;
+  const loop=()=>{px+=(tx-px)*.16;py+=(ty-py)*.16;pv.style.left=px+'px';pv.style.top=py+'px';raf=Math.abs(tx-px)+Math.abs(ty-py)>.3?requestAnimationFrame(loop):0;};
+  $('works').addEventListener('pointermove',e=>{tx=e.clientX+170;ty=e.clientY;if(!raf)raf=requestAnimationFrame(loop);
+    const b=e.target.closest('.work');if(!b)return;const c=CASES[+b.dataset.case];
+    pv.querySelector('b').textContent=L==='en'&&c.metricEn?c.metricEn:c.metric;pv.querySelector('span').textContent=c[L].m;pv.classList.add('show');});
+  $('works').addEventListener('pointerleave',()=>pv.classList.remove('show'));
+}
+
+// ── Static translations ─────────────────────────────────────────────────────
+const tEls=[...document.querySelectorAll('[data-en]')];
+tEls.forEach(e=>{e.dataset.fr=e.innerHTML;});
+const aEls=[...document.querySelectorAll('[data-en-aria]')];
+aEls.forEach(e=>{e.dataset.frAria=e.getAttribute('aria-label')||'';});
+const meta={fr:"Oussema Msehli, ingénieur DevSecOps & Cloud junior. Kubernetes, GitOps, sécurité CI/CD, Terraform. Disponible en juillet 2027, mobilité France et Allemagne.",en:"Oussema Msehli, junior DevSecOps & Cloud engineer. Kubernetes, GitOps, CI/CD security, Terraform. Available from July 2027, open to France and Germany."};
+
+// ── Live status pill ────────────────────────────────────────────────────────
 let liveData=null;
 const liveRender=()=>{
-  const el=document.getElementById('live');if(!liveData||!liveData.checks||!liveData.checks.length){el.hidden=true;return;}
+  const el=$('live');if(!liveData||!liveData.checks||!liveData.checks.length){el.hidden=true;return;}
   const ch=liveData.checks,last=ch[ch.length-1][1],down=last.filter(r=>r&&!r[0]).length;
   let ok=0,n=0;for(const [,row] of ch)for(const r of row)if(r){n++;ok+=r[0];}
-  const pct=n?100*ok/n:100,fr=L==='fr';
-  const p=pct.toLocaleString(fr?'fr-FR':'en-GB',{maximumFractionDigits:pct===100?0:2})+(fr?' %':'%');
+  const pct=n?100*ok/n:100;
+  const p=pct.toLocaleString(fr()?'fr-FR':'en-GB',{maximumFractionDigits:pct===100?0:2})+(fr()?' %':'%');
   el.classList.toggle('down',down>0);
-  document.getElementById('livetxt').innerHTML=down
-    ?(fr?`<b>${down} service${down>1?'s':''} perturbé${down>1?'s':''}</b> · voir le statut`:`<b>${down} service${down>1?'s':''} disrupted</b> · see status`)
-    :(fr?`<b>Services en ligne</b> · ${p} sur 30 jours`:`<b>All services up</b> · ${p} over 30 days`);
-  el.setAttribute('aria-label',fr?'Statut des services':'Service status');el.hidden=false;
+  $('livetxt').innerHTML=down
+    ?(fr()?`<b>${down} service${down>1?'s':''} perturbé${down>1?'s':''}</b> · statut`:`<b>${down} service${down>1?'s':''} disrupted</b> · status`)
+    :(fr()?`<b>Services en ligne</b> · ${p} sur 30 j`:`<b>All services up</b> · ${p} over 30 d`);
+  el.setAttribute('aria-label',fr()?'Statut des services':'Service status');el.hidden=false;
 };
 fetch('https://raw.githubusercontent.com/Oussemamsehli/Oussemamsehli.github.io/status-data/status.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'})
   .then(r=>r.ok?r.json():null).then(d=>{liveData=d;liveRender();}).catch(()=>{});
-// "CV in the terminal": a terminal window that types the curl command and prints the real cv.txt.
+
+// ── Terminal CV ─────────────────────────────────────────────────────────────
 const TW={fr:{copy:'Copier la commande',copied:'Copié !',close:'Fermer',full:'Ouvrir cv.txt',hint:'# Essayez dans votre terminal :'},en:{copy:'Copy the command',copied:'Copied!',close:'Close',full:'Open cv.txt',hint:'# Try it in your terminal:'}};
 let twRun=0;
-const twI18n=()=>{const t=TW[L];document.getElementById('termcopy').textContent=t.copy;document.getElementById('termclose').setAttribute('aria-label',t.close);document.getElementById('termfull').textContent=t.full;};
+const twI18n=()=>{const t=TW[L];$('termcopy').textContent=t.copy;$('termclose').setAttribute('aria-label',t.close);$('termfull').textContent=t.full;};
 const twOpen=async()=>{
-  const d=document.getElementById('term'),out=document.getElementById('termout'),run=++twRun,t=TW[L];
+  const d=$('term'),out=$('termout'),run=++twRun,t=TW[L];
   twI18n();track('home/terminal-cv');d.showModal();out.textContent='';out.scrollTop=0;
   const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
   const line=(cls,txt)=>{const sp=document.createElement('span');sp.className=cls;sp.textContent=txt;out.append(sp);return sp;};
   line('cm',t.hint+'\n');line('pr','oussema@portfolio:~$ ');const cmd=line('cm','');const cur=line('cur','');
-  const c='curl -L oussemamsehli.github.io/cv.txt';
-  for(const ch of c){if(run!==twRun)return;cmd.textContent+=ch;await sleep(38);}
+  for(const ch of 'curl -L oussemamsehli.github.io/cv.txt'){if(run!==twRun)return;cmd.textContent+=ch;await sleep(38);}
   await sleep(350);cur.remove();out.append('\n');
   let txt='';try{const r=await fetch('cv.txt',{cache:'no-store'});txt=r.ok?await r.text():'';}catch(e){}
   if(!txt){line('cm','curl: (6) Could not resolve host\n');return;}
@@ -385,20 +680,21 @@ const twOpen=async()=>{
   for(let k=0;k<rows.length;k++){if(run!==twRun)return;out.append(rows[k]+'\n');if(k<40){out.scrollTop=0;await sleep(28);}}
   line('pr','oussema@portfolio:~$ ');line('cur','');
 };
-document.getElementById('termbtn').addEventListener('click',e=>{if(typeof document.getElementById('term').showModal!=='function')return;e.preventDefault();twOpen();});
-document.getElementById('termclose').addEventListener('click',()=>{twRun++;document.getElementById('term').close();});
-document.getElementById('term').addEventListener('close',()=>{twRun++;});
-document.getElementById('term').addEventListener('click',e=>{if(e.target.id==='term'){twRun++;e.target.close();}});
-document.getElementById('termcopy').addEventListener('click',async()=>{const b=document.getElementById('termcopy');try{await navigator.clipboard.writeText('curl -L oussemamsehli.github.io/cv.txt');b.textContent=TW[L].copied;setTimeout(()=>{b.textContent=TW[L].copy;},1600);}catch(e){getSelection().selectAllChildren(document.getElementById('termcmd'));}});
+const twClick=e=>{if(typeof $('term').showModal!=='function')return;e.preventDefault();twOpen();};
+$('termbtn').addEventListener('click',twClick);$('termbtn2').addEventListener('click',twClick);
+$('termclose').addEventListener('click',()=>{twRun++;$('term').close();});
+$('term').addEventListener('close',()=>{twRun++;});
+$('term').addEventListener('click',e=>{if(e.target.id==='term'){twRun++;e.target.close();}});
+$('termcopy').addEventListener('click',async()=>{const b=$('termcopy');try{await navigator.clipboard.writeText('curl -L oussemamsehli.github.io/cv.txt');b.textContent=TW[L].copied;setTimeout(()=>{b.textContent=TW[L].copy;},1600);}catch(e){getSelection().selectAllChildren($('termcmd'));}});
+
+// ── Ask Oussema (Cloudflare Worker) ────────────────────────────────────────
 const ASK_API='https://ask-oussema.oussema.workers.dev';
-const AT={fr:{chips:["A-t-il de l'expérience en sécurité CI/CD ?","Est-il disponible pour un poste en France ?","Que prépare-t-il en ce moment ?","Qu'a-t-il fait avec Kubernetes ?"],ph:'Ex. : A-t-il déjà utilisé ArgoCD ?',lbl:'Votre question',send:'Envoyer',note:"Assistant IA, il peut se tromper : il répond uniquement à partir de mon CV. Contact direct : oussema.msehli@esprit.tn",wait:'Je cherche dans le CV…',err:{rate_limited:'Trop de questions à la suite : réessayez dans une minute.',unavailable:"L'assistant est indisponible pour le moment. Écrivez-moi : oussema.msehli@esprit.tn",def:'Une erreur est survenue. Écrivez-moi : oussema.msehli@esprit.tn'}},
-en:{chips:['Does he have CI/CD security experience?','Is he available for a role in Germany?','What is he preparing right now?','What has he done with Kubernetes?'],ph:'E.g. Has he used ArgoCD?',lbl:'Your question',send:'Send',note:'AI assistant, it can make mistakes: it answers from my CV only. Direct contact: oussema.msehli@esprit.tn',wait:'Looking through the CV…',err:{rate_limited:'Too many questions in a row: try again in a minute.',unavailable:'The assistant is unavailable right now. Email me: oussema.msehli@esprit.tn',def:'Something went wrong. Email me: oussema.msehli@esprit.tn'}}};
+const AT={fr:{chips:["A-t-il de l'expérience en sécurité CI/CD ?","Est-il disponible pour un poste en France ?","Qu'a-t-il fait avec Kubernetes ?"],ph:'Ex. : A-t-il déjà utilisé ArgoCD ?',lbl:'Votre question',send:'Envoyer',note:"Assistant IA, il peut se tromper : il répond uniquement à partir de mon CV. Contact direct : oussema.msehli@esprit.tn",wait:'Je cherche dans le CV…',err:{rate_limited:'Trop de questions à la suite : réessayez dans une minute.',unavailable:"L'assistant est indisponible pour le moment. Écrivez-moi : oussema.msehli@esprit.tn",def:'Une erreur est survenue. Écrivez-moi : oussema.msehli@esprit.tn'}},
+en:{chips:['Does he have CI/CD security experience?','Is he available for a role in Germany?','What has he done with Kubernetes?'],ph:'E.g. Has he used ArgoCD?',lbl:'Your question',send:'Send',note:'AI assistant, it can make mistakes: it answers from my CV only. Direct contact: oussema.msehli@esprit.tn',wait:'Looking through the CV…',err:{rate_limited:'Too many questions in a row: try again in a minute.',unavailable:'The assistant is unavailable right now. Email me: oussema.msehli@esprit.tn',def:'Something went wrong. Email me: oussema.msehli@esprit.tn'}}};
 const askHist=[];let askBusy=false;
-const $=id=>document.getElementById(id);
 const askMsg=(cls,text)=>{const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('asklog').append(d);$('asklog').scrollTop=$('asklog').scrollHeight;return d;};
 const askI18n=()=>{
-  if(!ASK_API)return;
-  const t=AT[L];
+  if(!ASK_API)return;const t=AT[L];
   $('askq').placeholder=t.ph;$('asklbl').textContent=t.lbl;$('asksend').textContent=t.send;$('asknote').textContent=t.note;
   $('askchips').replaceChildren(...t.chips.map(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',()=>ask(q));return b;}));
 };
@@ -415,111 +711,109 @@ const ask=async q=>{
   }catch(e){w.className='msg bot err';w.textContent=AT[L].err.unavailable;}
   finally{clearTimeout(tm);askBusy=false;$('asksend').disabled=false;}
 };
-if(ASK_API){
-  ['ask','navask','heroask'].forEach(id=>$(id).hidden=false);
-  $('askform').addEventListener('submit',e=>{e.preventDefault();ask($('askq').value);});
+if(ASK_API){$('ask').hidden=false;$('askform').addEventListener('submit',e=>{e.preventDefault();ask($('askq').value);});}
+
+// ── Hero pipeline console ──────────────────────────────────────────────────
+const PL=[
+  ['p','$ ','w','git push origin main'],
+  ['','→ gitleaks detect ......... ','ok','0 secret ✓'],
+  ['','→ trivy image ............. ','ok','0 CRITICAL ✓'],
+  ['','→ checkov -d infra/ ....... ','ok','passed ✓'],
+  ['','→ cosign sign ............. ','ok','signed ✓'],
+  ['','→ syft → sbom.spdx ........ ','ok','attested ✓'],
+  ['','→ argocd app sync ......... ','ok','Synced · Healthy ✓'],
+  ['p','● ','w','prod: 0 leak']];
+const STG=[0,1,2,2,3,3,4,5];
+const plog=$('plog'),stg=[...document.querySelectorAll('.stages span')];
+const plStatic=()=>{plog.innerHTML=PL.map(([a,b,c,d])=>`<span class="${a}">${esc(b)}</span><span class="${c}">${esc(d)}</span>`).join('\n');stg.forEach(s=>s.className='done');$('pstate').textContent='passed';};
+const plRun=async()=>{
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  for(;;){
+    plog.innerHTML='';stg.forEach(s=>s.className='');$('pstate').textContent='running';
+    for(let i=0;i<PL.length;i++){
+      const [a,b,c,d]=PL[i];stg.forEach((s,k)=>s.className=k<STG[i]?'done':k===STG[i]?'on':'');
+      const row=document.createElement('div');const s1=document.createElement('span');s1.className=a;const s2=document.createElement('span');s2.className=c;const car=document.createElement('span');car.className='caret';
+      row.append(s1,s2,car);plog.append(row);
+      for(const ch of b){s1.textContent+=ch;await sleep(14);}
+      await sleep(i===0?250:420);
+      for(const ch of d){s2.textContent+=ch;await sleep(22);}
+      car.remove();await sleep(160);
+    }
+    stg.forEach(s=>s.className='done');$('pstate').textContent='passed';
+    await sleep(4200);
+  }
+};
+if(reduce)plStatic();else{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();plRun();}});io.observe(plog);}
+
+// ── Reveals, counters, active dock link ────────────────────────────────────
+const fmt=(v,dec)=>v.toLocaleString(fr()?'fr-FR':'en-GB',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const countUp=el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0);if(reduce){el.textContent=fmt(to,dec);return;}
+  const t0=performance.now(),D=1600;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,4);el.textContent=fmt(to*e,dec);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);};
+const counted=new WeakSet();
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(c=>{if(!counted.has(c)){counted.add(c);countUp(c);}});rio.unobserve(e.target);}),{rootMargin:'0px 0px -12% 0px'});
+const observeAll=()=>document.querySelectorAll('[data-reveal]:not(.in),[data-lines]:not(.in),[data-row]:not(.in)').forEach(el=>rio.observe(el));
+const dockLinks=[...document.querySelectorAll('.dock a[href^="#"]')];
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)dockLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
+['travaux','labo','parcours','expertise','contact'].forEach(id=>sio.observe($(id)));
+
+// ── Clock (Tunis) ───────────────────────────────────────────────────────────
+const tick=()=>{try{$('clock').textContent='Tunis '+new Intl.DateTimeFormat(fr()?'fr-FR':'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Tunis'}).format(new Date());}catch(e){}};
+tick();setInterval(tick,30000);
+
+// ── Copy email ──────────────────────────────────────────────────────────────
+const toast=msg=>{const t=document.querySelector('.toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200);};
+$('copymail').addEventListener('click',async()=>{track('home/copy-email');try{await navigator.clipboard.writeText('oussema.msehli@esprit.tn');toast(fr()?'Email copié ✓':'Email copied ✓');}catch(e){location.href='mailto:oussema.msehli@esprit.tn';}});
+
+// ── Pointer niceties: magnetic buttons, contextual cursor ──────────────────
+if(fine&&!reduce){
+  document.querySelectorAll('.magnetic').forEach(m=>{
+    const lbl=m.querySelector('.lbl');const k=m.classList.contains('mag')?.35:.22;
+    m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+      m.style.transform=`translate(${dx*k}px,${dy*k}px)`;if(lbl)lbl.style.transform=`translate(${dx*.12}px,${dy*.12}px)`;});
+    m.addEventListener('pointerleave',()=>{m.style.transform='';if(lbl)lbl.style.transform='';});
+  });
+  const cur=document.querySelector('.cursor'),cl=cur.querySelector('b');document.body.classList.add('has-cursor');
+  let cx=-100,cy=-100,x=-100,y=-100;
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;cur.classList.add('on');},{passive:true});
+  document.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+  const loop=()=>{cx+=(x-cx)*.2;cy+=(y-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop);};loop();
+  document.addEventListener('pointerover',e=>{
+    const t=e.target.closest('[data-cursor],a,button,input');cur.classList.remove('big','link');cur.style.opacity='';
+    if(!t)return;const kind=t.dataset.cursor;
+    if(kind==='hide'||t.tagName==='INPUT'){cur.style.opacity='0';return;}
+    if(kind==='view'){cl.textContent=t.dataset['cursor'+(fr()?'Fr':'En')]||(fr()?'Voir':'View');cur.classList.add('big');}else cur.classList.add('link');
+  });
 }
-const S={fr:{
-  26:{cap:"Le même circuit, deux métiers. En 2026, c'est une pipeline CI/CD : chaque commit est construit, scanné, déployé sur Kubernetes par GitOps, puis surveillé ; les alertes repartent en correctifs.",lh:"CI : construire et contrôler",lc:"CD : déployer et exploiter",st:[["Commit","git push"],["Build","Kaniko, Jenkins"],["Scan","Trivy, Gitleaks, ZAP"],["Deploy","ArgoCD, Kustomize"],["Run","Kubernetes"],["Monitor","Prometheus, Grafana"]],ed:["sync GitOps","alertes → correctif","porte de sécurité"]},
-  18:{cap:"Le même circuit, deux métiers. En 2018, c'est un circuit frigorifique : le fluide est comprimé, refroidi, détendu, puis absorbe la chaleur avant de repartir.",lh:"Haute pression, côté chaud",lc:"Basse pression, côté froid",st:[["Compresseur","met le fluide sous pression"],["Condenseur","évacue la chaleur"],["Détendeur","fait chuter la pression"],["Évaporateur","absorbe la chaleur"]]}
-},en:{
-  26:{cap:"One loop, two trades. In 2026 it is a CI/CD pipeline: every commit is built, scanned, deployed to Kubernetes through GitOps, then monitored; alerts come back as fixes.",lh:"CI: build and check",lc:"CD: deploy and run",st:[["Commit","git push"],["Build","Kaniko, Jenkins"],["Scan","Trivy, Gitleaks, ZAP"],["Deploy","ArgoCD, Kustomize"],["Run","Kubernetes"],["Monitor","Prometheus, Grafana"]],ed:["GitOps sync","alerts → fix","security gate"]},
-  18:{cap:"One loop, two trades. In 2018 it is a refrigeration circuit: the refrigerant is compressed, cooled, expanded, then absorbs heat before it goes round again.",lh:"High pressure, hot side",lc:"Low pressure, cold side",st:[["Compressor","pressurises the refrigerant"],["Condenser","rejects the heat"],["Expansion valve","drops the pressure"],["Evaporator","absorbs the heat"]]}
-}};
-const SEG={fr:['Technicien froid, Clean Air Technologie','Ingénierie Cloud à ESPRIT','Froid','Cloud, ESPRIT'],en:['HVAC technician, Clean Air Technologie','Cloud engineering at ESPRIT','HVAC','Cloud, ESPRIT']};
-let L='fr',era=26;
-try{L=localStorage.getItem('lang')||((navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en');}catch(e){L=(navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en';}
-{const q=new URLSearchParams(location.search).get('lang');if(q==='fr'||q==='en')L=q;} // ?lang=en|fr wins, like the other pages
-const s=document.getElementById('loop');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// 2026: a real CI/CD loop. Top row is CI (commit, build, scan with a security gate),
-// the right edge is the GitOps sync, the bottom row is CD (deploy, run on Kubernetes, monitor),
-// and the left edge is the feedback loop: alerts become the next commit.
-const pipe=(W,H)=>{
-  const narrow=W<560,d=S[L][26],st=d.st,ed=d.ed;
-  const padX=narrow?6:Math.max(28,W*.05),bw=narrow?Math.min(104,(W-2*padX-16)/3):Math.min(220,(W-2*padX-120)/3),bh=narrow?54:74;
-  const gap=((W-2*padX)-3*bw)/2,xs=[0,1,2].map(i=>padX+i*(bw+gap));
-  const yT=narrow?40:46,yB=H-bh-(narrow?40:46),cyT=yT+bh/2,cyB=yB+bh/2,xL=xs[0]+bw/2,xR=xs[2]+bw/2,sw=narrow?4:6;
-  const arrow=(x,y,dir,c)=>{const a=narrow?7:9,p={r:`${x-a} ${y-a} ${x+a} ${y} ${x-a} ${y+a}`,l:`${x+a} ${y-a} ${x-a} ${y} ${x+a} ${y+a}`,d:`${x-a} ${y-a} ${x} ${y+a} ${x+a} ${y-a}`,u:`${x-a} ${y+a} ${x} ${y-a} ${x+a} ${y+a}`}[dir];return `<polyline points="${p}" fill="none" stroke="${c}" stroke-width="${narrow?3:3.5}" stroke-linecap="round" stroke-linejoin="round"/>`;};
-  const mid=(i,j)=>(xs[i]+bw+xs[j])/2;
-  const box=([x,y,i,c])=>{
-    const [t,sub]=st[i],cxm=x+bw/2,showSub=!narrow;
-    let extra='';
-    if(i===2){const sx=x+bw-(narrow?10:14),sy=y-(narrow?2:4),k=narrow?.8:1;extra=`<g transform="translate(${sx} ${sy}) scale(${k})"><path d="M0 -12 L10 -8 L10 0 C10 7 5 11 0 13 C-5 11 -10 7 -10 0 L-10 -8 Z" fill="var(--hot)"/><path d="M-4.5 0 L-1 3.5 L5 -3" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>`;}
-    if(i===4){extra=[0,1,2].map(k=>`<rect x="${x+bw-(narrow?34:44)+k*(narrow?10:13)}" y="${y+(narrow?7:9)}" width="${narrow?7:9}" height="${narrow?7:9}" rx="2" fill="var(--cold)"/>`).join('');}
-    return `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="2" fill="var(--bg)" stroke="${c}" stroke-width="2"/>`+
-      `<text x="${cxm}" y="${y+bh/2+(showSub?-4:5)}" text-anchor="middle" font-size="${narrow?14:17}" font-weight="600" fill="var(--ink)" style="stroke:none">${t}</text>`+
-      (showSub?`<text x="${cxm}" y="${y+bh/2+(narrow?13:17)}" text-anchor="middle" font-size="${narrow?11:13.5}" fill="var(--soft)" style="stroke:none">${sub}</text>`:'')+extra;
-  };
-  const nodes=[[xs[0],yT,0,'var(--hot)'],[xs[1],yT,1,'var(--hot)'],[xs[2],yT,2,'var(--hot)'],[xs[2],yB,3,'var(--cold)'],[xs[1],yB,4,'var(--cold)'],[xs[0],yB,5,'var(--cold)']];
-  const full=`M ${xL} ${cyT} L ${xR} ${cyT} L ${xR} ${cyB} L ${xL} ${cyB} Z`,my=(cyT+cyB)/2;
-  return `<path d="M ${xL} ${cyT} L ${xR} ${cyT} L ${xR} ${my}" fill="none" stroke="var(--hot)" stroke-width="${sw}" stroke-linejoin="round"/>`+
-    `<path d="M ${xR} ${my} L ${xR} ${cyB} L ${xL} ${cyB} L ${xL} ${my}" fill="none" stroke="var(--cold)" stroke-width="${sw}" stroke-linejoin="round"/>`+
-    `<path d="M ${xL} ${my} L ${xL} ${cyT}" fill="none" stroke="var(--cold)" stroke-width="${sw}" stroke-dasharray="${narrow?'6 6':'9 8'}"/>`+
-    arrow(mid(0,1),cyT,'r','var(--hot)')+arrow(mid(1,2),cyT,'r','var(--hot)')+arrow(xR,my,'d','var(--cold)')+arrow(mid(1,2),cyB,'l','var(--cold)')+arrow(mid(0,1),cyB,'l','var(--cold)')+arrow(xL,my,'u','var(--cold)')+
-    `<text x="${xR-(narrow?10:14)}" y="${my+(narrow?16:5)}" text-anchor="end" font-size="${narrow?12:14}" font-weight="600" fill="var(--ink)">${ed[0]}</text>`+
-    `<text x="${xL+(narrow?10:14)}" y="${my-(narrow?6:-5)}" text-anchor="start" font-size="${narrow?12:14}" font-weight="600" fill="var(--ink)">${ed[1]}</text>`+
-    (narrow?'':`<text x="${xs[2]+bw-34}" y="${yT-10}" text-anchor="end" font-size="13" fill="var(--soft)">${ed[2]}</text>`)+
-    (reduce?'':`<circle class="tok" r="${narrow?5:7}" fill="var(--ink)" stroke="var(--panel)" stroke-width="3"><animateMotion dur="10s" repeatCount="indefinite" path="${full}"/></circle>`)+
-    nodes.map(box).join('')+
-    '';
-};
-const draw=()=>{
-  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  if(era===26){s.innerHTML=pipe(W,H);return;}
-  const narrow=W<560,m=narrow?20:Math.max(60,W*.08),top=narrow?58:64,bot=H-(narrow?58:64),l=m+(narrow?30:60),r=W-m-(narrow?30:60);
-  const st=S[L][era].st,cx=(l+r)/2;
-  const coil=(x1,x2,y,dir)=>{let d='';const n=narrow?4:7,w=(x2-x1)/n,a=narrow?12:16;for(let i=0;i<n;i++){const x=x1+i*w;d+=` Q ${x+w/4} ${y+dir*a} ${x+w/2} ${y} Q ${x+3*w/4} ${y-dir*a} ${x+w} ${y}`;}return d;};
-  const c1=cx-(r-l)*.22,c2=cx+(r-l)*.22;
-  const hotPath=`M ${l} ${bot} L ${l} ${top} L ${c1} ${top}${coil(c1,c2,top,1)} L ${r} ${top} L ${r} ${(top+bot)/2}`;
-  const coldPath=`M ${r} ${(top+bot)/2} L ${r} ${bot} L ${c2} ${bot}${coil(c2,c1,bot,-1)} L ${l} ${bot}`;
-  const full=hotPath+' '+coldPath.replace(/^M [\d.]+ [\d.]+/,'');
-  const sta=[[l,(top+bot)/2],[cx,top],[r,(top+bot)/2],[cx,bot]];
-  const lab=sta.map(([x,y],i)=>{
-    const [t,sub]=st[i];
-    let tx=x,ty=y,anc='middle';
-    if(i===0){tx=x+(narrow?16:22);anc='start';}
-    if(i===2){tx=x-(narrow?16:22);anc='end';}
-    if(i===1){ty=y-(narrow?26:30);}
-    if(i===3){ty=y+(narrow?38:42);}
-    const tY=i===1?ty-18:ty,sY=i===1?ty+2:ty+20;
-    return `<text x="${tx}" y="${tY}" text-anchor="${anc}" font-size="${narrow?15:17}" font-weight="600" fill="var(--ink)">${t}</text>`+(narrow&&i%2===0?'':`<text x="${tx}" y="${sY}" text-anchor="${anc}" font-size="14" fill="var(--soft)">${sub}</text>`);
-  }).join('');
-  const box=(x,y,w,h,c)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="2" fill="var(--bg)" stroke="${c}" stroke-width="2"/>`;
-  const comp=box(l,(top+bot)/2,narrow?26:34,narrow?40:52,'var(--hot)')+`<circle cx="${l}" cy="${(top+bot)/2}" r="${narrow?6:8}" fill="var(--hot)"/>`;
-  const valve=`<path d="M ${r-12} ${(top+bot)/2-14} L ${r+12} ${(top+bot)/2+14} L ${r+12} ${(top+bot)/2-14} L ${r-12} ${(top+bot)/2+14} Z" fill="var(--bg)" stroke="var(--cold)" stroke-width="3" stroke-linejoin="round"/>`;
-  s.innerHTML=`<path d="${hotPath}" fill="none" stroke="var(--hot)" stroke-width="${narrow?6:8}" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="${coldPath}" fill="none" stroke="var(--cold)" stroke-width="${narrow?6:8}" stroke-linecap="round" stroke-linejoin="round"/>
-  ${comp}${valve}${lab}
-  ${reduce?'':`<circle class="tok" r="${narrow?6:7}" fill="var(--ink)" stroke="var(--panel)" stroke-width="3"><animateMotion dur="9s" repeatCount="indefinite" path="${full}"/></circle>`}`;
-};
-const caps=()=>{const d=S[L][era];document.getElementById('cap').textContent=d.cap;document.getElementById('lh').textContent=d.lh;document.getElementById('lc').textContent=d.lc;document.getElementById('b18').setAttribute('aria-pressed',era===18);document.getElementById('b26').setAttribute('aria-pressed',era===26);};
-const set=e=>{era=e;caps();draw();};
-document.getElementById('b18').addEventListener('click',()=>set(18));
-document.getElementById('b26').addEventListener('click',()=>set(26));
-const ro=new ResizeObserver(draw);ro.observe(s);
 
-const y0=2018,y1=2027.6,pos=y=>((y-y0)/(y1-y0)*100);
-const tr=document.getElementById('track');
-const rs=()=>{const n=tr.clientWidth<560,g=SEG[L];const eStart=2022.7;tr.innerHTML=`<div style="width:${pos(eStart)-pos(2018)}%;background:var(--hot)">${n?g[2]:g[0]}</div><div style="width:${pos(y1)-pos(eStart)}%;background:var(--cold)">${n?g[3]:g[1]}</div>`;};
-const ro2=new ResizeObserver(rs);ro2.observe(tr);
-document.getElementById('years').innerHTML=[2018,2020,2022,2024,2026].map(y=>`<span style="left:${Math.max(2,pos(y))}%">${y}</span>`).join('');
-document.getElementById('marks').innerHTML=[[2023.6,'easyTEK'],[2025.55,'ASE'],[2026.6,'Core-Edge']].map(([y,t])=>`<span style="left:${Math.min(94,pos(y))}%">${t}</span>`).join('');
+// ── Subtle parallax on the display type ────────────────────────────────────
+if(!reduce){
+  const h1=$('h1');let tk=false;
+  addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=scrollY;if(y<innerHeight*1.2)h1.style.transform=`translate3d(0,${y*.18}px,0)`;tk=false;});},{passive:true});
+}
 
-const els=[...document.querySelectorAll('nav a, h2, h3, p:not(#cap), li, a.btn, .when, .org, .cert b, .cert span, footer span, .switch button')];
-els.forEach(e=>{e.dataset.fr=e.innerHTML.trim();});
-const meta={fr:["Oussema Msehli","Oussema Msehli, étudiant ingénieur Cloud & DevSecOps à ESPRIT. Kubernetes, GitOps, sécurité CI/CD, Terraform. Disponible en juillet 2027, mobilité France et Allemagne."],en:["Oussema Msehli","Oussema Msehli, Cloud & DevSecOps engineering student at ESPRIT. Kubernetes, GitOps, CI/CD security, Terraform. Available from July 2027, open to France and Germany."]};
-const lb=document.getElementById('lang');
+// fit the display headline: the widest line spans the full width (max 200px)
+const fitH1=()=>document.querySelectorAll('[data-fit]').forEach(h=>{if(h.id==='h1'&&innerWidth<600){h.style.fontSize='';return;}const spans=[...h.querySelectorAll('.line>span')];h.style.fontSize='100px';
+  const w=Math.max(...spans.map(s=>s.getBoundingClientRect().width)),avail=h.clientWidth,max=+h.dataset.fit||200;
+  if(w>0)h.style.fontSize=Math.min(max,Math.floor(100*avail/w*0.98))+'px';});
+// ── Apply language ─────────────────────────────────────────────────────────
+const lb=$('lang');
 const apply=()=>{
   document.documentElement.lang=L;
-  els.forEach(e=>{const f=e.dataset.fr;e.innerHTML=L==='en'&&EN[f]?EN[f]:f;});
-  document.querySelector('meta[name=description]').setAttribute('content',meta[L][1]);
-  lb.textContent=L==='fr'?'EN':'FR';lb.setAttribute('aria-label',L==='fr'?'Switch to English':'Passer en français');
-  lb.setAttribute('lang',L==='fr'?'en':'fr');
-  caps();rs();draw();askI18n();liveRender();twI18n();
+  tEls.forEach(e=>{e.innerHTML=L==='en'?e.dataset.en:e.dataset.fr;});
+  aEls.forEach(e=>e.setAttribute('aria-label',L==='en'?e.dataset.enAria:e.dataset.frAria));
+  document.querySelector('meta[name=description]').setAttribute('content',meta[L]);
+  lb.textContent=fr()?'EN':'FR';lb.setAttribute('aria-label',fr()?'Switch to English':'Passer en français');lb.setAttribute('lang',fr()?'en':'fr');
+  document.querySelectorAll('[data-count]').forEach(c=>{if(counted.has(c))c.textContent=fmt(+c.dataset.count,+(c.dataset.dec||0));});
+  renderWorks();askI18n();liveRender();twI18n();tick();observeAll();fitH1();
 };
-lb.addEventListener('click',()=>{L=L==='fr'?'en':'fr';try{localStorage.setItem('lang',L);}catch(e){}apply();});
+lb.addEventListener('click',()=>{L=fr()?'en':'fr';try{localStorage.setItem('lang',L);}catch(e){}apply();});
 apply();
+
+// hero entrance once the display font is ready (or after 1.2 s at most)
+const enter=()=>{fitH1();$('h1').classList.add('in');};
+addEventListener('resize',()=>{clearTimeout(window._fh);window._fh=setTimeout(fitH1,120);});
+Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1200))]).then(()=>requestAnimationFrame(enter));
 }
 </script>
 </body>

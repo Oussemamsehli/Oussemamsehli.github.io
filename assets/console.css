@@ -8,28 +8,25 @@
    ───────────────────────────────────────────────────────────────────────────── */
 :root,:root[data-theme],:root[data-theme=light]{
   color-scheme:dark;
-  --bg:#0a0c10;--panel:#10141a;--panel-2:#151a22;--line:#242c37;--line-2:#323c49;
-  --ink:#e9edf1;--soft:#8d99a7;--dim:#5f6b78;
-  --hot:#ffb224;--cold:#5ccbff;--ok:#3ddc84;--bad:#ff5f5f;--warn:#ffb224;--none:#1a212b;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --sans:"IBM Plex Sans",system-ui,sans-serif;
-  --cond:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;
+  --bg:#0A0A0A;--panel:#121211;--panel-2:#1A1A18;--line:#26251f;--line-2:#3a3832;
+  --ink:#F4F3EF;--soft:#A6A49D;--dim:#6F6D67;
+  --hot:#FF4D00;--cold:#5ccbff;--ok:#3ddc84;--bad:#ff5f5f;--warn:#FF4D00;--none:#1c1b18;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Inter",system-ui,sans-serif;
+  --cond:"Syne","Inter",sans-serif;
   --r:2px;
 }
 html{background:var(--bg)}
 body{
   background-color:var(--bg);color:var(--ink);font-family:var(--sans);
-  background-image:
-    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
-  background-size:32px 32px;background-attachment:fixed;
+  background-image:none;
 }
 ::selection{background:var(--hot);color:#111}
 :focus-visible{outline:2px solid var(--hot)!important;outline-offset:2px}
 a{text-decoration-color:var(--hot);text-underline-offset:3px}
 
 /* ── Type ───────────────────────────────────────────────────────────────── */
-h1,h2,h3,.logo,.mail,.ph h2{font-family:var(--cond);font-stretch:normal;letter-spacing:-.01em}
+h1,h2,h3,.logo,.mail,.ph h2{font-family:var(--cond);font-stretch:normal;letter-spacing:-.03em;text-transform:uppercase}
 h3{font-weight:600}
 .name{font-family:var(--mono)!important;font-weight:600!important;letter-spacing:-.045em!important;text-transform:uppercase;line-height:.95!important}
 .kick{font-family:var(--mono)!important;letter-spacing:.08em!important;color:var(--hot)!important}
@@ -62,7 +59,7 @@ main{counter-reset:sec}
 }
 .btn:hover{border-color:var(--hot)!important;color:var(--hot)!important}
 .btn.main{background:var(--hot)!important;border-color:var(--hot)!important;color:#121212!important;font-weight:600!important}
-.btn.main:hover{background:#ffc75a!important;color:#121212!important}
+.btn.main:hover{background:#F4F3EF!important;color:#121212!important}
 .btn.main::before{content:"▸";margin-right:8px}
 .term-btn span{color:var(--ok)!important}
 
@@ -152,3 +149,7 @@ footer a{color:var(--hot)}
 .social a{color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:2px}
 .social a:hover{color:var(--hot);border-color:var(--hot)}
 .actions .btn:not(.main):not(.term-btn){background:transparent!important}
+
+/* ── Editorial identity (Syne display): keep page titles inside their column ── */
+h1{font-size:clamp(28px,3.8vw,56px)!important;line-height:.95!important;letter-spacing:-.035em!important;overflow-wrap:break-word}
+h1 em,h1 .serif{color:var(--hot)}
