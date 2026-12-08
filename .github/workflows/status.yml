@@ -8,6 +8,9 @@ name: Status checks
 on:
   schedule:
     - cron: '*/30 * * * *'
+  # GitHub may delay or skip scheduled runs under load: also check after every site update.
+  push:
+    branches: [ main ]
   workflow_dispatch:
 
 # Least privilege: the built-in token can write repository contents, nothing else.
