@@ -429,6 +429,7 @@ const S={fr:{
 const SEG={fr:['Technicien froid, Clean Air Technologie','Ingénierie Cloud à ESPRIT','Froid','Cloud, ESPRIT'],en:['HVAC technician, Clean Air Technologie','Cloud engineering at ESPRIT','HVAC','Cloud, ESPRIT']};
 let L='fr',era=26;
 try{L=localStorage.getItem('lang')||((navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en');}catch(e){L=(navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en';}
+{const q=new URLSearchParams(location.search).get('lang');if(q==='fr'||q==='en')L=q;} // ?lang=en|fr wins, like the other pages
 const s=document.getElementById('loop');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // 2026: a real CI/CD loop. Top row is CI (commit, build, scan with a security gate),
