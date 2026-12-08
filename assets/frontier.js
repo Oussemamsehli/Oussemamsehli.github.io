@@ -147,6 +147,9 @@ const SYS={site:['Portfolio','Ce site : univers, pipeline, études de cas.','Thi
   ask:['Ask Oussema','Un assistant IA qui répond à partir de mon CV uniquement.','An AI assistant that answers from my CV only.','ask/'],play:[T('Data center','Data center'),'Mon parcours en petit jeu, avec un pipeline à casser.','My background as a small game, with a pipeline to break.','play/'],
   api:['Ask API','Cloudflare Workers AI : limitation par IP, filtre anti-fuite, tests en CI.','Cloudflare Workers AI: per-IP rate limit, leak filter, tests in CI.','ask/']};
 let liveData=null;
+// Window label: "30 d" only once 30 days of data exist; before that, say since when.
+const win=d=>{const f=d&&d.checks&&d.checks.length?d.checks[0][0]:Date.now();if(Date.now()-f>=29*864e5)return T('30 j','30 d');
+  const s=new Date(f).toLocaleDateString(fr()?'fr-FR':'en-GB',{day:'numeric',month:'short'});return T('depuis le '+s,'since '+s);};
 const renderLive=()=>{
   const d=liveData,box=$('sys');
   const stats=id=>{if(!d||!d.checks||!d.services)return null;const k=d.services.indexOf(id);if(k<0)return null;let ok=0,n=0,last=null;
@@ -154,14 +157,14 @@ const renderLive=()=>{
   const fmt=p=>p.toLocaleString(fr()?'fr-FR':'en-GB',{maximumFractionDigits:p===100?0:2})+(fr()?' %':'%');
   box.innerHTML=Object.keys(SYS).map((id,i)=>{const s=SYS[id],st=stats(id);
     return `<div class="sys-row"><span class="i mono">0${i+1}</span><b>${esc(id==='play'?T('Data center','Data center'):s[0])}</b><p>${esc(fr()?s[1]:s[2])}</p>
-    <span class="up mono${st&&!st.up?' bad':''}">${st?(st.up?'● ':'✕ ')+fmt(st.pct)+T(' · 30 j',' · 30 d'):'—'}</span><span class="ms mono">${st&&st.ms?st.ms+' ms':''}</span><span class="go" aria-hidden="true">↗</span>
+    <span class="up mono${st&&!st.up?' bad':''}">${st?(st.up?'● ':'✕ ')+fmt(st.pct)+' · '+win(d):'—'}</span><span class="ms mono">${st&&st.ms?st.ms+' ms':''}</span><span class="go" aria-hidden="true">↗</span>
     <a class="cover" href="${s[3]}" data-cursor="${T('Ouvrir','Open')}"><span class="sr">${esc(s[0])}</span></a></div>`;}).join('');
   // hero chip
   const el=$('live');if(!d||!d.checks||!d.checks.length){el.hidden=true;return;}
   const last=d.checks[d.checks.length-1][1],down=last.filter(r=>r&&!r[0]).length,total=last.filter(Boolean).length;
   let ok=0,n=0;for(const [,row] of d.checks)for(const r of row)if(r){n++;ok+=r[0];}
   el.classList.toggle('down',down>0);
-  $('livetxt').textContent=down?T(`${down} service(s) perturbé(s) · statut`,`${down} service(s) disrupted · status`):T(`${total}/${total} services en ligne · ${fmt(n?100*ok/n:100)} sur 30 j`,`${total}/${total} services up · ${fmt(n?100*ok/n:100)} over 30 d`);
+  $('livetxt').textContent=down?T(`${down} service(s) perturbé(s) · statut`,`${down} service(s) disrupted · status`):T(`${total}/${total} services en ligne · ${fmt(n?100*ok/n:100)} · ${win(d)}`,`${total}/${total} services up · ${fmt(n?100*ok/n:100)} · ${win(d)}`);
   el.hidden=false;
 };
 fetch('https://raw.githubusercontent.com/Oussemamsehli/Oussemamsehli.github.io/status-data/status.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'})
@@ -253,7 +256,7 @@ if(FINE&&!REDUCE){
 // ── Curtain: entrance, and a closing wipe when leaving for another page ─────
 const curtain=document.querySelector('.curtain');
 const openCurtain=()=>{if(root.classList.contains('no-curtain')||REDUCE){curtain.classList.add('done');$('h1').classList.add('in');return;}
-  requestAnimationFrame(()=>{curtain.classList.add('open');setTimeout(()=>$('h1').classList.add('in'),650);setTimeout(()=>curtain.classList.add('done'),1700);});};
+  requestAnimationFrame(()=>{curtain.classList.add('open');setTimeout(()=>$('h1').classList.add('in'),300);setTimeout(()=>curtain.classList.add('done'),1100);});};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||REDUCE||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0||a.target==='_blank')return;
   const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname||/\.(txt|pdf)$/.test(u.pathname))return;
   e.preventDefault();curtain.classList.remove('done','open');curtain.classList.add('closing');curtain.querySelectorAll('i').forEach(i=>{i.style.transform=i===curtain.firstElementChild?'translateY(-100%)':'translateY(100%)';});
@@ -261,112 +264,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a|
   setTimeout(()=>{location.href=a.href;},620);});
 addEventListener('pageshow',e=>{if(e.persisted){curtain.classList.remove('closing');curtain.classList.add('done');curtain.querySelectorAll('i').forEach(i=>i.style.transform='');}});
 
-// ── Hero: hand-written WebGL scene (ray-marched modules on a survey grid) ───
-const heroGL=()=>{
-  const c=$('gl');let g=null;try{g=c.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});}catch(e){}
-  if(!g){c.remove();return;}
-  const FS=`precision highp float;
-uniform vec2 R;uniform float T;uniform vec2 M;uniform float S;
-const vec3 BG=vec3(.043,.047,.059);
-const float CS=.34; // module size
-mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
-float h31(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-float sdB(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
-float sdRB(vec3 p,vec3 b,float r){return sdB(p,b-r)-r;}
-vec3 TP=vec3(1.35,0.,-.4);
-vec3 toLocal(vec3 p){p-=TP;p.xz*=rot(.62+T*.03+M.x*.22);return p;}
-// stepped monolith: stacked slabs, cut into modules by slots on a CS grid
-float mono(vec3 p){
-  float d=sdB(p-vec3(0.,-.78,0.),vec3(1.19,.27,1.19));
-  d=min(d,sdB(p-vec3(-.17,-.17,-.17),vec3(.85,.34,.85)));
-  d=min(d,sdB(p-vec3(-.34,.51,-.34),vec3(.51,.34,.51)));
-  d=min(d,sdB(p-vec3(-.51,1.19,-.34),vec3(.34,.34,.34)));
-  d=min(d,sdB(p-vec3(-.51,1.70,-.51),vec3(.17,.17,.17)));
-  vec3 q=p-CS*floor(p/CS+.5)-vec3(0.,.02,0.); // slots
-  vec3 a=abs(q);float sl=min(a.x,min(a.y,a.z))-.012;
-  return max(d,-sl);
-}
-float drift(vec3 p){ // three modules leaving and docking again
-  float d=1e3;
-  for(int i=0;i<3;i++){float fi=float(i);float k=smoothstep(-.6,1.,sin(T*.45+fi*2.1));
-    vec3 home=vec3(.85-fi*.34,.17+fi*.34,.51-fi*.68);vec3 c=home+vec3(.9,.55,.7)*k*(.6+.3*fi);
-    vec3 q=p-c;q.xy*=rot(k*.5);q.yz*=rot(k*.3);
-    d=min(d,sdRB(q,vec3(.155),.012));}
-  return d;
-}
-vec2 map(vec3 p){vec3 q=toLocal(p);float m=min(mono(q),drift(q));float f=p.y+1.06;return m<f?vec2(m,1.):vec2(f,0.);}
-vec3 nrm(vec3 p){vec2 e=vec2(.001,0.);return normalize(vec3(map(p+e.xyy).x-map(p-e.xyy).x,map(p+e.yxy).x-map(p-e.yxy).x,map(p+e.yyx).x-map(p-e.yyx).x));}
-float shadow(vec3 ro,vec3 rd){float r=1.,t=.02;for(int i=0;i<28;i++){float h=map(ro+rd*t).x;r=min(r,12.*h/t);t+=clamp(h,.02,.35);if(r<.005||t>7.)break;}return clamp(r,0.,1.);}
-float ao(vec3 p,vec3 n){float o=0.,w=1.;for(int i=1;i<6;i++){float h=.04*float(i);o+=(h-map(p+n*h).x)*w;w*=.7;}return clamp(1.-3.*o,0.,1.);}
-void main(){
-  vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;
-  vec3 ro=vec3(7.3+M.x*.5,2.5+M.y*.3+S*.8,10.-S*2.8);
-  vec3 ta=vec3(1.05,.25,-.4);
-  vec3 f=normalize(ta-ro),r=normalize(cross(vec3(0,1,0),f)),u=cross(f,r);
-  float asp=R.x/R.y;vec2 sv=uv;sv.x-=asp>1.2?.36*min(1.,(asp-1.2)*1.6+.4):-.05;sv.y-=.04; // keep the structure to the right of the type on wide screens
-  vec3 rd=normalize(sv.x*r+sv.y*u+2.5*f);
-  float t=0.,m=-1.;
-  for(int i=0;i<110;i++){vec2 h=map(ro+rd*t);if(h.x<.0007*t){m=h.y;break;}t+=h.x;if(t>30.)break;}
-  vec3 BGL=pow(BG,vec3(2.2));
-  vec3 col=BGL;
-  vec3 L=normalize(vec3(-.55,.9,.45));
-  if(m>-.5){
-    vec3 p=ro+rd*t,n=nrm(p);
-    float sh=shadow(p+n*.003,L),oc=ao(p,n);
-    float dif=max(dot(n,L),0.),fre=pow(1.-max(dot(n,-rd),0.),4.);
-    if(m>.5){
-      vec3 q=toLocal(p);vec3 id=floor(q/CS+.5);
-      vec3 lc=abs(q-id*CS)/(CS*.5-.012);
-      float mx=max(lc.x,max(lc.y,lc.z)),mn=min(lc.x,min(lc.y,lc.z)),md=lc.x+lc.y+lc.z-mx-mn;
-      float edge=smoothstep(.86,.97,md);
-      float hk=h31(id);
-      vec3 base=vec3(.012,.013,.016)*(1.+hk*.6);
-      col=base*(.25+.75*oc);
-      col+=vec3(.82,.78,.70)*dif*sh*.16;
-      vec3 hv=normalize(L-rd);col+=vec3(.9,.88,.82)*pow(max(dot(n,hv),0.),60.)*sh*.9;
-      col+=vec3(.10,.18,1.)*fre*.35*oc;
-      col+=vec3(.82,.78,.70)*edge*(.04+.38*dif*sh);
-      // signed module: acid green; a slow blue scan sweeps up the structure
-      float sel=step(.975,hk);
-      col=mix(col,vec3(.55,1.,.05)*(.25+.75*dif),sel*(.55+.45*sin(T*2.)));
-      float band=exp(-pow((q.y+1.1-mod(T*.35,3.4))*7.,2.));
-      col+=vec3(.06,.12,1.)*band*.35*oc;
-    }else{
-      vec2 gp=p.xz*2.;vec2 gg=abs(fract(gp)-.5);float w=.012*t;
-      float gl=1.-smoothstep(0.,w,min(gg.x,gg.y)-.0);
-      col=vec3(.004,.0045,.006)+vec3(.05,.08,.25)*gl*.12*exp(-.06*t);
-      col*=.2+.8*sh;col*=.4+.6*oc;
-      // faint reflection of the light
-      col+=vec3(.82,.78,.70)*.006*pow(max(dot(reflect(rd,vec3(0,1,0)),L),0.),8.);
-    }
-    col=mix(col,BGL,1.-exp(-.0035*t*t));
-  }
-  col+=vec3(.06,.1,.6)*.012*exp(-abs(uv.y+.02)*18.);
-  col=pow(col,vec3(.4545));
-  col*=1.-.4*dot(uv*.7,uv*.7);
-  col+=(fract(sin(dot(gl_FragCoord.xy+fract(T)*100.,vec2(12.9898,78.233)))*43758.5453)-.5)*.014;
-  gl_FragColor=vec4(col,1.);
-}`;
-  const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return g.getShaderParameter(o,g.COMPILE_STATUS)?o:null;};
-  const v=sh(g.VERTEX_SHADER,VS),f=sh(g.FRAGMENT_SHADER,FS);if(!v||!f){c.remove();return;}
-  const pr=g.createProgram();g.attachShader(pr,v);g.attachShader(pr,f);g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS)){c.remove();return;}g.useProgram(pr);
-  const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
-  const loc=g.getAttribLocation(pr,'p');g.enableVertexAttribArray(loc);g.vertexAttribPointer(loc,2,g.FLOAT,false,0,0);
-  const uR=g.getUniformLocation(pr,'R'),uT=g.getUniformLocation(pr,'T'),uM=g.getUniformLocation(pr,'M'),uS=g.getUniformLocation(pr,'S');
-  const small=matchMedia('(max-width:760px)').matches;
-  let mx=0,my=0,tx=0,ty=0,vis=true,raf=0;
-  if(FINE)addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=-(e.clientY/innerHeight*2-1);},{passive:true});
-  const size=()=>{const d=Math.min(devicePixelRatio||1,1.25)*(small?.6:.8);c.width=c.clientWidth*d|0;c.height=c.clientHeight*d|0;g.viewport(0,0,c.width,c.height);};
-  size();addEventListener('resize',()=>{size();if(REDUCE)draw(performance.now());});
-  const t0=performance.now();
-  const draw=now=>{mx+=(tx-mx)*.05;my+=(ty-my)*.05;g.uniform2f(uR,c.width,c.height);g.uniform1f(uT,REDUCE?8.:(now-t0)/1000+8.);g.uniform2f(uM,mx,my);g.uniform1f(uS,Math.min(1,Math.max(0,scrollY/innerHeight)));g.drawArrays(g.TRIANGLES,0,3);};
-  const frame=now=>{draw(now);raf=vis&&!document.hidden?requestAnimationFrame(frame):0;};
-  if(REDUCE){draw(performance.now());return;}
-  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(frame);}).observe($('accueil'));
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&!raf)raf=requestAnimationFrame(frame);});
-  raf=requestAnimationFrame(frame);
-};
+// ── Hero: the pipeline plate (the same scene as the LinkedIn cover), with a slow parallax ──
+const heroPlate=()=>{const f=document.querySelector('.hero .fallback');if(!f||REDUCE)return;let raf=0;
+  const go=()=>{raf=0;const y=Math.min(scrollY,innerHeight);f.style.transform=`translate3d(0,${y*.18}px,0) scale(${1.04+y/innerHeight*.04})`;};
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(go);},{passive:true});go();};
 
 // ── Apply language (everything text-bearing re-renders here) ────────────────
 const tEls=$$('[data-en]');tEls.forEach(e=>{e.dataset.fr=e.innerHTML;});
@@ -385,6 +286,6 @@ const apply=()=>{
   if(menu.getAttribute('aria-expanded')!=='true')menu.textContent='Index';
 };
 lb.addEventListener('click',()=>{L=fr()?'en':'fr';try{localStorage.setItem('lang',L);}catch(e){}apply();});
-apply();heroGL();
-(document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(openCurtain);
+apply();heroPlate();
+(document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]):Promise.resolve()).then(openCurtain);
 })();

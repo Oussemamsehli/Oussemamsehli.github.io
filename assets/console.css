@@ -8,9 +8,9 @@
    ───────────────────────────────────────────────────────────────────────────── */
 :root,:root[data-theme],:root[data-theme=light]{
   color-scheme:dark;
-  --bg:#0B0C0F;--panel:#111216;--panel-2:#17181D;--line:#23242a;--line-2:#34353c;
-  --ink:#ECE8DF;--soft:#9C9A93;--dim:#5E5C57;
-  --hot:#4D74FF;--cold:#4D74FF;--ok:#C6FF3D;--bad:#FF5A4E;--warn:#FFB547;--none:#1a1b20;
+  --bg:#060B16;--panel:#0A1222;--panel-2:#0F1A2E;--line:#1B2638;--line-2:#2A3850;
+  --ink:#E8EFF8;--soft:#91A2B8;--dim:#56677F;
+  --hot:#3D7BFF;--cold:#3D7BFF;--ok:#53E3FF;--bad:#FF5F6D;--warn:#FFB547;--none:#0E1626;
   --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --sans:"Archivo",system-ui,sans-serif;
   --cond:"Archivo",system-ui,sans-serif;

@@ -9,7 +9,7 @@
 <meta property="og:description" content="My portfolio as a small game: walk between the racks, each one opens a part of my Cloud &amp; DevSecOps background.">
 <meta property="og:url" content="https://oussemamsehli.github.io/play/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://oussemamsehli.github.io/og/play.png?v=4">
+<meta property="og:image" content="https://oussemamsehli.github.io/og/play.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Pixel-art data center with labelled racks and an avatar">
@@ -481,7 +481,7 @@ function label(s) {
   const ty = s.kind === 'rack' ? y * TILE - 20 : s.kind === 'robot' ? y * TILE - 12 : y * TILE - 14;
   ctx.font = '500 11.5px "Geist Mono", monospace'; ctx.textAlign = 'center';
   const tw = ctx.measureText(text).width + 14;
-  ctx.fillStyle = insideId === s.id ? '#4D74FF' : 'rgba(7,9,12,.88)'; roundRect(cx - tw / 2, ty - 13, tw, 18, 2); ctx.fill();
+  ctx.fillStyle = insideId === s.id ? '#3D7BFF' : 'rgba(7,9,12,.88)'; roundRect(cx - tw / 2, ty - 13, tw, 18, 2); ctx.fill();
   ctx.fillStyle = insideId === s.id ? '#ffffff' : C.label; ctx.fillText(text, cx, ty);
 }
 function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
@@ -521,7 +521,7 @@ function render(t) {
   const here = STATIONS.find(v => inZone(v, me.x, me.y));
   if (started && here && openId !== here.id) {
     const text = T[L].enter; ctx.font = '500 11.5px "Geist Mono", monospace'; ctx.textAlign = 'center';
-    const tw = ctx.measureText(text).width + 14; ctx.fillStyle = '#4D74FF'; roundRect(me.x - tw / 2, me.y - 64, tw, 18, 2); ctx.fill();
+    const tw = ctx.measureText(text).width + 14; ctx.fillStyle = '#3D7BFF'; roundRect(me.x - tw / 2, me.y - 64, tw, 18, 2); ctx.fill();
     ctx.fillStyle = '#ffffff'; ctx.fillText(text, me.x, me.y - 51);
   }
   ctx.restore();
