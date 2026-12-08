@@ -1,0 +1,107 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│                               OUSSEMA MSEHLI                               │
+│                   Cloud & DevSecOps Engineering Student                    │
+│       Available full-time from July 2027 · Open to France & Germany        │
+└────────────────────────────────────────────────────────────────────────────┘
+  Tunis area, Tunisia · oussema.msehli@esprit.tn
+  linkedin.com/in/oussema-msehli · github.com/Oussemamsehli
+
+SUMMARY
+───────
+Final-year Cloud Engineering student at ESPRIT focused on DevSecOps,
+Kubernetes and GitOps, with practical CI/CD security experience. Nearly 4
+years of field troubleshooting in a previous career.
+
+TECHNICAL SKILLS
+────────────────
+DevSecOps              Trivy, Gitleaks, OWASP ZAP, SonarQube, Cosign, fail2ban
+Containers & GitOps    Docker, Kubernetes (kubeadm, managed), ArgoCD,
+                       Kustomize
+CI/CD                  GitLab CI, Jenkins, GitHub Actions
+Infrastructure as Code Terraform, Ansible, Checkov, OpenStack Heat
+Cloud & Monitoring     AWS, Azure, OpenStack, Scaleway; Prometheus, Grafana,
+                       Loki, Zabbix
+Systems & Development  Linux, Bash, Python, Java (Spring Boot), Angular,
+                       MySQL, networking
+
+PROFESSIONAL EXPERIENCE
+───────────────────────
+
+DevSecOps Engineering Intern                               Jul 2026 – Sep 2026
+  Core-Edge, Tunis, Tunisia
+  • Integrated Trivy (image CVE scanning) and Gitleaks (secret detection) into
+    GitLab CI across 7 repositories.
+  • Added OWASP ZAP DAST scans on 4 services running on Kubernetes (Scaleway
+    Kapsule, ArgoCD, Kustomize) and hardened pre-production with fail2ban.
+  • Audited the full Git history of a GitOps repository (12,000+ commits) with
+    automated Python triage and escalated critical findings.
+  • Built a CI/CD monitoring dashboard (GitLab pipelines exporter, Prometheus,
+    Grafana) and wrote the technical handover documentation.
+
+Software Development Intern, R&D                           Jul 2025 – Aug 2025
+  Autonomous Systems Engineering (ASE), Tunis, Tunisia
+  • Built BadgeFlow, an RFID visitor management system (Spring Boot, JWT,
+    Angular Material, MySQL) with KPI dashboard and PDF/Excel export,
+    delivered in 4 Scrum releases.
+
+Software Development Intern                                Jul 2023 – Sep 2023
+  easyTEK, Ariana, Tunisia
+  • RFID-based employee time-tracking application (Spring Boot, Angular).
+
+HVAC & Refrigeration Technician                                    2018 – 2022
+  Clean Air Technologie, Tunisia
+  • Field installation, commissioning and troubleshooting.
+
+PROJECTS
+────────
+
+EnergySense: IoT Energy Monitoring Platform                   Personal project
+  github.com/Oussemamsehli/energysense
+  • Real-time IoT energy monitoring (Spring Boot, Angular, MQTT) deployed with
+    Jenkins, ArgoCD and Kubernetes; Terraform with Checkov; Prometheus and
+    Grafana.
+  • Security pipeline: Gitleaks, Trivy gate, Checkov; container images signed
+    with Cosign (keyless) and shipped with a signed SBOM.
+
+TrustedWork Tunisia: Microservices on Hybrid Cloud         ESPRIT, 2025 – 2026
+  github.com/Oussemamsehli/Trusted-Work-Tunisia
+  • Spring Boot microservices on a 3-node hybrid OpenStack / Azure Kubernetes
+    cluster (kubeadm); OpenStack IaaS automated with Heat; CI with GitHub
+    Actions and SonarQube.
+
+Tier III Data Center Design (Team Lead)                           ESPRIT, 2026
+  Design study for a healthcare tender
+  • Led a team of 6: 15 servers, 904 TB, 37 kW, PUE 1.7, 99.98% availability.
+
+EDUCATION
+─────────
+
+Engineer's Degree in Cloud Computing (Architecture IT & Cloud)     2022 – 2027
+  ESPRIT, Tunis, Tunisia
+  • Specialisation in cloud architecture, DevOps and network security.
+  • Average 15.34/20 in the first semester of the final year; 4th year passed
+    with honours (14.10/20).
+
+CERTIFICATIONS & TRAINING
+─────────────────────────
+  • AWS Academy Graduate – Cloud Operations, Amazon Web Services (Oct 2026),
+    training badge
+  • Multicloud Network Associate, Aviatrix (Aug 2025, valid until 2028)
+  • Cisco NetAcad CCNA course: Switching, Routing and Wireless Essentials (Jul
+    2025)
+  • In preparation: Certified Kubernetes Administrator (CKA), target Apr 2027
+
+LANGUAGES
+─────────
+Arabic (native), French (professional, B2), English (professional, B2), German
+(elementary, A2)
+
+──────────────────────────────────────────────────────────────────────────────
+  Explore more:
+    Portfolio             https://oussemamsehli.github.io
+    The data center game  https://oussemamsehli.github.io/play/
+    Ask my CV (AI)        https://oussemamsehli.github.io/ask/
+    Service status        https://oussemamsehli.github.io/status/
+    Printable CV          https://oussemamsehli.github.io/cv.html
+──────────────────────────────────────────────────────────────────────────────
+
