@@ -9,7 +9,7 @@
 <meta property="og:description" content="Recruiters: rather than reading everything, ask. DevSecOps experience, Kubernetes, certifications, availability.">
 <meta property="og:url" content="https://oussemamsehli.github.io/ask/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://oussemamsehli.github.io/og/og.png?v=3">
+<meta property="og:image" content="https://oussemamsehli.github.io/og/og.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Ask Oussema: ask my CV anything">
@@ -17,13 +17,13 @@
 <link rel="canonical" href="https://oussemamsehli.github.io/ask/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 /* A page of its own for the assistant: the same dark ground, copper and cold blue as og/og.png,
    so the LinkedIn thumbnail and the page it opens look like one thing. */
 :root{color-scheme:dark;--bg:#0c1622;--ink:#e6eef7;--soft:#a9bccf;--line:#22364c;--panel:#122236;--hot:#e08a55;--cold:#5aa2f0}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Inter",system-ui,sans-serif}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Archivo",system-ui,sans-serif}
 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--hot) 0 45%,var(--cold) 45% 100%)}
 a{color:inherit}
 p{margin:0}
@@ -32,14 +32,14 @@ p{margin:0}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
 .back{text-decoration:none;color:var(--soft);font-weight:500;padding:8px 10px;margin-left:-10px;border-radius:8px}
 .back:hover{color:var(--ink);background:var(--panel)}
-.lang{font:600 15px "Inter",sans-serif;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;min-height:42px;cursor:pointer}
+.lang{font:600 15px "Archivo",sans-serif;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;min-height:42px;cursor:pointer}
 .lang:hover{border-color:var(--cold)}
 main{flex:1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:start;padding-block:clamp(16px,4vw,48px) 40px}
 .kick{font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);margin-bottom:14px}
 h1{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(36px,5.4vw,64px);line-height:1;letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance}
 .sub{color:var(--soft);font-size:clamp(17px,1.5vw,19px);max-width:26em}
 .how{margin-top:32px;border-top:1px solid var(--line);padding-top:18px}
-.how h2{font:600 14px "Inter",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
+.how h2{font:600 14px "Archivo",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
 .how ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
 .how li{display:flex;gap:10px}
 .how li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:2px;background:var(--cold)}
@@ -56,10 +56,10 @@ h1{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:112%;font-weight:8
 .msg.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
 .msg.wait,.msg.err{color:var(--soft);font-style:italic}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:500 14.5px "Inter",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;text-align:left}
+.chips button{font:500 14.5px "Archivo",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;text-align:left}
 .chips button:hover{border-color:var(--cold)}
 form{display:flex;gap:8px}
-input{flex:1;font:16px "Inter",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:0 14px;min-height:48px}
+input{flex:1;font:16px "Archivo",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:0 14px;min-height:48px}
 input:focus{border-color:var(--cold);outline:none}
 .note{font-size:13.5px;color:var(--soft)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

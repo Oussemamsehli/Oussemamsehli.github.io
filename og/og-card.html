@@ -2,60 +2,73 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- Source of the Open Graph / LinkedIn previews (1200x627), in the site's editorial identity.
+<!-- Source of the Open Graph / LinkedIn previews (1200x627), in "The Digital Frontier" identity.
      One template, three variants: ?v=home (portfolio.png), ?v=ask (og.png), ?v=play (play.png).
      Regenerate, from this folder, with:
      firefox --headless -profile "$(mktemp -d)" --window-size=1200,627 --screenshot portfolio.png "file://$PWD/og-card.html?v=home" -->
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300&display=block" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
+:root{--bg:#0B0C0F;--paper:#ECE8DF;--blue:#4D74FF;--acid:#C6FF3D;--soft:#9C9A93;--dim:#5E5C57;--line:rgba(236,232,223,.12)}
 html,body{width:1200px;height:627px;overflow:hidden}
-body{background:#0A0A0A;color:#F4F3EF;font:22px/1.45 "Inter",sans-serif;position:relative}
-.mono{font:500 15px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
-.top{position:absolute;left:60px;right:60px;top:40px;display:flex;justify-content:space-between;align-items:center;color:#A6A49D;padding-bottom:16px;border-bottom:1px solid rgba(244,243,239,.14)}
-.top b{color:#F4F3EF;font-weight:500;display:flex;align-items:center;gap:12px}
-.top b::before{content:"";width:11px;height:11px;background:#FF4D00}
-.top .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3DDC84;margin-right:10px;vertical-align:1px}
-h1{position:absolute;left:56px;top:124px;font:800 112px/.86 "Syne",sans-serif;text-transform:uppercase;letter-spacing:-.05em}
-h1 em{display:block;font:italic 400 128px/.9 "Instrument Serif",serif;color:#FF4D00;text-transform:none;letter-spacing:-.02em;margin-top:6px}
-.foot{position:absolute;left:60px;right:60px;bottom:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;color:#A6A49D}
-.url{color:#F4F3EF;border-bottom:2px solid #FF4D00;padding-bottom:5px;font-size:18px;letter-spacing:.04em;text-transform:none}
-.side{position:absolute;right:60px;top:150px;width:400px}
+body{background:var(--bg);color:var(--paper);font:22px/1.45 Archivo,sans-serif;position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(90deg,transparent 0,#000 60%)}
+.mono{font:500 14px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.top{position:absolute;left:60px;right:60px;top:44px;display:flex;justify-content:space-between;align-items:center;color:var(--soft)}
+.top b{color:var(--paper);font-weight:500;display:flex;align-items:center;gap:12px}
+.top b svg{width:20px;height:20px}
+.top .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acid);margin-right:10px;vertical-align:1px}
+h1{position:absolute;left:56px;bottom:132px;font-weight:850;font-stretch:66%;font-size:118px;line-height:.84;text-transform:uppercase;letter-spacing:-.015em}
+h1 .s{display:block;font:italic 300 54px/1 Newsreader,serif;text-transform:none;letter-spacing:-.02em;color:var(--soft);margin-bottom:10px}
+h1 em{font-style:normal;color:var(--blue)}
+h1 .t{display:block;font:italic 300 60px/1.1 Newsreader,serif;text-transform:none;letter-spacing:-.02em;color:var(--blue);margin-top:12px}
+.foot{position:absolute;left:60px;right:60px;bottom:48px;display:flex;justify-content:space-between;align-items:flex-end;color:var(--soft)}
+.url{color:var(--paper);border-bottom:1px solid var(--paper);padding-bottom:5px;letter-spacing:.06em;text-transform:none;font-size:16px}
+.horizon{position:absolute;left:60px;right:60px;bottom:104px;height:1px;background:var(--paper);opacity:.28}
+/* stepped module monolith: the hero motif */
+.stack{position:absolute;right:76px;bottom:104px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.stack div{display:flex;gap:5px}
+.stack i{display:block;width:44px;height:44px;border:1px solid rgba(236,232,223,.28);background:linear-gradient(160deg,#1d1f27,#0f1014)}
+.stack i.b{background:linear-gradient(160deg,#2b3a86,#141a3c);border-color:rgba(77,116,255,.75)}
+.stack i.a{background:var(--acid);border-color:var(--acid)}
+.side{position:absolute;right:60px;top:118px;width:420px}
 .chat{display:flex;flex-direction:column;gap:12px}
-.msg{padding:13px 16px;font-size:18px;line-height:1.38;max-width:94%;border-radius:2px}
-.u{align-self:flex-end;background:#F4F3EF;color:#0A0A0A}
-.b{align-self:flex-start;background:#1A1A18;border:1px solid rgba(244,243,239,.14)}
-.input{display:flex;border:1px solid rgba(244,243,239,.22);padding:4px;margin-top:4px}
-.input span{flex:1;padding:10px 12px;color:#6F6D67;font:15px "JetBrains Mono",monospace}
-.input b{background:#FF4D00;color:#0A0A0A;padding:10px 16px;font:500 14px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
-.racks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.rack{border:1px solid rgba(244,243,239,.22);padding:10px;display:grid;gap:7px}
-.rack i{height:16px;background:#1A1A18;border:1px solid rgba(244,243,239,.1);position:relative}
-.rack i::after{content:"";position:absolute;right:8px;top:5px;width:5px;height:5px;border-radius:50%;background:#3DDC84}
-.rack.on{border-color:#FF4D00}.rack.on i.h{background:#FF4D00;border-color:#FF4D00}.rack.on i.h::after{background:#0A0A0A}
-.rk{margin-top:12px;display:flex;justify-content:space-between;color:#A6A49D;font-size:13px}
-.log{border:1px solid rgba(244,243,239,.22);font:400 16px/1.9 "JetBrains Mono",monospace;color:#A6A49D;padding:16px 18px;white-space:pre}
-.log .p{color:#FF4D00}.log .ok{color:#3DDC84}.log .w{color:#F4F3EF}
+.msg{padding:12px 16px;font-size:18px;line-height:1.38;max-width:94%}
+.u{align-self:flex-end;background:var(--paper);color:var(--bg)}
+.b{align-self:flex-start;background:#15161b;border:1px solid rgba(236,232,223,.14)}
+.input{display:flex;border:1px solid rgba(236,232,223,.22);padding:4px;margin-top:4px}
+.input span{flex:1;padding:10px 12px;color:var(--dim);font:15px "Geist Mono",monospace}
+.input b{background:var(--paper);color:var(--bg);padding:10px 16px;font:500 13px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.racks{display:flex;gap:16px}
+.rack{flex:1;border:1px solid rgba(236,232,223,.22);padding:10px;display:grid;gap:7px}
+.rack i{height:16px;background:#15161b;border:1px solid rgba(236,232,223,.1);position:relative}
+.rack i::after{content:"";position:absolute;right:8px;top:5px;width:5px;height:5px;border-radius:50%;background:var(--acid)}
+.rack.on{border-color:var(--blue)}.rack.on i.h{background:var(--blue);border-color:var(--blue)}.rack.on i.h::after{background:var(--paper)}
+.rk{margin-top:12px;display:flex;justify-content:space-between;color:var(--soft);font-size:12px}
 </style>
 </head>
 <body>
-<div class="top mono"><b>Oussema Msehli</b><span><span class="dot"></span>Junior DevSecOps &amp; Cloud Engineer · Available Jul 2027</span></div>
-<h1 id="h"></h1>
+<div class="grid"></div>
+<div class="top mono"><b><svg viewBox="0 0 22 22"><rect x=".5" y=".5" width="21" height="21" fill="none" stroke="#ECE8DF"/><line x1="0" y1="11" x2="22" y2="11" stroke="#ECE8DF"/><rect x="13" y="13" width="6" height="6" fill="#C6FF3D"/></svg>Oussema Msehli</b><span><span class="dot"></span>Available Jul 2027 · France / Germany</span></div>
+<div id="stack"></div>
 <div class="side" id="side"></div>
+<h1 id="h"></h1>
+<div class="horizon"></div>
 <div class="foot mono"><span class="url" id="url"></span><span id="tags"></span></div>
 <script>
+const stack=()=>`<div class="stack">${[1,2,3,4].map((n,r)=>`<div>${Array.from({length:n},(_,i)=>`<i class="${r===3&&i===3?'a':r===2?'b':''}"></i>`).join('')}</div>`).join('')}</div>`;
 const V={
-  home:{h:'From commit<br>to prod,<em>leak-free.</em>',url:'oussemamsehli.github.io',tags:'Kubernetes · GitOps · CI/CD security',
-    side:''},
-  ask:{h:'Ask my<br>CV<em>anything.</em>',url:'oussemamsehli.github.io/ask',tags:'AI assistant · answers from my CV',
+  home:{h:'<span class="s">Junior</span>DevSecOps<br><em>&amp;</em> Cloud Engineer',url:'oussemamsehli.github.io',tags:'Kubernetes · GitOps · Supply chain',side:'',stack:true},
+  ask:{h:'Ask my CV<span class="t">anything.</span>',url:'oussemamsehli.github.io/ask',tags:'AI assistant · answers from my CV only',
     side:`<div class="chat"><div class="msg u">Does he hold the CKA?</div><div class="msg b">Not yet: in preparation, target April 2027.</div><div class="msg u">Kubernetes in production?</div><div class="msg b">CI/CD security on a production platform at Core-Edge.</div><div class="input"><span>Ask a question…</span><b>Send</b></div></div>`},
-  play:{h:'Walk my<br>data<br>center,<em>rack by rack.</em>',url:'oussemamsehli.github.io/play',tags:'A portfolio you play',
+  play:{h:'Walk my<br>data center<span class="t">rack by rack.</span>',url:'oussemamsehli.github.io/play',tags:'A portfolio you play',
     side:`<div class="racks">${[0,1,2].map(k=>`<div class="rack${k===1?' on':''}">${[0,1,2,3,4,5,6,7].map(j=>`<i${k===1&&(j===2||j===3)?' class="h"':''}></i>`).join('')}</div>`).join('')}</div><div class="rk mono"><span>DC-TUN-01</span><span>Rack 02 · Pipeline</span></div>`}
 };
 const v=V[new URLSearchParams(location.search).get('v')]||V.home;
 document.getElementById('h').innerHTML=v.h;document.getElementById('side').innerHTML=v.side;
+if(v.stack)document.getElementById('stack').innerHTML=stack();
 document.getElementById('url').textContent=v.url;document.getElementById('tags').textContent=v.tags;
-if(v===V.play){const h=document.getElementById('h');h.style.fontSize='80px';h.querySelector('em').style.fontSize='100px';}
+if(v!==V.home)document.getElementById('h').style.fontSize='104px';
 </script>
 </body>
 </html>

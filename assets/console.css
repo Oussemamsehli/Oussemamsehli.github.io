@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   "Ops console" design system, shared by every page (portfolio, /ask, /play, /status).
+   "Digital Frontier" design system (subpages), shared by every page (portfolio, /ask, /play, /status).
    Loaded after each page's own <style>, so it overrides tokens and components.
    Identity: a monitoring console. Graphite ground with a faint grid, IBM Plex Mono for
    labels, data and navigation, Plex Sans for reading, sharp corners, 1px rules,
@@ -8,12 +8,13 @@
    ───────────────────────────────────────────────────────────────────────────── */
 :root,:root[data-theme],:root[data-theme=light]{
   color-scheme:dark;
-  --bg:#0A0A0A;--panel:#121211;--panel-2:#1A1A18;--line:#26251f;--line-2:#3a3832;
-  --ink:#F4F3EF;--soft:#A6A49D;--dim:#6F6D67;
-  --hot:#FF4D00;--cold:#5ccbff;--ok:#3ddc84;--bad:#ff5f5f;--warn:#FF4D00;--none:#1c1b18;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --sans:"Inter",system-ui,sans-serif;
-  --cond:"Syne","Inter",sans-serif;
+  --bg:#0B0C0F;--panel:#111216;--panel-2:#17181D;--line:#23242a;--line-2:#34353c;
+  --ink:#ECE8DF;--soft:#9C9A93;--dim:#5E5C57;
+  --hot:#4D74FF;--cold:#4D74FF;--ok:#C6FF3D;--bad:#FF5A4E;--warn:#FFB547;--none:#1a1b20;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Archivo",system-ui,sans-serif;
+  --cond:"Archivo",system-ui,sans-serif;
+  --serif:"Newsreader",Georgia,serif;
   --r:2px;
 }
 html{background:var(--bg)}
@@ -21,12 +22,12 @@ body{
   background-color:var(--bg);color:var(--ink);font-family:var(--sans);
   background-image:none;
 }
-::selection{background:var(--hot);color:#111}
+::selection{background:var(--hot);color:#fff}
 :focus-visible{outline:2px solid var(--hot)!important;outline-offset:2px}
 a{text-decoration-color:var(--hot);text-underline-offset:3px}
 
 /* ── Type ───────────────────────────────────────────────────────────────── */
-h1,h2,h3,.logo,.mail,.ph h2{font-family:var(--cond);font-stretch:normal;letter-spacing:-.03em;text-transform:uppercase}
+h1,h2,h3,.logo,.mail,.ph h2{font-family:var(--cond);font-weight:800;font-stretch:72%;letter-spacing:-.015em;text-transform:uppercase}
 h3{font-weight:600}
 .name{font-family:var(--mono)!important;font-weight:600!important;letter-spacing:-.045em!important;text-transform:uppercase;line-height:.95!important}
 .kick{font-family:var(--mono)!important;letter-spacing:.08em!important;color:var(--hot)!important}
@@ -58,7 +59,8 @@ main{counter-reset:sec}
   min-height:44px;transition:border-color .15s,color .15s,background .15s;
 }
 .btn:hover{border-color:var(--hot)!important;color:var(--hot)!important}
-.btn.main{background:var(--hot)!important;border-color:var(--hot)!important;color:#121212!important;font-weight:600!important}
+.btn.main{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important;font-weight:600!important}
+.btn.main:hover{background:var(--ok)!important;border-color:var(--ok)!important;color:var(--bg)!important}
 .btn.main:hover{background:#F4F3EF!important;color:#121212!important}
 .btn.main::before{content:"▸";margin-right:8px}
 .term-btn span{color:var(--ok)!important}
@@ -92,7 +94,7 @@ li::marker{color:var(--hot)}
 .lede strong{color:var(--ink)}
 .switch{border-radius:var(--r)!important;border:1px solid var(--line-2)!important}
 .switch button{border-radius:var(--r)!important;font-family:var(--mono)!important;font-size:13px!important;text-transform:uppercase;letter-spacing:.04em}
-.switch button[aria-pressed=true]{background:var(--hot)!important;color:#121212!important}
+.switch button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
 svg text{font-family:var(--mono)!important;stroke:var(--panel)!important}
 .track{border-radius:var(--r)!important}
 .track div{font-family:var(--mono);font-size:13px!important;color:#111!important}
@@ -152,4 +154,4 @@ footer a{color:var(--hot)}
 
 /* ── Editorial identity (Syne display): keep page titles inside their column ── */
 h1{font-size:clamp(28px,3.8vw,56px)!important;line-height:.95!important;letter-spacing:-.035em!important;overflow-wrap:break-word}
-h1 em,h1 .serif{color:var(--hot)}
+h1 em,h1 .serif{color:var(--hot);font-family:var(--serif);font-style:italic;font-weight:300;font-stretch:normal;text-transform:none;letter-spacing:-.02em}
