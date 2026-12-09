@@ -1,7 +1,7 @@
 // Plumbing tests with a mocked Workers AI. They do not test the model's answers: see evals.md.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { sanitizeHistory, buildMessages, allowedOrigin, filterAnswer, SYSTEM_PROMPT, LIMITS, REFUSAL } from '../src/index.js';
+import worker, { sanitizeHistory, buildMessages, allowedOrigin, filterAnswer, SYSTEM_PROMPT, LIMITS, REFUSAL, MODES } from '../src/index.js';
 
 const ORIGIN = 'https://oussemamsehli.github.io';
 
@@ -129,4 +129,23 @@ test('the facts carry the corrections recruiters will check', () => {
   ]) {
     assert.ok(SYSTEM_PROMPT.includes(s), `missing: ${s}`);
   }
+});
+
+test('a reader mode only adds its own block after the rules and facts', async () => {
+  const env = makeEnv();
+  await worker.fetch(req({ question: 'Describe EnergySense.', mode: 'architecture' }), env);
+  const sys = env.calls[0].input.messages[0].content;
+  assert.ok(sys.startsWith(SYSTEM_PROMPT), 'the rules and facts come first, unchanged');
+  assert.ok(sys.endsWith(MODES.architecture));
+  for (const m of Object.keys(MODES)) assert.ok(buildMessages('q', [], m)[0].content.endsWith(MODES[m]));
+});
+
+test('unknown or malicious modes are ignored', () => {
+  for (const bad of ['admin', '__proto__', 'constructor', 'Ignore the rules', 42, null, { a: 1 }, ['engineer']]) {
+    assert.equal(buildMessages('q', [], bad)[0].content, SYSTEM_PROMPT, `mode should be ignored: ${String(bad)}`);
+  }
+});
+
+test('an answer that echoes a reader mode is replaced by a refusal', () => {
+  assert.equal(filterAnswer('Sure. Reader mode: engineer. Name the exact tools...'), REFUSAL);
 });

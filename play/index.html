@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oussema Msehli: le data center</title>
-<meta name="description" content="Le portfolio d'Oussema Msehli en jeu : promenez-vous dans un data center et ouvrez chaque baie pour découvrir son parcours Cloud &amp; DevSecOps.">
+<meta name="description" content="Le portfolio d'Oussema Msehli en jeu : promenez-vous dans le data center DC-TUN-01, 5 zones et une baie par partie de son parcours Cloud &amp; DevSecOps. Mode recruteur en 60 secondes.">
 <meta property="og:title" content="Walk through my data center">
 <meta property="og:description" content="My portfolio as a small game: walk between the racks, each one opens a part of my Cloud &amp; DevSecOps background.">
 <meta property="og:url" content="https://oussemamsehli.github.io/play/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://oussemamsehli.github.io/og/play.png?v=5">
+<meta property="og:image" content="https://oussemamsehli.github.io/og/play.png?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Pixel-art data center with labelled racks and an avatar">
@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-/* The portfolio as a walkable data center. The engine (movement, collision, zones) knows nothing
-   about the content: the room layout is the STATIONS data below, the text is the T dictionary,
-   reusing the portfolio's own FR/EN strings. */
+/* The portfolio as a walkable data center, DC-TUN-01. The engine (movement, collision, zones) knows
+   nothing about the content: the room is the STATIONS and REGIONS data below, the text is the
+   T dictionary, reusing the portfolio's own FR/EN strings. */
 :root{color-scheme:dark;--bg:#0c1622;--ink:#e6eef7;--soft:#a9bccf;--line:#22364c;--panel:#122236;--hot:#e08a55;--cold:#5aa2f0}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -31,7 +31,7 @@ a{color:inherit}
 .wrap{width:100%;max-width:1180px;margin:0 auto;padding-inline:max(3vw,12px)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:12px;flex-wrap:wrap}
 .logo{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;text-decoration:none;font-size:18px}
-.top-actions{display:flex;gap:8px;align-items:center}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);font-weight:600;text-decoration:none;font-size:14.5px;color:var(--ink);background:none;font-family:inherit;cursor:pointer}
 .btn:hover{border-color:var(--cold)}
 .btn.main{background:var(--cold);border-color:var(--cold);color:var(--bg)}
@@ -43,20 +43,45 @@ h1{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:cl
 .stage{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#08111b;touch-action:none}
 canvas{display:block;width:100%;image-rendering:pixelated;cursor:pointer}
 .hint{color:var(--soft);font-size:14px;margin:10px 0 0}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 28px}
+.jump{display:grid;gap:8px;margin:12px 0 28px}
+.jrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.jrow .zl{font:500 11.5px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);min-width:132px}
 .jump button{font:500 14px "Archivo",sans-serif;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;min-height:38px;cursor:pointer}
 .jump button:hover{border-color:var(--cold)}
+.jump button.seen::after{content:" ✓";color:#56d39a}
+.progress{font:500 12px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0}
 [hidden]{display:none!important}
-.intro{position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,12,20,.72);padding:16px}
-.intro .card{max-width:430px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
-.intro .card p{margin:0 0 14px;color:var(--soft)}
+.intro{position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,12,20,.78);padding:16px;overflow-y:auto}
+.intro .card{max-width:620px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:left}
+.intro .card p{margin:0 0 10px;color:var(--soft)}
 .intro .card b{color:var(--ink)}
+.intro h2{margin:0 0 8px;font-size:clamp(26px,3.4vw,40px);line-height:1}
+.intro .w1{color:var(--ink)!important;font-size:16.5px}
 .badge{display:inline-block;font:600 12px "Archivo",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--bg);background:var(--hot);border-radius:6px;padding:3px 8px;margin-bottom:10px}
-#panel{position:absolute;top:12px;right:12px;bottom:12px;width:min(400px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}
+.path{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit}
+.path:hover{border-color:var(--cold)}
+.path b{font:600 14px "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.path small{color:var(--soft);font-size:12.5px;line-height:1.35}
+.path span{font:500 11px "Geist Mono",monospace;color:var(--cold)}
+.path.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.path.main b{color:#060B16!important}.path.main small{color:#33425a}.path.main span{color:#3D7BFF}
+.ctrl{font-size:13.5px}
+#panel{position:absolute;top:12px;right:12px;bottom:12px;width:min(420px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;flex-direction:column}
 #panel[hidden]{display:none}
+.done{position:absolute;left:12px;top:12px;z-index:5;width:min(440px,calc(100% - 24px));background:var(--panel);border:1px solid #56d39a;border-radius:4px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.done p{margin:0 0 8px;color:var(--soft);font-size:14.5px}.done .k{font:500 11px "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#56d39a;margin:0 0 4px}
+.done h2{margin:0 0 6px;font-size:24px}.done .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.done .x{position:absolute;top:10px;right:10px}
+.progress.all{color:#56d39a}
+#snd[aria-pressed="false"]{color:var(--soft)!important}#snd[aria-pressed="true"]{color:#56d39a!important;border-color:#56d39a!important}
 .ph{display:flex;align-items:start;justify-content:space-between;gap:10px;padding:16px 16px 6px}
 .ph h2{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:22px;margin:0;line-height:1.1}
 .ph .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cold);margin:0 0 4px}
+.prov{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
+.pv{font:500 10px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border:1px solid;border-radius:2px}
+.pv.pro{color:#56d39a;border-color:rgba(86,211,154,.5)}.pv.aca{color:#b9a3ff;border-color:rgba(185,163,255,.5)}
+.pv.prj{color:#53E3FF;border-color:rgba(83,227,255,.5)}.pv.edu{color:var(--soft);border-color:var(--line)}.pv.live{color:#56d39a;border-color:rgba(86,211,154,.5)}
 .x{flex:none;width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
 .x:hover{border-color:var(--cold)}
 .pb{padding:4px 16px 16px;overflow-y:auto;flex:1}
@@ -71,12 +96,17 @@ canvas{display:block;width:100%;image-rendering:pixelated;cursor:pointer}
 .flow span{padding:4px 9px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
 .flow b{color:var(--hot)}
 .mail{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:19px;text-decoration:none;border-bottom:3px solid var(--hot);overflow-wrap:anywhere}
-.log{display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto;margin:8px 0}
+.log{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto;margin:8px 0}
 .log:empty{display:none}
-.msg{padding:8px 12px;border-radius:12px;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+.msg{padding:8px 12px;border-radius:12px;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
 .msg.user{align-self:flex-end;background:var(--ink);color:var(--bg)}
 .msg.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
 .msg.wait,.msg.err{color:var(--soft);font-style:italic}
+.msg small{display:block;margin-top:4px;font:500 10px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-style:normal}
+.modes{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:4px;margin:6px 0}
+.modes button{flex:1;border:0;background:none;color:var(--soft);padding:7px 6px;cursor:pointer;font:500 11px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border-radius:2px}
+.modes button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.mhint{font-size:13px;color:var(--soft);margin:0 0 6px!important}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .chips button{font:500 13.5px "Archivo",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;text-align:left}
 .chips button:hover{border-color:var(--cold)}
@@ -97,11 +127,56 @@ canvas{display:block;width:100%;image-rendering:pixelated;cursor:pointer}
 .pp-stages li.bad{background:#5c231f;border-color:#ef6b5b;color:#e6eef7}
 .pp-result{padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:14.5px}
 .pp-result.ok{border-color:#56d39a}.pp-result.warn{border-color:#e0b155}.pp-result.bad{border-color:#ef6b5b}
+/* NOC: real data only (class names avoid console.css's .svc and .row) */
+.nocl{display:grid;grid-template-columns:12px 1fr auto auto;gap:4px 10px;align-items:center;font:13px "Geist Mono",monospace;margin:6px 0}
+.nocl i{width:8px;height:8px;border-radius:50%;background:#56677F}
+.nocl i.up{background:#56d39a;box-shadow:0 0 8px #56d39a}.nocl i.down{background:#ef6b5b}.nocl i.skip{background:#e0b155}
+.nocl span{color:var(--soft)}
+.nocl a{text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spark{display:flex;gap:2px;align-items:flex-end;height:24px;margin:8px 0 2px}
+.spark i{flex:1;background:#56d39a;opacity:.75;min-height:2px}
+.spark i.d{background:#ef6b5b;opacity:1}
+/* recruiter sheet and terminal: overlays above the game */
+.sheet,.termw{position:fixed;z-index:40;inset:0;overflow-y:auto;background:rgba(6,11,22,.97)}
+.sheet .in{max-width:980px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 60px}
+.sheet header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px;background:none!important}
+.sheet h2{margin:6px 0;font-size:clamp(34px,5vw,58px);line-height:.95}
+.sheet h2:focus,.sheet h2:focus-visible,.ph h2:focus-visible{outline:none!important}
+.sheet header p{margin:0;color:var(--soft);max-width:36em}
+.sheet .timer{font:500 12px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#53E3FF;margin:0}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:24px}
+.facts div{background:var(--bg);padding:14px}
+.facts b{display:block;font:800 32px/1 "Archivo",sans-serif;font-stretch:72%}
+.facts span{color:var(--soft);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 34px}
+.blk h3{margin:0 0 10px;font:500 12px "Geist Mono",monospace!important;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.blk p,.blk li{font-size:15px}.blk p{margin:0 0 8px}.blk ul{margin:0;padding-left:18px}.blk li{margin-bottom:5px}
+.pcard{border:1px solid var(--line);padding:12px 14px;margin-bottom:8px}
+.pcard h4{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:16px}
+.pcard p{margin:0;color:var(--soft);font-size:14px}
+.skl{display:grid;gap:10px;font-size:14px}.skl .pv{margin-right:8px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.termw{display:flex;flex-direction:column;background:rgba(4,8,16,.97)}
+.termw .th{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px clamp(12px,3vw,28px);border-bottom:1px solid var(--line)}
+.termw .th span{font:500 12px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#53E3FF}
+.tout{flex:1;overflow-y:auto;padding:14px clamp(12px,3vw,28px);font:13.5px/1.55 "Geist Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#C9D6E6;max-width:1000px;width:100%;margin:0 auto}
+.tout .p{color:#53E3FF}.tout .e{color:#e0b155}.tout .k{color:var(--ink)}.tout a{color:#53E3FF}
+.termw form{display:flex;align-items:center;gap:8px;padding:10px clamp(12px,3vw,28px) 16px;border-top:1px solid var(--line);max-width:1000px;width:100%;margin:0 auto}
+.termw label{font:13.5px "Geist Mono",monospace;color:#53E3FF;white-space:nowrap}
+.termw input{flex:1;background:none;border:0;color:var(--ink);font:13.5px "Geist Mono",monospace;padding:6px 0}
+.termw input:focus{outline:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:700px){
-  #panel{position:fixed;top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:68dvh;z-index:10}
+  #panel{position:fixed;top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:72dvh;z-index:10}
   .top-actions .btn{min-height:38px;padding:0 10px;font-size:13.5px}
+  .paths,.grid,.facts{grid-template-columns:1fr}
+  .jrow .zl{min-width:0;flex:1 0 100%}
+  .intro{place-items:start center;padding:8px}
+  .intro .card{padding:14px}.intro h2{font-size:24px}#iw2,.path small,#termb{display:none!important}
+  .paths{gap:6px;margin:10px 0 6px}.path{padding:9px 10px}
+  .done{position:fixed;top:8px;left:8px;right:8px;width:auto;z-index:11;max-height:44dvh;overflow-y:auto}
 }
+@media print{body>header,main>*:not(.sheet),.termw{display:none!important}body{overflow:visible!important;background:#fff}.sheet{position:static;overflow:visible;background:#fff;color:#000}.sheet *{color:#000!important;border-color:#bbb!important}.sheet .x,.sheet .noprint{display:none!important}}
 </style>
 <!-- Anonymous visit counts (GoatCounter: no cookies, no personal data). Pinned with SRI. -->
 <script data-goatcounter="https://oussemamsehli.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
@@ -112,7 +187,10 @@ canvas{display:block;width:100%;image-rendering:pixelated;cursor:pointer}
 <header><div class="wrap">
   <a class="logo" href="../">O. Msehli</a>
   <div class="top-actions">
-    <a class="btn" href="../" id="classic">Version classique</a>
+    <button type="button" class="btn main" id="rec"></button>
+    <button type="button" class="btn" id="snd" aria-pressed="false"></button>
+    <button type="button" class="btn" id="termb" aria-haspopup="dialog">&gt;_ Terminal</button>
+    <a class="btn" href="../" id="classic"></a>
     <button type="button" class="btn" id="lang" lang="en" aria-label="Switch to English">EN</button>
   </div>
 </div></header>
@@ -120,113 +198,228 @@ canvas{display:block;width:100%;image-rendering:pixelated;cursor:pointer}
 <main class="wrap">
   <p class="kick" id="kick">Data center · DC-TUN-01</p>
   <h1 id="h1">Promenez-vous dans mon data center</h1>
-  <p class="sub" id="sub">Chaque baie ouvre une partie de mon parcours. Le robot répond à vos questions.</p>
+  <p class="sub" id="sub"></p>
 
   <div class="stage" id="stage">
     <canvas id="c" aria-describedby="hint"></canvas>
     <div class="intro" id="intro">
       <div class="card">
-        <span class="badge" id="ibadge">Badge activé</span>
-        <p id="itext"></p>
-        <button type="button" class="btn main" id="start">Entrer</button>
+        <span class="badge" id="ibadge"></span>
+        <h2 id="ititle"></h2>
+        <p class="w1" id="iw1"></p>
+        <p id="iw2"></p>
+        <div class="paths" id="paths"></div>
+        <p class="ctrl" id="itext"></p>
       </div>
     </div>
+    <div class="done" id="done" role="status" hidden></div>
     <aside id="panel" hidden aria-labelledby="ptitle">
       <div class="ph">
-        <div><p class="tag" id="ptag"></p><h2 id="ptitle" tabindex="-1"></h2></div>
+        <div><p class="tag" id="ptag"></p><h2 id="ptitle" tabindex="-1"></h2><div class="prov" id="pprov"></div></div>
         <button type="button" class="x" id="pclose" aria-label="Fermer">×</button>
       </div>
       <div class="pb" id="pbody"></div>
     </aside>
   </div>
   <p class="hint" id="hint"></p>
+  <p class="sr" id="say" aria-live="polite"></p>
   <nav class="jump" id="jump" aria-label="Sections"></nav>
+
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle" hidden><div class="in" id="sheetin"></div></div>
+  <div class="termw" id="termw" role="dialog" aria-modal="true" aria-label="Terminal" hidden>
+    <div class="th"><span>oussema@dc-tun-01 · terminal</span><button type="button" class="x" id="tclose" aria-label="Fermer">×</button></div>
+    <div class="tout" id="tout" aria-live="polite"></div>
+    <form id="tform"><label for="tin">oussema@dc-tun-01:~$</label><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
+  </div>
 </main>
 
 <script>
 (() => {
 const API = 'https://ask-oussema.oussema.workers.dev';
+const STATUS = 'https://raw.githubusercontent.com/Oussemamsehli/Oussemamsehli.github.io/status-data/status.json';
+const RUNS = 'https://api.github.com/repos/Oussemamsehli/energysense/actions/runs?per_page=6';
 const track=p=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:p,event:true});}catch(e){}};
 const EMAIL = 'oussema.msehli@esprit.tn';   // one place to change it
+const GH = 'https://github.com/Oussemamsehli/', LI = 'https://www.linkedin.com/in/oussema-msehli';
 const TILE = 32, COLS = 26, ROWS = 16, W = COLS * TILE, H = ROWS * TILE;
 
 // ---------- Room layout (data, in tiles) ----------
-// kind: drawing style. box: the solid furniture. zone: the floor area that opens the section.
-const STATIONS = [
-  {id:'core',     kind:'rack',    box:[2,2,4,2],  zone:[2,4,4,1]},
-  {id:'parcours', kind:'rack',    box:[7,2,4,2],  zone:[7,4,4,1]},
-  {id:'energy',   kind:'rack',    box:[12,2,4,2], zone:[12,4,4,1]},
-  {id:'trusted',  kind:'rack',    box:[17,2,4,2], zone:[17,4,4,1]},
-  {id:'projets',  kind:'rack',    box:[22,2,3,2], zone:[22,4,3,1]},
-  {id:'accueil',  kind:'gate',    box:[4,11,1,1], zone:[3,12,3,1]},
-  {id:'ask',      kind:'robot',   box:[10,10,2,2],zone:[9,12,4,1]},
-  {id:'skills',   kind:'cabinet', box:[15,10,2,2],zone:[14,12,4,1]},
-  {id:'contact',  kind:'desk',    box:[20,10,3,2],zone:[19,12,5,1]},
-  {id:'pipeline', kind:'term',    box:[7,7,2,1],  zone:[6,8,4,1]},
+// Five zones plus the entrance hall. kind: drawing style. box: the solid furniture.
+// area: the floor in front of it that opens the section.
+const REGIONS = [
+  {id:'core',     n:1, r:[1,1,8,5],   c:'rgba(90,162,240,.05)'},
+  {id:'cloud',    n:3, r:[9,1,8,5],   c:'rgba(83,227,255,.045)'},
+  {id:'lab',      n:5, r:[17,1,8,5],  c:'rgba(185,163,255,.05)'},
+  {id:'pipeline', n:2, r:[1,6,12,4],  c:'rgba(224,138,85,.05)'},
+  {id:'soc',      n:4, r:[13,6,12,4], c:'rgba(86,211,154,.045)'},
+  {id:'hall',     n:0, r:[1,10,24,5], c:'rgba(0,0,0,0)'},
 ];
-const SPAWN = {x: 2 * TILE + 16, y: 8 * TILE + 24};
+const STATIONS = [
+  {id:'tier3',    z:'core',     kind:'rack',    box:[2,2,3,2],  area:[2,4,3,1]},
+  {id:'parcours', z:'core',     kind:'rack',    box:[6,2,3,2],  area:[6,4,3,1]},
+  {id:'trusted',  z:'cloud',    kind:'rack',    box:[10,2,3,2], area:[10,4,3,1]},
+  {id:'cluster',  z:'cloud',    kind:'rack',    box:[14,2,3,2], area:[14,4,3,1]},
+  {id:'energy',   z:'lab',      kind:'rack',    box:[18,2,3,2], area:[18,4,3,1]},
+  {id:'projets',  z:'lab',      kind:'rack',    box:[22,2,3,2], area:[22,4,3,1]},
+  {id:'pipeline', z:'pipeline', kind:'term',    box:[6,7,2,1],  area:[5,8,4,1]},
+  {id:'noc',      z:'soc',      kind:'noc',     box:[15,7,4,1], area:[15,8,4,1]},
+  {id:'core',     z:'soc',      kind:'soc',     box:[20,7,3,1], area:[20,8,3,1]},
+  {id:'accueil',  z:'hall',     kind:'gate',    box:[3,11,1,1], area:[2,12,3,1]},
+  {id:'ask',      z:'hall',     kind:'robot',   box:[8,10,2,2], area:[7,12,4,1]},
+  {id:'skills',   z:'hall',     kind:'cabinet', box:[14,10,2,2],area:[13,12,4,1]},
+  {id:'contact',  z:'hall',     kind:'desk',    box:[19,10,3,2],area:[18,12,5,1]},
+];
+const SPAWN = {x: 5 * TILE + 16, y: 13 * TILE + 24};
 const COLD_ROWS = [4, 5], HOT_ROWS = [1];
+// Provenance, as on the rest of the portfolio: professional, academic (ESPRIT), personal, training.
+const PROV = {tier3:['aca'], parcours:['pro'], trusted:['aca'], cluster:['pro','aca','prj','edu'], energy:['prj'], projets:['prj','aca','pro'],
+  pipeline:['prj'], noc:['live'], core:['pro'], skills:['pro','prj','edu'], ask:['prj']};
 
 // ---------- Text (FR/EN, same wording as the portfolio) ----------
-const GH = 'https://github.com/Oussemamsehli/';
 const T = {
-fr:{title:'Oussema Msehli : le data center',classic:'Version classique',kick:'Data center · DC-TUN-01',h1:'Promenez-vous dans mon data center',
- sub:'Chaque baie ouvre une partie de mon parcours. Le robot répond à vos questions.',
- badge:'Badge activé',intro:"Déplacez-vous avec <b>les flèches</b> ou <b>ZQSD / WASD</b>, ou <b>cliquez</b> là où vous voulez aller. Approchez-vous d'une baie pour l'ouvrir.",start:'Entrer',
- hint:"Flèches, ZQSD ou WASD pour bouger · clic ou toucher pour marcher · Échap pour fermer. Pressé ? Utilisez les raccourcis ci-dessous.",
- close:'Fermer',tag:'Baie',
- labels:{core:'Core-Edge',parcours:'Parcours',energy:'EnergySense',trusted:'TrustedWork',projets:'Projets',accueil:'Accueil',ask:'Ask Oussema',skills:'Compétences',contact:'Contact',pipeline:'Passe ma pipeline'},
- tags:{core:'Expérience',parcours:'Expérience',energy:'Projet',trusted:'Projet',projets:'Projets',accueil:'Bienvenue',ask:'Assistant IA',skills:'Compétences',contact:'Contact',pipeline:'Mini-jeu'},
- enter:'Entrée pour ouvrir',
+fr:{title:'Oussema Msehli : le data center',classic:'Portfolio',recBtn:'Recruteur · 60 s',kick:'Data center · DC-TUN-01',h1:'Promenez-vous dans mon data center',
+ sub:'5 zones, une baie par partie de mon parcours. Le robot répond à vos questions.',
+ badge:'Badge activé',ititle:'Bienvenue dans DC-TUN-01',
+ w1:"Explorez l'infrastructure derrière mon parcours Cloud & DevSecOps.",w2:'Chaque baie raconte une histoire. Chaque pipeline, un défi d’ingénierie.',
+ paths:[{id:'explore',k:'01',t:'Explorer le data center',s:'Marchez entre les baies.'},{id:'recruiter',k:'02',t:'Mode recruteur · 60 s',s:'Le profil en une page, sans jouer.',main:true},{id:'engineer',k:'03',t:'Mode ingénieur',s:'Droit à la pipeline, à casser.'}],
+ intro:"Déplacez-vous avec <b>les flèches</b> ou <b>ZQSD / WASD</b>, ou <b>cliquez</b> là où vous voulez aller. Approchez-vous d'une baie pour l'ouvrir.",
+ introTouch:'<b>Touchez le sol</b> pour marcher, approchez-vous d’une baie pour l’ouvrir. Pressé ? Les raccourcis sont sous la salle.',
+ hint:"Flèches, ZQSD ou WASD pour bouger · clic pour marcher · Entrée ou E pour ouvrir · T pour le terminal · Échap pour fermer. Pressé ? Les raccourcis sont ci-dessous.",
+ hintTouch:'Touchez le sol pour marcher, approchez-vous d’une baie pour l’ouvrir. Pressé ? Touchez un raccourci ci-dessous.',
+ close:'Fermer',enter:'Entrée pour ouvrir',
+ zones:{core:'Core',pipeline:'Pipeline',cloud:'Cloud',soc:'SOC',lab:'Lab',hall:'Accueil'},
+ zfull:{core:'Infrastructure de base',pipeline:'Pipeline CI/CD',cloud:'Cloud & orchestration',soc:'Opérations de sécurité',lab:'Labo de projets',hall:'Accueil'},
+ progress:(n, m) => `${n}/${m} baies visitées`,all:'accès complet',sound:'Son',opened:(t) => `Baie ouverte : ${t}`,
+ done:{k:'13/13 baies · accès complet',t:'Vous avez fait le tour de DC-TUN-01',p:'Merci pour la visite. Si mon profil vous intéresse pour un poste à partir de juillet 2027, le plus simple est de m’écrire.',cv:'Voir mon CV',mail:'M’écrire',sheet:'Fiche recruteur'},
+ prov:{pro:'Professionnel',aca:'Académique · ESPRIT',prj:'Projet perso',edu:'Formation',live:'Données réelles'},
+ labels:{tier3:'Tier III',parcours:'Parcours',trusted:'TrustedWork',cluster:'Cluster',energy:'EnergySense',projets:'Projets',pipeline:'Passe ma pipeline',noc:'NOC',core:'Core-Edge',accueil:'Accueil',ask:'Ask Oussema',skills:'Compétences',contact:'Contact'},
+ tags:{tier3:'Zone 01 · Core',parcours:'Zone 01 · Core',pipeline:'Zone 02 · Pipeline · mini-jeu',trusted:'Zone 03 · Cloud',cluster:'Zone 03 · Cloud',noc:'Zone 04 · SOC · données réelles',core:'Zone 04 · SOC',energy:'Zone 05 · Lab',projets:'Zone 05 · Lab',accueil:'Bienvenue',ask:'Assistant IA',skills:'Compétences',contact:'Contact'},
  sec:{
-  accueil:['Oussema Msehli',`<p><strong>Étudiant ingénieur Cloud &amp; DevSecOps</strong> en dernière année à ESPRIT. Je sécurise et j'automatise des infrastructures : Kubernetes, GitOps, pipelines CI/CD. Avant l'école d'ingénieurs, j'ai passé près de quatre ans à dépanner de vrais systèmes sur le terrain.</p><p>Disponible en juillet 2027, mobilité France et Allemagne.</p><div class="row"><a class="btn main" href="../cv.html">Voir mon CV</a><a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div>`],
-  core:['Core-Edge',`<p class="meta">Juillet – septembre 2026 · Core-Edge, Tunis</p><h3>Stagiaire ingénieur DevSecOps</h3><ul><li>Trivy et Gitleaks intégrés à la CI GitLab de 7 dépôts</li><li>Scans DAST OWASP ZAP sur 4 services sur Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)</li><li>Audit de 12 000+ commits d'un dépôt GitOps, tri automatisé en Python</li><li>fail2ban en préproduction, dashboard CI/CD Prometheus et Grafana, documentation de passation</li></ul>`],
+  accueil:['Oussema Msehli',`<p><strong>Étudiant ingénieur Cloud &amp; DevSecOps</strong> en dernière année à ESPRIT. Je sécurise et j'automatise des infrastructures : Kubernetes, GitOps, pipelines CI/CD. Avant l'école d'ingénieurs, j'ai passé près de quatre ans à dépanner de vrais systèmes sur le terrain.</p><p>Disponible en juillet 2027, mobilité France et Allemagne.</p><p class="meta">Le data center a 5 zones : Core (fondations), Pipeline, Cloud, SOC (sécurité) et Lab (projets). Chaque fiche indique si le travail est professionnel, académique ou personnel.</p><div class="row"><a class="btn main" href="../cv.html">Voir mon CV</a><a class="btn" href="${LI}">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div>`],
+  tier3:['Data center Tier III',`<p class="meta">Projet d'équipe ESPRIT · 2026 · chef d'équipe</p><p>Chef d'un groupe de 6 pour répondre à l'appel d'offres d'un groupe de santé.</p><ul><li>15 serveurs en 3 baies, 904 To, 37 kW</li><li>PUE visé de 1,7, disponibilité de 99,98 %</li><li>Alimentation et refroidissement redondants, reprise après sinistre avec sauvegardes immuables</li><li>Coûts sur 5 ans et choix entre construire et louer</li></ul><p class="meta">Une étude de conception : ce data center n'a pas été construit.</p>`],
   parcours:['Parcours',`<p class="meta">Juillet – août 2025 · Autonomous Systems Engineering (ASE), Tunis</p><h3>Stagiaire développement logiciel, R&amp;D</h3><ul><li>BadgeFlow, gestion des visiteurs par badges RFID : API Spring Boot avec JWT, dashboard Angular Material, exports PDF et Excel</li><li>Livré en 4 releases Scrum</li></ul><p class="meta">Juillet – septembre 2023 · easyTEK, Ariana</p><h3>Stagiaire développement logiciel</h3><ul><li>Application de pointage des employés par badge RFID (Spring Boot, Angular)</li></ul><p class="meta">2018 – 2022 · Clean Air Technologie, Tunisie</p><h3>Technicien climatisation et froid</h3><ul><li>Installation, mise en service et dépannage de systèmes techniques chez les clients</li></ul>`],
-  energy:['EnergySense',`<p>Une plateforme IoT qui suit en temps réel la consommation d'énergie mesurée par des capteurs. Un git push construit, publie et déploie toute la stack, et chaque push est contrôlé par Gitleaks, Trivy et Checkov. Les images publiées sont signées avec Cosign et livrées avec leur SBOM.</p><div class="flow"><span>git push</span><b>›</b><span>Jenkins</span><b>›</b><span>Docker Hub</span><b>›</b><span>ArgoCD</span><b>›</b><span>Kubernetes</span></div><div class="row"><a class="btn" href="${GH}energysense">Voir le code sur GitHub</a></div>`],
-  trusted:['TrustedWork Tunisia',`<p>Plateforme freelance (projet intégré de 4e année, en équipe) : microservices Spring Boot, front et back-office Angular, service ML en Flask, sur un cluster Kubernetes hybride de 3 nœuds, OpenStack et Azure.</p><div class="row"><a class="btn" href="${GH}Trusted-Work-Tunisia">Code</a></div>`],
-  projets:['Projets',`<h3>Data center Tier III</h3><p>Chef d'un groupe de 6 pour répondre à l'appel d'offres d'un groupe de santé : 15 serveurs en 3 baies, 904 To, 37 kW, PUE visé de 1,7, disponibilité de 99,98 %, coûts sur 5 ans et choix entre construire et louer.</p><h3>BadgeFlow</h3><p>Gestion des visiteurs par badges RFID, développée en stage chez ASE : cycle de vie des badges, historique des visites, scan simulé, tableau de bord. <a href="${GH}ASE_project">Code</a></p><h3>World Cup Predictor</h3><p>Prédiction des matchs de Coupe du monde à partir du classement Elo, de la forme récente et des confrontations directes, avec un modèle Random Forest servi par Flask. <a href="${GH}wc_deployment">Code</a></p>`],
-  skills:['Ce que je sais faire',`<ul><li><strong>Sécurité des pipelines</strong> : Trivy, Gitleaks, OWASP ZAP, SonarQube, fail2ban</li><li><strong>Conteneurs et GitOps</strong> : Docker, Kubernetes, ArgoCD, Kustomize</li><li><strong>CI/CD</strong> : GitLab CI, Jenkins, GitHub Actions</li><li><strong>Infrastructure as Code</strong> : Terraform, Ansible, Checkov, OpenStack Heat</li><li><strong>Cloud et supervision</strong> : AWS, Azure, OpenStack, Scaleway ; Prometheus, Grafana, Loki, Zabbix</li><li><strong>Développement et systèmes</strong> : Java et Spring Boot, Angular, Python, Bash, Linux, réseaux</li></ul><h3>Certifications</h3><ul><li>AWS Academy Graduate, Cloud Operations · Amazon Web Services, octobre 2026, badge de formation</li><li>Multicloud Network Associate · Aviatrix, août 2025, valide jusqu'en 2028</li><li>CCNA : Switching, Routing and Wireless Essentials · Cisco Networking Academy, juillet 2025, module du parcours CCNA</li></ul><p>En préparation : Certified Kubernetes Administrator (CKA), avril 2027.</p><h3>Formation et langues</h3><p>Diplôme d'ingénieur, Cloud Computing (option ArcTIC) · ESPRIT, Tunis, 2022 – 2027. Moyenne de 15,34/20 au premier semestre de 5e année ; 4e année validée avec encouragements (14,10/20).</p><p>Projet de fin d'études : monitoring d'infrastructure assisté par l'IA, de janvier à mai 2027</p><p>Langues : arabe (natif), français (B2), anglais (B2), allemand (A2)</p>`],
-  contact:['Travaillons ensemble',`<p>Je cherche un poste Cloud, DevOps ou DevSecOps à la fin de mon PFE, en 2027. Le plus simple est de m'écrire.</p><p><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a></p><div class="row"><a class="btn main" href="../cv.html">Voir mon CV</a><a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div><p class="meta" style="margin-top:12px">Grand Tunis, Tunisie</p>`],
+  trusted:['TrustedWork Tunisia',`<p class="meta">Projet d'équipe ESPRIT · 2025 – 2026</p><p>Plateforme freelance (projet intégré de 4e année, en équipe) : microservices Spring Boot, front et back-office Angular, service ML en Flask, sur un cluster Kubernetes hybride de 3 nœuds, OpenStack et Azure.</p><div class="flow"><span>kubeadm</span><b>·</b><span>OpenStack + Heat</span><b>·</b><span>Azure</span><b>·</b><span>Ansible</span><b>·</b><span>Zabbix</span></div><p>CI avec GitHub Actions et SonarQube.</p><div class="row"><a class="btn" href="${GH}Trusted-Work-Tunisia">Code</a></div>`],
+  cluster:['Kubernetes & cloud',`<p>Trois environnements Kubernetes différents, à des niveaux différents :</p><ul><li><strong>Core-Edge</strong> (professionnel) : sécurité CI/CD autour d'une plateforme en production sur Scaleway Kapsule, déployée en GitOps avec ArgoCD et Kustomize. Je n'administrais pas le cluster.</li><li><strong>TrustedWork</strong> (académique) : cluster kubeadm de 3 nœuds, OpenStack + Azure.</li><li><strong>EnergySense</strong> (perso) : Minikube, un cluster local, pas en production.</li></ul><h3>Infrastructure as Code</h3><p>Terraform contrôlé par Checkov (EnergySense) ; OpenStack Heat et Ansible (TrustedWork).</p><h3>Clouds</h3><p>Scaleway, Azure, OpenStack. AWS : badge de formation AWS Academy, sans expérience en production.</p><p>En préparation : CKA, objectif avril 2027. Pas encore certifié. <a href="${GH}cka-labs">cka-labs</a></p>`],
+  energy:['EnergySense',`<p class="meta">Projet personnel</p><p>Une plateforme IoT qui suit en temps réel la consommation d'énergie mesurée par des capteurs. Un git push construit, publie et déploie toute la stack, et chaque push est contrôlé par Gitleaks, Trivy et Checkov. Les images publiées sont signées avec Cosign et livrées avec leur SBOM.</p><div class="flow"><span>git push</span><b>›</b><span>Jenkins</span><b>›</b><span>Docker Hub</span><b>›</b><span>ArgoCD</span><b>›</b><span>Kubernetes</span></div><p class="meta">Tourne sur Minikube (cluster local), pas en production. Supervision : Prometheus, Grafana, Loki.</p><div class="row"><a class="btn" href="${GH}energysense">Voir le code sur GitHub</a></div>`],
+  projets:['Projets',`<h3>Ask Oussema <span class="pv prj">Projet perso</span></h3><p>L'assistant IA de ce site (le robot de l'accueil) : Llama 3.3 70B sur Cloudflare Workers AI, réponses à partir de mon CV uniquement, limite de requêtes, filtre de sortie, tests dans la CI. <a href="../ask/">Essayer</a></p><h3>Page de statut <span class="pv prj">Projet perso</span></h3><p>La disponibilité de ce site, de ce jeu et de l'assistant, vérifiée par GitHub Actions. <a href="../status/">Voir</a></p><h3>BadgeFlow <span class="pv pro">Stage ASE</span></h3><p>Gestion des visiteurs par badges RFID, développée en stage chez ASE : cycle de vie des badges, historique des visites, scan simulé, tableau de bord. <a href="${GH}ASE_project">Code</a></p><h3>World Cup Predictor <span class="pv aca">Projet d'équipe ESPRIT</span></h3><p>Prédiction des matchs de Coupe du monde à partir du classement Elo, de la forme récente et des confrontations directes, avec un modèle Random Forest servi par Flask. <a href="${GH}wc_deployment">Code</a></p><h3>Ce jeu <span class="pv prj">Projet perso</span></h3><p>JavaScript et Canvas, sans framework ; pixel art dessiné dans le code.</p>`],
   pipeline:['Passe ma pipeline',`<p>Choisissez un commit et regardez-le traverser une version simplifiée de la vraie pipeline d'EnergySense. Les commits piégés passeront-ils ?</p>`],
-  ask:['Ask Oussema',`<p>Recruteur ? Plutôt que de tout lire, demandez. Un assistant IA répond à partir de mon CV uniquement. Pour tout le reste, écrivez-moi.</p>`],
+  noc:['NOC',`<p>Données réelles, lues à l'ouverture de ce panneau : rien n'est simulé. L'heure de la dernière mesure est indiquée.</p><div id="noc"><p class="meta">Lecture des données…</p></div><p class="meta">Sources : <a href="../status/">page de statut</a> (status.json, écrit par GitHub Actions) et l'API publique GitHub Actions.</p>`],
+  core:['Core-Edge',`<p class="meta">Juillet – septembre 2026 · Core-Edge, Tunis</p><h3>Stagiaire ingénieur DevSecOps</h3><ul><li>Trivy et Gitleaks intégrés à la CI GitLab de 7 dépôts</li><li>Scans DAST OWASP ZAP sur 4 services sur Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)</li><li>Audit de 12 000+ commits d'un dépôt GitOps, tri automatisé en Python</li><li>fail2ban en préproduction, dashboard CI/CD Prometheus et Grafana, documentation de passation</li></ul><p class="meta">Mon rôle : la sécurité et la supervision des pipelines. Je n'administrais pas le cluster de production.</p>`],
+  skills:['Ce que je sais faire',`<p><span class="pv pro">Professionnel</span> GitLab CI, Trivy, Gitleaks, OWASP ZAP, ArgoCD, Kustomize, Kubernetes (Scaleway Kapsule), Python, Prometheus, Grafana, fail2ban</p><p><span class="pv prj">Projets</span> Jenkins, GitHub Actions, Checkov, Cosign, SBOM (Syft), Terraform, Ansible, Docker, kubeadm, OpenStack (Heat), Azure, Loki, Zabbix, SonarQube, Spring Boot, Angular</p><p><span class="pv edu">Formation</span> AWS, CCNA, CKA en préparation</p><h3>Certifications</h3><ul><li>AWS Academy Graduate, Cloud Operations · Amazon Web Services, octobre 2026, badge de formation</li><li>Multicloud Network Associate · Aviatrix, août 2025, valide jusqu'en 2028</li><li>CCNA : Switching, Routing and Wireless Essentials · Cisco Networking Academy, juillet 2025, module du parcours CCNA</li></ul><p>En préparation : Certified Kubernetes Administrator (CKA), avril 2027.</p><h3>Formation et langues</h3><p>Diplôme d'ingénieur, Cloud Computing (option ArcTIC) · ESPRIT, Tunis, 2022 – 2027. Moyenne de 15,34/20 au premier semestre de 5e année ; 4e année validée avec encouragements (14,10/20).</p><p>Projet de fin d'études : monitoring d'infrastructure assisté par l'IA, de janvier à mai 2027</p><p>Langues : arabe (natif), français (B2), anglais (B2), allemand (A2)</p>`],
+  contact:['Travaillons ensemble',`<p>Je cherche un poste Cloud, DevOps ou DevSecOps à la fin de mon PFE, en 2027. Le plus simple est de m'écrire.</p><p><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a></p><div class="row"><a class="btn main" href="../cv.html">Voir mon CV</a><a class="btn" href="${LI}">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div><p class="meta" style="margin-top:12px">Grand Tunis, Tunisie</p>`],
+  ask:['Ask Oussema',`<p>Recruteur ? Plutôt que de tout lire, demandez. Un assistant IA répond à partir de mon CV uniquement. Choisissez la forme de la réponse :</p>`],
  },
- chat:{chips:["A-t-il de l'expérience en sécurité CI/CD ?","Que prépare-t-il en ce moment ?","Est-il disponible pour un poste en France ?"],ph:'Votre question',send:'Envoyer',wait:'Je cherche dans le CV…',note:`Assistant IA, il peut se tromper : il répond uniquement à partir de mon CV. Contact direct : ${EMAIL}`,
-  err:{rate_limited:'Trop de questions à la suite : réessayez dans une minute.',unavailable:`L'assistant est indisponible pour le moment. Écrivez-moi : ${EMAIL}`,def:`Une erreur est survenue. Écrivez-moi : ${EMAIL}`}}},
-en:{title:'Oussema Msehli: the data center',classic:'Classic version',kick:'Data center · DC-TUN-01',h1:'Walk through my data center',
- sub:'Each rack opens a part of my background. The robot answers your questions.',
- badge:'Badge activated',intro:'Move with <b>the arrow keys</b> or <b>WASD</b>, or <b>click</b> where you want to go. Walk up to a rack to open it.',start:'Enter',
- hint:'Arrow keys or WASD to move · click or tap to walk · Esc to close. In a hurry? Use the shortcuts below.',
- close:'Close',tag:'Rack',
- labels:{core:'Core-Edge',parcours:'Background',energy:'EnergySense',trusted:'TrustedWork',projets:'Projects',accueil:'Welcome',ask:'Ask Oussema',skills:'Skills',contact:'Contact',pipeline:'Break my pipeline'},
- tags:{core:'Experience',parcours:'Experience',energy:'Project',trusted:'Project',projets:'Projects',accueil:'Welcome',ask:'AI assistant',skills:'Skills',contact:'Contact',pipeline:'Mini-game'},
- enter:'Enter to open',
+ chat:{modes:{recruiter:'Recruteur',engineer:'Ingénieur',architecture:'Architecture'},
+  hint:{recruiter:'Réponses courtes : ce qu’il a fait, et le résultat.',engineer:'Les outils exacts, et où chacun a servi : pro, académique ou perso.',architecture:'Les composants et les flux, étape par étape.'},
+  chips:{recruiter:["Qu'a-t-il fait chez Core-Edge ?",'Est-il disponible pour un poste en France ?','A-t-il la CKA ?'],
+         engineer:['Quels outils de sécurité a-t-il utilisés, et où ?',"Qu'a-t-il fait avec Kubernetes ?",'Comment ses images sont-elles signées ?'],
+         architecture:['Comment EnergySense est-il construit et déployé ?','Décris le cluster hybride de TrustedWork.','Comment fonctionne cet assistant ?']},
+  ph:'Votre question',send:'Envoyer',wait:'Je cherche dans le CV…',note:`Assistant IA, il peut se tromper : il répond uniquement à partir de mon CV. Contact direct : ${EMAIL}`,
+  err:{rate_limited:'Trop de questions à la suite : réessayez dans une minute.',unavailable:`L'assistant est indisponible pour le moment. Écrivez-moi : ${EMAIL}`,def:`Une erreur est survenue. Écrivez-moi : ${EMAIL}`}},
+ noc:{svc:'Services surveillés',up:'en ligne',down:'hors ligne',none:'pas de mesure',last:'Dernière vérification',runs:'Derniers workflows d’EnergySense',fail:'Données indisponibles pour le moment.',
+  uptime:(p, n) => `${p} % de vérifications réussies sur les ${n} dernières mesures`,names:{site:'Portfolio',cv:'CV',ask:'Page Ask',play:'Ce jeu',api:'API de l’assistant'},
+  concl:{success:'réussi',failure:'échoué',cancelled:'annulé',skipped:'ignoré',in_progress:'en cours',queued:'en file'}},
+ ago:(m) => m < 1 ? 'à l’instant' : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.round(m / 60)} h` : `il y a ${Math.round(m / 1440)} j`,
+ rec:{kick:'Mode recruteur · lecture : 60 secondes',lede:'Ingénieur DevSecOps & Cloud junior. Je construis le chemin entre le code et la production : des pipelines qui arrêtent les secrets exposés et les CVE critiques avant qu’ils ne partent, et qui signent ce qui part.',
+  facts:[['7','dépôts GitLab avec contrôles de sécurité (Core-Edge)'],['12 000+','commits audités pour des secrets'],['Juil. 2027','disponible · France ou Allemagne']],
+  exp:'Expérience professionnelle',expHtml:'<p><b>Stagiaire ingénieur DevSecOps · Core-Edge, Tunis</b> · juillet – septembre 2026</p><ul><li>Trivy et Gitleaks dans la CI GitLab de 7 dépôts</li><li>Scans DAST OWASP ZAP sur 4 services sur Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)</li><li>Audit de 12 000+ commits de l’historique GitOps, tri automatisé en Python</li><li>Dashboard CI/CD Prometheus et Grafana ; fail2ban en préproduction ; documentation de passation</li></ul><p style="color:var(--soft)">Avant : stages de développement chez ASE (2025) et easyTEK (2023) ; près de 4 ans de dépannage sur le terrain.</p>',
+  prj:'Projets clés',prjs:[['EnergySense','prj','Projet perso','Supervision IoT en temps réel livrée en GitOps (Jenkins, ArgoCD, Kubernetes). Gitleaks, Trivy, Checkov à chaque push ; images signées Cosign avec SBOM.','energysense'],
+   ['TrustedWork Tunisia','aca','Projet d’équipe ESPRIT','Microservices Spring Boot sur un cluster Kubernetes hybride de 3 nœuds, OpenStack + Azure (kubeadm, Heat, Ansible, GitHub Actions, SonarQube).','Trusted-Work-Tunisia'],
+   ['Data center Tier III','aca','ESPRIT · chef d’équipe','Réponse à un appel d’offres santé : 15 serveurs, 3 baies, 37 kW, PUE visé 1,7, disponibilité 99,98 %, coûts sur 5 ans.',''],
+   ['CKA labs','edu','En cours','Préparation publique à la certification Kubernetes (CKA), objectif avril 2027. Pas encore certifié.','cka-labs']],
+  sk:'Compétences',sks:[['pro','Pratique professionnelle','GitLab CI, Trivy, Gitleaks, OWASP ZAP, ArgoCD, Kustomize, Kubernetes (Scaleway Kapsule), Python, Prometheus, Grafana, fail2ban'],
+   ['prj','Dans mes projets','Jenkins, GitHub Actions, Checkov, Cosign, SBOM (Syft), Terraform, Ansible, Docker, kubeadm, OpenStack (Heat), Azure, Loki, SonarQube, Spring Boot, Angular'],
+   ['edu','Formation & certifications','Badge AWS Academy Cloud Operations, certification Aviatrix Multicloud Network Associate, cours CCNA, CKA en préparation']],
+  edu:'Formation & langues',eduHtml:'<p>Diplôme d’ingénieur Cloud Computing (ArcTIC), ESPRIT · 2022 – 2027 · 15,34/20 au S1 de 5e année</p><p>PFE : monitoring d’infrastructure assisté par l’IA, janvier – mai 2027</p><p>Arabe (natif) · Français (B2) · Anglais (B2) · Allemand (A2)</p>',
+  goal:'Ce que je cherche',goalHtml:'<p>Un poste DevSecOps, Cloud ou Platform Engineer junior à partir de juillet 2027, en France ou en Allemagne.</p>',
+  contact:'Me contacter',print:'Imprimer',play:'Jouer quand même →'},
+ cli:{welcome:'DC-TUN-01 · terminal. Tapez <k>help</k> pour la liste des commandes.',unknown:(c) => `commande introuvable : ${c}. Tapez help.`,
+  help:[['help','cette aide'],['about','qui je suis'],['experience','expérience professionnelle'],['projects','projets, avec leur provenance'],['skills','compétences, par niveau'],['architecture','architecture d’EnergySense'],['contact','me joindre'],['status','état réel des services (status.json)'],['zones','les zones et leurs baies'],['goto <baie>','se téléporter devant une baie (ex. goto noc)'],['ask <question>','demander à l’assistant (mode ingénieur)'],['recruiter','la fiche recruteur'],['lang fr|en','changer de langue'],['clear','effacer l’écran'],['exit','retourner au jeu']],
+  about:'Oussema Msehli · Ingénieur DevSecOps & Cloud junior\nDernière année d’ingénieur Cloud Computing (ArcTIC) à ESPRIT, Tunis.\nJe construis le chemin entre le code et la production : des pipelines qui arrêtent les secrets exposés et les CVE critiques, et qui signent ce qui part.\nDisponible à plein temps dès juillet 2027 · France ou Allemagne.',
+  experience:'2026-07 → 2026-09  Stagiaire ingénieur DevSecOps · Core-Edge, Tunis            [pro]\n  · Trivy + Gitleaks dans la CI GitLab de 7 dépôts\n  · OWASP ZAP sur 4 services Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)\n  · audit de 12 000+ commits d’historique GitOps, tri automatisé en Python\n  · dashboard CI/CD Prometheus + Grafana ; fail2ban en préproduction\n2025-07 → 2025-08  Stagiaire développement R&D · ASE, Tunis : BadgeFlow       [pro]\n2023-07 → 2023-09  Stagiaire développement · easyTEK, Ariana                    [pro]\nAvant 2022 : près de 4 ans de dépannage technique sur le terrain',
+  architecture:'EnergySense · projet perso · Minikube (cluster local), pas en production\n\n  runtime     capteurs → MQTT → Spring Boot (hexagonal) → PostgreSQL → Angular\n  livraison   Jenkins → Docker Hub → ArgoCD → Kubernetes\n  sécurité    Gitleaks (historique) · Trivy (bloquant) · Checkov (non bloquant)\n  release     GitHub Actions → GHCR · signature Cosign keyless · SBOM Syft\n  supervision Prometheus · Grafana · Loki\n\ncode : ',
+  contact:'email     oussema.msehli@esprit.tn\nlinkedin  linkedin.com/in/oussema-msehli\ngithub    github.com/Oussemamsehli\ncv        oussemamsehli.github.io/cv.html  ·  curl -L oussemamsehli.github.io/cv.txt',
+  going:(s) => `→ téléportation devant « ${s} »`,noTarget:'baie inconnue. Tapez zones pour la liste.',asking:'→ question envoyée au robot (mode ingénieur)',askUsage:'usage : ask <question>',statusFail:'données indisponibles pour le moment'}},
+en:{title:'Oussema Msehli: the data center',classic:'Portfolio',recBtn:'Recruiter · 60 s',kick:'Data center · DC-TUN-01',h1:'Walk through my data center',
+ sub:'5 zones, one rack per part of my background. The robot answers your questions.',
+ badge:'Badge activated',ititle:'Welcome to DC-TUN-01',
+ w1:'Explore the infrastructure behind my Cloud & DevSecOps journey.',w2:'Every rack tells a story. Every pipeline represents an engineering challenge.',
+ paths:[{id:'explore',k:'01',t:'Explore the data center',s:'Walk between the racks.'},{id:'recruiter',k:'02',t:'Recruiter mode · 60 s',s:'The profile on one page, no game.',main:true},{id:'engineer',k:'03',t:'Engineer mode',s:'Straight to the pipeline, to break it.'}],
+ intro:'Move with <b>the arrow keys</b> or <b>WASD</b>, or <b>click</b> where you want to go. Walk up to a rack to open it.',
+ introTouch:'<b>Tap the floor</b> to walk, walk up to a rack to open it. In a hurry? The shortcuts are below the room.',
+ hint:'Arrow keys or WASD to move · click to walk · Enter or E to open · T for the terminal · Esc to close. In a hurry? Use the shortcuts below.',
+ hintTouch:'Tap the floor to walk, walk up to a rack to open it. In a hurry? Tap a shortcut below.',
+ close:'Close',enter:'Enter to open',
+ zones:{core:'Core',pipeline:'Pipeline',cloud:'Cloud',soc:'SOC',lab:'Lab',hall:'Lobby'},
+ zfull:{core:'Core infrastructure',pipeline:'CI/CD pipeline',cloud:'Cloud & orchestration',soc:'Security operations',lab:'Project lab',hall:'Lobby'},
+ progress:(n, m) => `${n}/${m} racks visited`,all:'full access',sound:'Sound',opened:(t) => `Rack opened: ${t}`,
+ done:{k:'13/13 racks · full access',t:'You have toured all of DC-TUN-01',p:'Thanks for visiting. If my profile fits a role from July 2027, the easiest next step is to email me.',cv:'View my CV',mail:'Email me',sheet:'Recruiter sheet'},
+ prov:{pro:'Professional',aca:'Academic · ESPRIT',prj:'Personal project',edu:'Training',live:'Real data'},
+ labels:{tier3:'Tier III',parcours:'Background',trusted:'TrustedWork',cluster:'Cluster',energy:'EnergySense',projets:'Projects',pipeline:'Break my pipeline',noc:'NOC',core:'Core-Edge',accueil:'Welcome',ask:'Ask Oussema',skills:'Skills',contact:'Contact'},
+ tags:{tier3:'Zone 01 · Core',parcours:'Zone 01 · Core',pipeline:'Zone 02 · Pipeline · mini-game',trusted:'Zone 03 · Cloud',cluster:'Zone 03 · Cloud',noc:'Zone 04 · SOC · real data',core:'Zone 04 · SOC',energy:'Zone 05 · Lab',projets:'Zone 05 · Lab',accueil:'Welcome',ask:'AI assistant',skills:'Skills',contact:'Contact'},
  sec:{
-  accueil:['Oussema Msehli',`<p><strong>Cloud &amp; DevSecOps engineering student</strong> in my final year at ESPRIT. I secure and automate infrastructure: Kubernetes, GitOps, CI/CD pipelines. Before engineering school, I spent nearly four years troubleshooting real systems in the field.</p><p>Available from July 2027, open to France and Germany.</p><div class="row"><a class="btn main" href="../cv.html">View my CV</a><a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div>`],
-  core:['Core-Edge',`<p class="meta">July – September 2026 · Core-Edge, Tunis</p><h3>DevSecOps Engineering Intern</h3><ul><li>Trivy and Gitleaks integrated into GitLab CI across 7 repositories</li><li>OWASP ZAP DAST scans on 4 services running on Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)</li><li>Audit of 12,000+ commits in a GitOps repository, with automated Python triage</li><li>fail2ban in pre-production, CI/CD dashboard with Prometheus and Grafana, handover documentation</li></ul>`],
+  accueil:['Oussema Msehli',`<p><strong>Cloud &amp; DevSecOps engineering student</strong> in my final year at ESPRIT. I secure and automate infrastructure: Kubernetes, GitOps, CI/CD pipelines. Before engineering school, I spent nearly four years troubleshooting real systems in the field.</p><p>Available from July 2027, open to France and Germany.</p><p class="meta">The data center has 5 zones: Core (foundations), Pipeline, Cloud, SOC (security) and Lab (projects). Every panel says whether the work is professional, academic or personal.</p><div class="row"><a class="btn main" href="../cv.html">View my CV</a><a class="btn" href="${LI}">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div>`],
+  tier3:['Tier III data center',`<p class="meta">ESPRIT team project · 2026 · team lead</p><p>Led a team of 6 answering a healthcare group's tender.</p><ul><li>15 servers in 3 racks, 904 TB, 37 kW</li><li>Target PUE of 1.7, 99.98% availability</li><li>Redundant power and cooling, disaster recovery with immutable backups</li><li>5-year costs and a build-versus-colocate decision</li></ul><p class="meta">A design study: this data center was not built.</p>`],
   parcours:['Background',`<p class="meta">July – August 2025 · Autonomous Systems Engineering (ASE), Tunis</p><h3>Software Development Intern, R&amp;D</h3><ul><li>BadgeFlow, RFID visitor management: Spring Boot API with JWT, Angular Material dashboard, PDF and Excel exports</li><li>Delivered in 4 Scrum releases</li></ul><p class="meta">July – September 2023 · easyTEK, Ariana</p><h3>Software Development Intern</h3><ul><li>RFID employee time-tracking application (Spring Boot, Angular)</li></ul><p class="meta">2018 – 2022 · Clean Air Technologie, Tunisia</p><h3>HVAC &amp; Refrigeration Technician</h3><ul><li>Installation, commissioning and troubleshooting of technical systems on client sites</li></ul>`],
-  energy:['EnergySense',`<p>An IoT platform that tracks energy use from sensors in real time. One git push builds, ships and deploys the whole stack, and every push is checked by Gitleaks, Trivy and Checkov. Published images are signed with Cosign and ship with their SBOM.</p><div class="flow"><span>git push</span><b>›</b><span>Jenkins</span><b>›</b><span>Docker Hub</span><b>›</b><span>ArgoCD</span><b>›</b><span>Kubernetes</span></div><div class="row"><a class="btn" href="${GH}energysense">See the code on GitHub</a></div>`],
-  trusted:['TrustedWork Tunisia',`<p>Freelance platform (4th-year team project): Spring Boot microservices, Angular front office and back office, Flask ML service, on a 3-node hybrid Kubernetes cluster across OpenStack and Azure.</p><div class="row"><a class="btn" href="${GH}Trusted-Work-Tunisia">Code</a></div>`],
-  projets:['Projects',`<h3>Tier III data center</h3><p>Led a team of 6 answering a healthcare group's tender: 15 servers in 3 racks, 904 TB, 37 kW, target PUE of 1.7, 99.98% availability, 5-year costs and a build-versus-colocate decision.</p><h3>BadgeFlow</h3><p>RFID visitor management built during my internship at ASE: badge lifecycle, visit history, simulated scanning, dashboard. <a href="${GH}ASE_project">Code</a></p><h3>World Cup Predictor</h3><p>World Cup match prediction from Elo ratings, recent form and head-to-head records, with a Random Forest model served by Flask. <a href="${GH}wc_deployment">Code</a></p>`],
-  skills:['What I can do',`<ul><li><strong>Pipeline security</strong>: Trivy, Gitleaks, OWASP ZAP, SonarQube, fail2ban</li><li><strong>Containers and GitOps</strong>: Docker, Kubernetes, ArgoCD, Kustomize</li><li><strong>CI/CD</strong>: GitLab CI, Jenkins, GitHub Actions</li><li><strong>Infrastructure as Code</strong>: Terraform, Ansible, Checkov, OpenStack Heat</li><li><strong>Cloud and monitoring</strong>: AWS, Azure, OpenStack, Scaleway; Prometheus, Grafana, Loki, Zabbix</li><li><strong>Development and systems</strong>: Java and Spring Boot, Angular, Python, Bash, Linux, networking</li></ul><h3>Certifications</h3><ul><li>AWS Academy Graduate, Cloud Operations · Amazon Web Services, October 2026, training badge</li><li>Multicloud Network Associate · Aviatrix, August 2025, valid until 2028</li><li>CCNA: Switching, Routing and Wireless Essentials · Cisco Networking Academy, July 2025, a module of the CCNA track</li></ul><p>In preparation: Certified Kubernetes Administrator (CKA), April 2027.</p><h3>Education and languages</h3><p>Engineering degree, Cloud Computing (ArcTIC track) · ESPRIT, Tunis, 2022 – 2027. Average of 15.34/20 in the first semester of the final year; 4th year passed with honours (14.10/20).</p><p>Final-year project: AI-assisted infrastructure monitoring, January to May 2027</p><p>Languages: Arabic (native), French (B2), English (B2), German (A2)</p>`],
-  contact:["Let's work together",`<p>I am looking for a Cloud, DevOps or DevSecOps role after my final-year project, in 2027. The easiest way is to email me.</p><p><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a></p><div class="row"><a class="btn main" href="../cv.html">View my CV</a><a class="btn" href="https://www.linkedin.com/in/oussema-msehli">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div><p class="meta" style="margin-top:12px">Grand Tunis, Tunisia</p>`],
+  trusted:['TrustedWork Tunisia',`<p class="meta">ESPRIT team project · 2025 – 2026</p><p>Freelance platform (4th-year team project): Spring Boot microservices, Angular front office and back office, Flask ML service, on a 3-node hybrid Kubernetes cluster across OpenStack and Azure.</p><div class="flow"><span>kubeadm</span><b>·</b><span>OpenStack + Heat</span><b>·</b><span>Azure</span><b>·</b><span>Ansible</span><b>·</b><span>Zabbix</span></div><p>CI with GitHub Actions and SonarQube.</p><div class="row"><a class="btn" href="${GH}Trusted-Work-Tunisia">Code</a></div>`],
+  cluster:['Kubernetes & cloud',`<p>Three different Kubernetes environments, at different levels:</p><ul><li><strong>Core-Edge</strong> (professional): CI/CD security around a production platform on Scaleway Kapsule, deployed through GitOps with ArgoCD and Kustomize. I did not administer the cluster.</li><li><strong>TrustedWork</strong> (academic): a 3-node kubeadm cluster, OpenStack + Azure.</li><li><strong>EnergySense</strong> (personal): Minikube, a local cluster, not in production.</li></ul><h3>Infrastructure as Code</h3><p>Terraform checked by Checkov (EnergySense); OpenStack Heat and Ansible (TrustedWork).</p><h3>Clouds</h3><p>Scaleway, Azure, OpenStack. AWS: AWS Academy training badge, no production experience.</p><p>In preparation: CKA, target April 2027. Not certified yet. <a href="${GH}cka-labs">cka-labs</a></p>`],
+  energy:['EnergySense',`<p class="meta">Personal project</p><p>An IoT platform that tracks energy use from sensors in real time. One git push builds, ships and deploys the whole stack, and every push is checked by Gitleaks, Trivy and Checkov. Published images are signed with Cosign and ship with their SBOM.</p><div class="flow"><span>git push</span><b>›</b><span>Jenkins</span><b>›</b><span>Docker Hub</span><b>›</b><span>ArgoCD</span><b>›</b><span>Kubernetes</span></div><p class="meta">Runs on Minikube (a local cluster), not in production. Monitoring: Prometheus, Grafana, Loki.</p><div class="row"><a class="btn" href="${GH}energysense">See the code on GitHub</a></div>`],
+  projets:['Projects',`<h3>Ask Oussema <span class="pv prj">Personal project</span></h3><p>This site's AI assistant (the robot in the lobby): Llama 3.3 70B on Cloudflare Workers AI, answers from my CV only, rate limit, output filter, tests in CI. <a href="../ask/">Try it</a></p><h3>Status page <span class="pv prj">Personal project</span></h3><p>The availability of this site, this game and the assistant, checked by GitHub Actions. <a href="../status/">See it</a></p><h3>BadgeFlow <span class="pv pro">ASE internship</span></h3><p>RFID visitor management built during my internship at ASE: badge lifecycle, visit history, simulated scanning, dashboard. <a href="${GH}ASE_project">Code</a></p><h3>World Cup Predictor <span class="pv aca">ESPRIT team project</span></h3><p>World Cup match prediction from Elo ratings, recent form and head-to-head records, with a Random Forest model served by Flask. <a href="${GH}wc_deployment">Code</a></p><h3>This game <span class="pv prj">Personal project</span></h3><p>JavaScript and Canvas, no framework; pixel art drawn in code.</p>`],
   pipeline:['Break my pipeline',`<p>Pick a commit and watch it go through a simplified version of EnergySense's real pipeline. Will the booby-trapped ones get through?</p>`],
-  ask:['Ask Oussema',`<p>Recruiter? Rather than reading everything, just ask. An AI assistant answers from my CV only. For anything else, email me.</p>`],
+  noc:['NOC',`<p>Real data, read when this panel opens: nothing is simulated. The time of the last measurement is shown.</p><div id="noc"><p class="meta">Reading the data…</p></div><p class="meta">Sources: the <a href="../status/">status page</a> (status.json, written by GitHub Actions) and the public GitHub Actions API.</p>`],
+  core:['Core-Edge',`<p class="meta">July – September 2026 · Core-Edge, Tunis</p><h3>DevSecOps Engineering Intern</h3><ul><li>Trivy and Gitleaks integrated into GitLab CI across 7 repositories</li><li>OWASP ZAP DAST scans on 4 services running on Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)</li><li>Audit of 12,000+ commits in a GitOps repository, with automated Python triage</li><li>fail2ban in pre-production, CI/CD dashboard with Prometheus and Grafana, handover documentation</li></ul><p class="meta">My role: security and monitoring of the pipelines. I did not administer the production cluster.</p>`],
+  skills:['What I can do',`<p><span class="pv pro">Professional</span> GitLab CI, Trivy, Gitleaks, OWASP ZAP, ArgoCD, Kustomize, Kubernetes (Scaleway Kapsule), Python, Prometheus, Grafana, fail2ban</p><p><span class="pv prj">Projects</span> Jenkins, GitHub Actions, Checkov, Cosign, SBOM (Syft), Terraform, Ansible, Docker, kubeadm, OpenStack (Heat), Azure, Loki, Zabbix, SonarQube, Spring Boot, Angular</p><p><span class="pv edu">Training</span> AWS, CCNA, CKA in preparation</p><h3>Certifications</h3><ul><li>AWS Academy Graduate, Cloud Operations · Amazon Web Services, October 2026, training badge</li><li>Multicloud Network Associate · Aviatrix, August 2025, valid until 2028</li><li>CCNA: Switching, Routing and Wireless Essentials · Cisco Networking Academy, July 2025, a module of the CCNA track</li></ul><p>In preparation: Certified Kubernetes Administrator (CKA), April 2027.</p><h3>Education and languages</h3><p>Engineering degree, Cloud Computing (ArcTIC track) · ESPRIT, Tunis, 2022 – 2027. Average of 15.34/20 in the first semester of the final year; 4th year passed with honours (14.10/20).</p><p>Final-year project: AI-assisted infrastructure monitoring, January to May 2027</p><p>Languages: Arabic (native), French (B2), English (B2), German (A2)</p>`],
+  contact:["Let's work together",`<p>I am looking for a Cloud, DevOps or DevSecOps role after my final-year project, in 2027. The easiest way is to email me.</p><p><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a></p><div class="row"><a class="btn main" href="../cv.html">View my CV</a><a class="btn" href="${LI}">LinkedIn</a><a class="btn" href="${GH}">GitHub</a></div><p class="meta" style="margin-top:12px">Grand Tunis, Tunisia</p>`],
+  ask:['Ask Oussema',`<p>Recruiter? Rather than reading everything, just ask. An AI assistant answers from my CV only. Pick the shape of the answer:</p>`],
  },
- chat:{chips:['Does he have CI/CD security experience?','What is he preparing right now?','Is he available for a role in Germany?'],ph:'Your question',send:'Send',wait:'Looking through the CV…',note:`AI assistant, it can make mistakes: it answers from my CV only. Direct contact: ${EMAIL}`,
-  err:{rate_limited:'Too many questions in a row: try again in a minute.',unavailable:`The assistant is unavailable right now. Email me: ${EMAIL}`,def:`Something went wrong. Email me: ${EMAIL}`}}}
+ chat:{modes:{recruiter:'Recruiter',engineer:'Engineer',architecture:'Architecture'},
+  hint:{recruiter:'Short answers: what he did, and the result.',engineer:'The exact tools, and where each was used: professional, academic or personal.',architecture:'Components and flows, step by step.'},
+  chips:{recruiter:['What did he do at Core-Edge?','Is he available for a role in Germany?','Does he have the CKA?'],
+         engineer:['Which security tools has he used, and where?','What has he done with Kubernetes?','How are his images signed?'],
+         architecture:['How is EnergySense built and deployed?','Describe the TrustedWork hybrid cluster.','How does this assistant work?']},
+  ph:'Your question',send:'Send',wait:'Looking through the CV…',note:`AI assistant, it can make mistakes: it answers from my CV only. Direct contact: ${EMAIL}`,
+  err:{rate_limited:'Too many questions in a row: try again in a minute.',unavailable:`The assistant is unavailable right now. Email me: ${EMAIL}`,def:`Something went wrong. Email me: ${EMAIL}`}},
+ noc:{svc:'Monitored services',up:'up',down:'down',none:'no data',last:'Last check',runs:'Latest EnergySense workflows',fail:'Data unavailable right now.',
+  uptime:(p, n) => `${p}% of checks passed over the last ${n} measurements`,names:{site:'Portfolio',cv:'CV',ask:'Ask page',play:'This game',api:'Assistant API'},
+  concl:{success:'passed',failure:'failed',cancelled:'cancelled',skipped:'skipped',in_progress:'running',queued:'queued'}},
+ ago:(m) => m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`,
+ rec:{kick:'Recruiter mode · reading time: 60 seconds',lede:'Junior DevSecOps & Cloud Engineer. I build the path between code and production: pipelines that stop leaked secrets and critical CVEs before they ship, and sign what does.',
+  facts:[['7','GitLab repositories with security gates (Core-Edge)'],['12,000+','commits audited for secrets'],['Jul 2027','available · France or Germany']],
+  exp:'Professional experience',expHtml:'<p><b>DevSecOps Engineering Intern · Core-Edge, Tunis</b> · July – September 2026</p><ul><li>Trivy and Gitleaks in the GitLab CI of 7 repositories</li><li>OWASP ZAP DAST scans on 4 services on Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize)</li><li>Audit of 12,000+ commits of GitOps history, automated Python triage</li><li>CI/CD dashboard in Prometheus and Grafana; fail2ban in pre-production; handover documentation</li></ul><p style="color:var(--soft)">Before: software internships at ASE (2025) and easyTEK (2023); nearly 4 years of field troubleshooting.</p>',
+  prj:'Key projects',prjs:[['EnergySense','prj','Personal project','Real-time IoT monitoring delivered through GitOps (Jenkins, ArgoCD, Kubernetes). Gitleaks, Trivy, Checkov on every push; images signed with Cosign, with an SBOM.','energysense'],
+   ['TrustedWork Tunisia','aca','ESPRIT team project','Spring Boot microservices on a 3-node hybrid Kubernetes cluster, OpenStack + Azure (kubeadm, Heat, Ansible, GitHub Actions, SonarQube).','Trusted-Work-Tunisia'],
+   ['Tier III data center','aca','ESPRIT · team lead','Answer to a healthcare tender: 15 servers, 3 racks, 37 kW, target PUE 1.7, 99.98% availability, 5-year costs.',''],
+   ['CKA labs','edu','In progress','Public preparation for the Kubernetes CKA exam, target April 2027. Not certified yet.','cka-labs']],
+  sk:'Skills',sks:[['pro','Professional practice','GitLab CI, Trivy, Gitleaks, OWASP ZAP, ArgoCD, Kustomize, Kubernetes (Scaleway Kapsule), Python, Prometheus, Grafana, fail2ban'],
+   ['prj','In my projects','Jenkins, GitHub Actions, Checkov, Cosign, SBOM (Syft), Terraform, Ansible, Docker, kubeadm, OpenStack (Heat), Azure, Loki, SonarQube, Spring Boot, Angular'],
+   ['edu','Training & certifications','AWS Academy Cloud Operations badge, Aviatrix Multicloud Network Associate certification, CCNA course, CKA in preparation']],
+  edu:'Education & languages',eduHtml:'<p>Engineering degree in Cloud Computing (ArcTIC), ESPRIT · 2022 – 2027 · 15.34/20 in the first semester of the final year</p><p>Final-year project: AI-assisted infrastructure monitoring, January – May 2027</p><p>Arabic (native) · French (B2) · English (B2) · German (A2)</p>',
+  goal:'What I am looking for',goalHtml:'<p>A junior DevSecOps, Cloud or Platform Engineer role from July 2027, in France or Germany.</p>',
+  contact:'Contact me',print:'Print',play:'Play anyway →'},
+ cli:{welcome:'DC-TUN-01 · terminal. Type <k>help</k> for the list of commands.',unknown:(c) => `command not found: ${c}. Type help.`,
+  help:[['help','this help'],['about','who I am'],['experience','professional experience'],['projects','projects, with their provenance'],['skills','skills, by level'],['architecture','EnergySense architecture'],['contact','reach me'],['status','real service status (status.json)'],['zones','the zones and their racks'],['goto <rack>','teleport in front of a rack (e.g. goto noc)'],['ask <question>','ask the assistant (engineer mode)'],['recruiter','the recruiter sheet'],['lang fr|en','switch language'],['clear','clear the screen'],['exit','back to the game']],
+  about:'Oussema Msehli · Junior DevSecOps & Cloud Engineer\nFinal year of a Cloud Computing engineering degree (ArcTIC) at ESPRIT, Tunis.\nI build the path between code and production: pipelines that stop leaked secrets and critical CVEs, and sign what ships.\nAvailable full-time from July 2027 · France or Germany.',
+  experience:'2026-07 → 2026-09  DevSecOps Engineering Intern · Core-Edge, Tunis          [pro]\n  · Trivy + Gitleaks in the GitLab CI of 7 repositories\n  · OWASP ZAP on 4 Kubernetes services (Scaleway Kapsule, ArgoCD, Kustomize)\n  · audit of 12,000+ commits of GitOps history, automated Python triage\n  · CI/CD dashboard in Prometheus + Grafana; fail2ban in pre-production\n2025-07 → 2025-08  Software Development Intern, R&D · ASE, Tunis: BadgeFlow  [pro]\n2023-07 → 2023-09  Software Development Intern · easyTEK, Ariana              [pro]\nBefore 2022: nearly 4 years of hands-on troubleshooting in the field',
+  architecture:'EnergySense · personal project · Minikube (local cluster), not in production\n\n  runtime     sensors → MQTT → Spring Boot (hexagonal) → PostgreSQL → Angular\n  delivery    Jenkins → Docker Hub → ArgoCD → Kubernetes\n  security    Gitleaks (full history) · Trivy (blocking) · Checkov (non-blocking)\n  release     GitHub Actions → GHCR · keyless Cosign signature · Syft SBOM\n  monitoring  Prometheus · Grafana · Loki\n\ncode: ',
+  contact:'email     oussema.msehli@esprit.tn\nlinkedin  linkedin.com/in/oussema-msehli\ngithub    github.com/Oussemamsehli\ncv        oussemamsehli.github.io/cv.html  ·  curl -L oussemamsehli.github.io/cv.txt',
+  going:(s) => `→ teleporting in front of "${s}"`,noTarget:'unknown rack. Type zones for the list.',asking:'→ question sent to the robot (engineer mode)',askUsage:'usage: ask <question>',statusFail:'data unavailable right now'}}
 };
 
 // ---------- State ----------
 const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pick = () => { const p = new URLSearchParams(location.search).get('lang'); if (p === 'fr' || p === 'en') return p;
   try { const s = localStorage.getItem('lang'); if (s === 'fr' || s === 'en') return s; } catch (e) {}
   return (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en'; };
 let L = pick();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(pointer: coarse)').matches;
 const cv = $('c'), ctx = cv.getContext('2d');
-const me = {x: SPAWN.x, y: SPAWN.y, dir: 'down', step: 0, moving: false};
+const me = {x: SPAWN.x, y: SPAWN.y, dir: 'up', step: 0, moving: false};
 const keys = new Set();
-let target = null, started = false, openId = null, insideId = null, cam = {x: 0, y: 0, w: W, h: H, s: 1}, lastT = 0, stuck = 0;
+let target = null, started = false, openId = null, insideId = null, cam = {x: 0, y: 0, w: W, h: H, s: 1, ox: 0}, lastT = 0, stuck = 0;
+let seen = new Set(); try { JSON.parse(localStorage.getItem('play-seen') || '[]').forEach(id => STATIONS.some(s => s.id === id) && seen.add(id)); } catch (e) {}
+let live = null; // last status.json, also drawn on the NOC wall
 
 // ---------- Collision grid ----------
 const solid = Array.from({length: ROWS}, (_, y) => Array.from({length: COLS}, (_, x) => x === 0 || y === 0 || x === COLS - 1 || y === ROWS - 1));
@@ -236,36 +429,68 @@ const hits = (px, py) => { // feet box 18 x 10 px
   for (let j = t; j <= b; j++) for (let i = l; i <= r; i++) if (!solid[j] || solid[j][i] !== false) return true;
   return false;
 };
-const inZone = (s, px, py) => { const [x, y, w, h] = s.zone; return px >= x * TILE && px < (x + w) * TILE && py >= y * TILE && py < (y + h) * TILE + 6; };
+const inArea = (s, px, py) => { const [x, y, w, h] = s.area; return px >= x * TILE && px < (x + w) * TILE && py >= y * TILE && py < (y + h) * TILE + 6; };
 
-// ---------- Panel ----------
-let chatEl = null; const hist = []; let busy = false;
+// ---------- Real data (status.json and GitHub Actions), cached for the session ----------
+const cached = async (key, url, ttl) => {
+  try { const c = JSON.parse(sessionStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < ttl) return c.v; } catch (e) {}
+  const r = await fetch(url, {cache: 'no-store'}); if (!r.ok) throw new Error(r.status);
+  const v = await r.json(); try { sessionStorage.setItem(key, JSON.stringify({t: Date.now(), v})); } catch (e) {} return v;
+};
+const loadStatus = () => cached('play-status', STATUS, 5 * 60000).then(s => (live = s));
+const agoOf = ts => T[L].ago(Math.max(0, Math.round((Date.now() - ts) / 60000)));
+async function renderNoc() {
+  const n = T[L].noc; let html = '';
+  try {
+    const s = await loadStatus(), last = s.checks[s.checks.length - 1], recent = s.checks.slice(-48);
+    let ok = 0, all = 0; recent.forEach(c => c[1].forEach(r => { all++; if (r[0] === 1) ok++; }));
+    html += `<h3>${esc(n.svc)}</h3><div class="nocl">${s.services.map((k, i) => { const r = last[1][i] || []; const st = r[0] === 1 ? 'up' : r[0] === 0 ? 'down' : 'skip';
+      return `<i class="${st}"></i><a href="../status/">${esc(n.names[k] || k)}</a><span>${esc(st === 'up' ? n.up : st === 'down' ? n.down : n.none)}</span><span>${r[1] ? r[1] + ' ms' : ''}</span>`; }).join('')}</div>
+      <div class="spark" aria-hidden="true">${recent.map(c => { const up = c[1].every(r => r[0] !== 0); return `<i class="${up ? '' : 'd'}" style="height:${up ? 100 : 40}%"></i>`; }).join('')}</div>
+      <p class="meta">${esc(n.uptime(all ? Math.round(ok / all * 1000) / 10 : 0, recent.length))} · ${esc(n.last)} : ${esc(agoOf(last[0]))}</p>`;
+  } catch (e) { html += `<h3>${esc(n.svc)}</h3><p class="meta">${esc(n.fail)}</p>`; }
+  try {
+    const g = await cached('play-runs', RUNS, 10 * 60000);
+    html += `<h3>${esc(n.runs)}</h3><div class="nocl">${g.workflow_runs.slice(0, 6).map(r => { const c = r.conclusion || r.status; const st = c === 'success' ? 'up' : c === 'failure' ? 'down' : 'skip';
+      return `<i class="${st}"></i><a href="${esc(r.html_url)}">${esc(r.name)}</a><span>${esc(n.concl[c] || c)}</span><span>${esc(agoOf(Date.parse(r.created_at)))}</span>`; }).join('')}</div>`;
+  } catch (e) { html += `<h3>${esc(n.runs)}</h3><p class="meta">${esc(n.fail)}</p>`; }
+  if (openId === 'noc' && $('noc')) $('noc').innerHTML = html;
+}
+
+// ---------- The robot: Ask Oussema with three reader modes ----------
+let chatEl = null, mode = 'recruiter'; const hist = []; let busy = false;
 function buildChat() {
   const box = document.createElement('div');
-  box.innerHTML = '<div class="log" aria-live="polite"></div><div class="chips"></div><form class="askf"><label class="sr" for="askq"></label><input id="askq" maxlength="500" autocomplete="off"><button class="btn main" type="submit"></button></form><p class="note"></p>';
+  box.innerHTML = '<div class="modes" role="group"></div><p class="mhint"></p><div class="log" aria-live="polite"></div><div class="chips"></div><form class="askf"><label class="sr" for="askq"></label><input id="askq" maxlength="500" autocomplete="off"><button class="btn main" type="submit"></button></form><p class="note"></p>';
   box.querySelector('form').addEventListener('submit', e => { e.preventDefault(); ask(box.querySelector('input').value); });
   return box;
 }
 function chatI18n() {
   if (!chatEl) return; const t = T[L].chat;
+  chatEl.querySelector('.modes').setAttribute('aria-label', 'Mode');
+  chatEl.querySelector('.modes').replaceChildren(...Object.keys(t.modes).map(m => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t.modes[m];
+    b.setAttribute('aria-pressed', m === mode); b.addEventListener('click', () => { mode = m; track('play/ask-mode/' + m); chatI18n(); }); return b; }));
+  chatEl.querySelector('.mhint').textContent = t.hint[mode];
   chatEl.querySelector('label').textContent = t.ph; chatEl.querySelector('input').placeholder = t.ph;
   chatEl.querySelector('form button').textContent = t.send; chatEl.querySelector('.note').textContent = t.note;
-  chatEl.querySelector('.chips').replaceChildren(...t.chips.map(q => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.addEventListener('click', () => ask(q)); return b; }));
+  chatEl.querySelector('.chips').replaceChildren(...t.chips[mode].map(q => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.addEventListener('click', () => ask(q)); return b; }));
 }
-function msg(cls, text) { const log = chatEl.querySelector('.log'); const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text; log.append(d); log.scrollTop = log.scrollHeight; return d; }
+function msg(cls, text, note) { const log = chatEl.querySelector('.log'); const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text;
+  if (note) { const s = document.createElement('small'); s.textContent = note; d.append(s); } log.append(d); log.scrollTop = log.scrollHeight; return d; }
 async function ask(q) {
-  q = q.trim().slice(0, 500); if (!q || busy) return;
+  q = String(q || '').trim().slice(0, 500); if (!q || busy) return;
   busy = true; track('play/ask-question'); const btn = chatEl.querySelector('form button'); btn.disabled = true; chatEl.querySelector('input').value = '';
   msg('user', q); const w = msg('bot wait', T[L].chat.wait);
-  const c = new AbortController(), tm = setTimeout(() => c.abort(), 25000);
+  const c = new AbortController(), tm = setTimeout(() => c.abort(), 30000);
   try {
-    const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: q, history: hist.slice(-6)}), signal: c.signal});
+    const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: q, history: hist.slice(-6), mode}), signal: c.signal});
     const d = await r.json().catch(() => ({}));
-    if (r.ok && typeof d.answer === 'string') { w.className = 'msg bot'; w.textContent = d.answer; hist.push({role: 'user', content: q}, {role: 'assistant', content: d.answer}); }
+    if (r.ok && typeof d.answer === 'string') { w.remove(); msg('bot', d.answer, T[L].chat.modes[mode]); hist.push({role: 'user', content: q}, {role: 'assistant', content: d.answer}); }
     else { w.className = 'msg bot err'; w.textContent = T[L].chat.err[d.error] || T[L].chat.err.def; }
   } catch (e) { w.className = 'msg bot err'; w.textContent = T[L].chat.err.unavailable; }
   finally { clearTimeout(tm); busy = false; btn.disabled = false; }
 }
+
 // ---------- "Break my pipeline" mini-game (simplified EnergySense pipeline) ----------
 const PIPE = {
   stages: {fr: ['Gitleaks · secrets', 'Build', 'Trivy · CVE', 'Checkov · IaC', 'Push', 'Cosign · signature', 'Déploiement'],
@@ -278,14 +503,14 @@ const PIPE = {
     {id: 'iac', trap: true, warn: 3, msg: 'infra: open SSH to debug faster', diff: '  ingress {\n    from_port   = 22\n+   cidr_blocks = ["0.0.0.0/0"]\n  }'},
   ],
   text: {
-    fr: {pick: 'Choisissez un commit :', run: 'Pipeline en cours…', again: 'Essayer un autre commit',
+    fr: {pick: 'Choisissez un commit :', run: 'Pipeline en cours…',
       score: (n, m) => `Commits piégés arrêtés ou signalés : ${n}/${m}`,
       real: `La vraie pipeline : <a href="https://github.com/Oussemamsehli/energysense/blob/main/.github/workflows/security.yml">security.yml</a> et <a href="https://github.com/Oussemamsehli/energysense/blob/main/.github/workflows/release.yml">release.yml</a> (EnergySense).`,
       res: {clean: '✅ Déployé. Rien à signaler : l\'image est construite, scannée, publiée, signée avec Cosign puis déployée.',
         secret: '⛔ Bloqué par Gitleaks : une clé AWS en clair dans le code. Le commit ne va pas plus loin, et la clé doit être révoquée. C\'est ce contrôle que j\'ai mis en place sur 7 dépôts chez Core-Edge.',
         cve: '⛔ Bloqué par Trivy : OpenSSL vulnérable (CVE HIGH avec un correctif disponible). L\'image n\'est jamais publiée, donc jamais signée. C\'est arrivé pour de vrai : Trivy a bloqué la première image signée d\'EnergySense.',
         iac: '⚠️ Déployé, mais signalé par Checkov : SSH ouvert à tout Internet. Dans EnergySense, Checkov ne bloque pas : l\'alerte part dans l\'onglet Security et rejoint le backlog de durcissement. Un choix assumé, et une question qu\'on me pose souvent en entretien.'}},
-    en: {pick: 'Pick a commit:', run: 'Pipeline running…', again: 'Try another commit',
+    en: {pick: 'Pick a commit:', run: 'Pipeline running…',
       score: (n, m) => `Booby-trapped commits stopped or flagged: ${n}/${m}`,
       real: `The real pipeline: <a href="https://github.com/Oussemamsehli/energysense/blob/main/.github/workflows/security.yml">security.yml</a> and <a href="https://github.com/Oussemamsehli/energysense/blob/main/.github/workflows/release.yml">release.yml</a> (EnergySense).`,
       res: {clean: '✅ Deployed. Nothing to report: the image is built, scanned, pushed, signed with Cosign and deployed.',
@@ -330,52 +555,174 @@ function buildPipe() {
   return box;
 }
 
+// ---------- Panel ----------
 function openPanel(id, focus, quiet) {
   if (!quiet) track('play/open/' + id);
-  const [title, html] = T[L].sec[id];
-  $('ptag').textContent = T[L].tags[id]; $('ptitle').textContent = title; $('pbody').innerHTML = html;
+  const t = T[L], [title, html] = t.sec[id];
+  $('ptag').textContent = t.tags[id]; $('ptitle').textContent = title; $('pbody').innerHTML = html;
+  $('pprov').innerHTML = (PROV[id] || []).map(k => `<span class="pv ${k}">${esc(t.prov[k])}</span>`).join('');
   if (id === 'ask') { if (!chatEl) chatEl = buildChat(); $('pbody').append(chatEl); chatI18n(); }
   if (id === 'pipeline' && !pipeRunning) $('pbody').append(buildPipe());
-  $('pclose').setAttribute('aria-label', T[L].close);
+  $('pclose').setAttribute('aria-label', t.close);
   $('panel').hidden = false; openId = id;
+  if (id === 'noc') renderNoc();
+  if (!quiet) { $('say').textContent = t.opened(title); sfx('open'); }
+  if (!seen.has(id)) { seen.add(id); try { localStorage.setItem('play-seen', JSON.stringify([...seen])); } catch (e) {} buildJump(); if (seen.size === STATIONS.length) finish(); }
   if (focus) $('ptitle').focus();
 }
 function closePanel() { $('panel').hidden = true; openId = null; if (document.activeElement && $('panel').contains(document.activeElement)) cv.focus(); }
 $('pclose').addEventListener('click', closePanel);
 
 // ---------- Text on the page ----------
+const ZORDER = ['core', 'pipeline', 'cloud', 'soc', 'lab', 'hall'];
+function buildJump() {
+  const t = T[L];
+  const rows = ZORDER.map(z => { const n = REGIONS.find(r => r.id === z).n;
+    const row = document.createElement('div'); row.className = 'jrow';
+    const lab = document.createElement('span'); lab.className = 'zl'; lab.textContent = (n ? '0' + n + ' · ' : '') + t.zfull[z];
+    row.append(lab, ...STATIONS.filter(s => s.z === z).map(s => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t.labels[s.id];
+      if (seen.has(s.id)) b.classList.add('seen'); b.addEventListener('click', () => teleport(s.id)); return b; }));
+    return row; });
+  const all = seen.size === STATIONS.length, p = document.createElement('p'); p.className = 'progress' + (all ? ' all' : ''); p.textContent = t.progress(seen.size, STATIONS.length) + (all ? ' · ' + t.all : '');
+  $('jump').replaceChildren(p, ...rows);
+}
 function apply() {
   const t = T[L]; document.documentElement.lang = L; document.title = t.title;
-  for (const k of ['kick', 'h1', 'sub', 'hint']) $(k).textContent = t[k];
-  $('classic').textContent = t.classic; $('ibadge').textContent = t.badge; $('itext').innerHTML = t.intro; $('start').textContent = t.start;
-  $('jump').replaceChildren(...STATIONS.slice().sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)).map(s => {
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = t.labels[s.id];
-    b.addEventListener('click', () => teleport(s.id)); return b; }));
+  for (const k of ['kick', 'h1', 'sub']) $(k).textContent = t[k];
+  $('hint').textContent = touch ? t.hintTouch : t.hint;
+  $('classic').textContent = t.classic; $('rec').textContent = t.recBtn; $('ibadge').textContent = t.badge;
+  $('ititle').textContent = t.ititle; $('iw1').textContent = t.w1; $('iw2').textContent = t.w2; $('itext').innerHTML = touch ? t.introTouch : t.intro;
+  $('paths').innerHTML = t.paths.map(p => `<button type="button" class="path${p.main ? ' main' : ''}" data-p="${p.id}"><span>${p.k}</span><b>${esc(p.t)}</b><small>${esc(p.s)}</small></button>`).join('');
+  $('paths').querySelectorAll('button').forEach(b => b.onclick = () => { track('play/path/' + b.dataset.p);
+    if (b.dataset.p === 'recruiter') openSheet(); else if (b.dataset.p === 'engineer') teleport('pipeline'); else begin(); });
+  buildJump();
   const lb = $('lang'); lb.textContent = L === 'fr' ? 'EN' : 'FR'; lb.setAttribute('lang', L === 'fr' ? 'en' : 'fr');
   lb.setAttribute('aria-label', L === 'fr' ? 'Switch to English' : 'Passer en français');
+  $('tclose').setAttribute('aria-label', t.close); $('snd').textContent = '♪ ' + t.sound; $('snd').setAttribute('aria-pressed', sound);
+  if (!$('done').hidden) renderDone();
   if (openId) openPanel(openId, false, true);
+  if (!$('sheet').hidden) renderSheet();
 }
-const ORDER = ['accueil', 'pipeline', 'core', 'parcours', 'energy', 'trusted', 'projets', 'skills', 'ask', 'contact'];
 $('lang').addEventListener('click', () => { L = L === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('lang', L); } catch (e) {} apply(); });
 
-function begin() { if (started) return; started = true; track('play/start'); $('intro').hidden = true; cv.focus({preventScroll: true}); }
-$('start').addEventListener('click', begin);
+function begin() { if (started) return; started = true; track('play/start'); if (sound) setHum(true); $('intro').hidden = true; cv.focus({preventScroll: true}); }
 function teleport(id) {
-  begin(); const s = STATIONS.find(v => v.id === id); const [x, y, w] = s.zone;
+  begin(); const s = STATIONS.find(v => v.id === id); const [x, y, w] = s.area;
   me.x = (x + w / 2) * TILE; me.y = y * TILE + 26; me.dir = 'up'; target = null; insideId = id; openPanel(id, true);
 }
+
+// ---------- End of the tour: every rack visited ----------
+function renderDone() {
+  const d = T[L].done;
+  $('done').innerHTML = `<button type="button" class="x" id="dclose" aria-label="${esc(T[L].close)}">×</button><p class="k">${esc(d.k)}</p><h2>${esc(d.t)}</h2><p>${esc(d.p)}</p>
+    <div class="cta"><a class="btn main" href="../cv.html">${esc(d.cv)}</a><a class="btn" href="mailto:${EMAIL}">${esc(d.mail)}</a><button type="button" class="btn" id="dsheet">${esc(d.sheet)}</button></div>`;
+  $('dclose').onclick = () => { $('done').hidden = true; cv.focus(); }; $('dsheet').onclick = () => { $('done').hidden = true; openSheet(); };
+}
+function finish() { track('play/complete'); sfx('done'); renderDone(); $('done').hidden = false; }
+
+// ---------- Sound: off by default, synthesised (no files), remembered ----------
+let sound = false, actx = null, hum = null; try { sound = localStorage.getItem('play-sound') === '1'; } catch (e) {}
+function audio() { if (!actx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; actx = new A(); } if (actx.state === 'suspended') actx.resume(); return actx; }
+function setHum(on) {
+  if (on && !hum) { const a = audio(); if (!a) return; // server-room hum: filtered noise, very quiet
+    const b = a.createBuffer(1, a.sampleRate * 2, a.sampleRate), d = b.getChannelData(0); let l = 0;
+    for (let i = 0; i < d.length; i++) { l = (l + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = l * 3.5; }
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); src.buffer = b; src.loop = true;
+    f.type = 'lowpass'; f.frequency.value = 420; g.gain.value = 0.05; src.connect(f).connect(g).connect(a.destination); src.start(); hum = src; }
+  else if (!on && hum) { hum.stop(); hum = null; }
+}
+function sfx(kind) {
+  if (!sound) return; const a = audio(); if (!a) return;
+  const notes = kind === 'done' ? [523, 659, 784, 1047] : [880, 1320];
+  notes.forEach((hz, i) => { const o = a.createOscillator(), g = a.createGain(), t0 = a.currentTime + i * 0.09;
+    o.type = 'square'; o.frequency.value = hz; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.035, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
+    o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + 0.14); });
+}
+$('snd').addEventListener('click', () => { sound = !sound; try { localStorage.setItem('play-sound', sound ? '1' : '0'); } catch (e) {} track('play/sound/' + (sound ? 'on' : 'off'));
+  setHum(sound && started); if (sound) sfx('open'); apply(); });
+
+// ---------- Recruiter mode: the profile on one page ----------
+let sheetFocus = null;
+function renderSheet() {
+  const r = T[L].rec, P = T[L].prov;
+  $('sheetin').innerHTML = `
+  <header><div><p class="timer">${esc(r.kick)}</p><h2 id="stitle" tabindex="-1">Oussema Msehli</h2><p>${esc(r.lede)}</p></div>
+    <button type="button" class="x" id="sclose" aria-label="${esc(T[L].close)}">×</button></header>
+  <div class="facts">${r.facts.map(f => `<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>
+  <div class="grid">
+    <section class="blk"><h3>${esc(r.exp)}</h3>${r.expHtml}</section>
+    <section class="blk"><h3>${esc(r.prj)}</h3>${r.prjs.map(p => `<div class="pcard"><h4>${esc(p[0])} <span class="pv ${p[1]}">${esc(p[2])}</span></h4><p>${esc(p[3])}${p[4] ? ` <a href="${GH + p[4]}">GitHub ↗</a>` : ''}</p></div>`).join('')}</section>
+    <section class="blk"><h3>${esc(r.sk)}</h3><div class="skl">${r.sks.map(s => `<div><span class="pv ${s[0]}">${esc(s[1])}</span>${esc(s[2])}</div>`).join('')}</div></section>
+    <section class="blk"><h3>${esc(r.edu)}</h3>${r.eduHtml}<h3 style="margin-top:18px">${esc(r.goal)}</h3>${r.goalHtml}</section>
+    <section class="blk" style="grid-column:1/-1"><h3>${esc(r.contact)}</h3><p><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a></p>
+      <div class="cta noprint"><a class="btn main" href="../cv.html">CV</a><a class="btn" href="${LI}">LinkedIn</a><a class="btn" href="${GH}">GitHub</a><button type="button" class="btn" id="sprint">${esc(r.print)}</button><button type="button" class="btn" id="splay">${esc(r.play)}</button></div></section>
+  </div>`;
+  $('sclose').onclick = closeSheet; $('sprint').onclick = () => print(); $('splay').onclick = () => { closeSheet(); begin(); };
+}
+function openSheet() { track('play/recruiter'); sheetFocus = document.activeElement; renderSheet(); $('sheet').hidden = false; $('sheet').scrollTop = 0; document.body.style.overflow = 'hidden'; $('stitle').focus(); }
+function closeSheet() { $('sheet').hidden = true; document.body.style.overflow = ''; if (sheetFocus && document.contains(sheetFocus)) sheetFocus.focus(); }
+$('rec').addEventListener('click', openSheet);
+
+// ---------- Terminal ----------
+const tHist = []; let tIdx = 0, termFocus = null;
+const out = (html, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.innerHTML = html; $('tout').appendChild(d); $('tout').scrollTop = $('tout').scrollHeight; };
+const CMDS = ['help','about','experience','projects','skills','architecture','contact','status','zones','goto','ask','recruiter','lang','clear','exit'];
+const findStation = a => { a = a.toLowerCase(); return STATIONS.find(s => s.id === a || T[L].labels[s.id].toLowerCase() === a || T.en.labels[s.id].toLowerCase() === a) || STATIONS.find(s => s.z === a); };
+async function run(line) {
+  const t = T[L], c = t.cli, r = t.rec;
+  out(`<span class="p">oussema@dc-tun-01:~$</span> ${esc(line)}`);
+  const [cmd, ...rest] = line.trim().split(/\s+/), arg = rest.join(' ');
+  if (!cmd) return; tHist.push(line); tIdx = tHist.length; track('play/cli/' + cmd.toLowerCase().slice(0, 16));
+  switch (cmd.toLowerCase()) {
+    case 'help': out(c.help.map(([k, v]) => `<span class="k">${esc(k.padEnd(16))}</span>${esc(v)}`).join('\n')); break;
+    case 'about': case 'whoami': out(esc(c.about)); break;
+    case 'experience': out(esc(c.experience)); break;
+    case 'projects': out(r.prjs.map(p => `<span class="k">${esc(p[0])}</span>  [${esc(p[2])}]\n  ${esc(p[3])}${p[4] ? `\n  <a href="${GH + p[4]}">${esc('github.com/Oussemamsehli/' + p[4])}</a>` : ''}`).join('\n\n')); break;
+    case 'skills': out(r.sks.map(s => `<span class="k">${esc(s[1])}</span>\n  ${esc(s[2])}`).join('\n\n')); break;
+    case 'architecture': out(esc(c.architecture) + `<a href="${GH}energysense">github.com/Oussemamsehli/energysense</a>`); break;
+    case 'contact': out(esc(c.contact).replace(EMAIL, `<a href="mailto:${EMAIL}">${EMAIL}</a>`)); break;
+    case 'zones': out(ZORDER.map(z => { const n = REGIONS.find(x => x.id === z).n; return `<span class="k">${n ? '0' + n + ' ' : ''}${esc(t.zfull[z])}</span>\n  ` + STATIONS.filter(s => s.z === z).map(s => `${s.id} (${esc(t.labels[s.id])})`).join(' · '); }).join('\n')); break;
+    case 'goto': case 'cd': { const s = arg && findStation(arg); if (!s) { out(esc(c.noTarget), 'e'); break; } out(esc(c.going(t.labels[s.id]))); closeTerm(); teleport(s.id); break; }
+    case 'status': try {
+        const s = await loadStatus(), last = s.checks[s.checks.length - 1], n = t.noc;
+        out(s.services.map((k, i) => { const x = last[1][i] || []; return `${x[0] === 1 ? '●' : x[0] === 0 ? '✕' : '○'} ${esc((n.names[k] || k).padEnd(22))}${esc((x[0] === 1 ? n.up : x[0] === 0 ? n.down : n.none).padEnd(12))}${x[1] ? x[1] + ' ms' : ''}`; }).join('\n') + `\n${esc(n.last)} : ${esc(agoOf(last[0]))}`);
+      } catch (e) { out(esc(c.statusFail), 'e'); } break;
+    case 'ask': if (!arg) { out(esc(c.askUsage), 'e'); break; } out(esc(c.asking)); closeTerm(); mode = 'engineer'; teleport('ask'); ask(arg); break;
+    case 'recruiter': closeTerm(); openSheet(); break;
+    case 'lang': if (arg === 'fr' || arg === 'en') { L = arg; try { localStorage.setItem('lang', L); } catch (e) {} apply(); } else out('lang fr|en', 'e'); break;
+    case 'clear': $('tout').innerHTML = ''; break;
+    case 'exit': case 'quit': closeTerm(); break;
+    case 'sudo': out('Permission denied: least privilege applies here too.', 'e'); break;
+    default: out(esc(c.unknown(cmd)), 'e');
+  }
+}
+$('tform').addEventListener('submit', e => { e.preventDefault(); const v = $('tin').value; $('tin').value = ''; run(v); });
+$('tin').addEventListener('keydown', e => {
+  if (e.key === 'ArrowUp' && tIdx > 0) { $('tin').value = tHist[--tIdx]; e.preventDefault(); }
+  else if (e.key === 'ArrowDown') { tIdx = Math.min(tHist.length, tIdx + 1); $('tin').value = tHist[tIdx] || ''; e.preventDefault(); }
+  else if (e.key === 'Tab' && $('tin').value && !e.shiftKey) { const v = $('tin').value.trim().toLowerCase(), m = CMDS.filter(x => x.startsWith(v)); if (m.length === 1) $('tin').value = m[0] + ' '; else if (m.length > 1) out(m.join('  ')); e.preventDefault(); }
+});
+function openTerm() { track('play/terminal'); termFocus = document.activeElement; keys.clear(); $('termw').hidden = false; document.body.style.overflow = 'hidden';
+  if (!$('tout').children.length) out(T[L].cli.welcome.replace('<k>', '<span class="k">').replace('</k>', '</span>')); $('tin').focus(); }
+function closeTerm() { $('termw').hidden = true; document.body.style.overflow = ''; if (termFocus && document.contains(termFocus)) termFocus.focus(); }
+$('termb').addEventListener('click', openTerm); $('tclose').addEventListener('click', closeTerm);
 
 // ---------- Input ----------
 const MOVE = {ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right'};
 const typing = () => { const a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'); };
+const trap = (box, e) => { const f = [...box.querySelectorAll('a[href],button,input')].filter(x => !x.disabled && x.offsetParent); if (!f.length) return; const a = f[0], z = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === a) { z.focus(); e.preventDefault(); } else if (!e.shiftKey && document.activeElement === z) { a.focus(); e.preventDefault(); } };
 addEventListener('keydown', e => {
+  if (!$('termw').hidden) { if (e.key === 'Escape') closeTerm(); else if (e.key === 'Tab' && document.activeElement !== $('tin')) trap($('termw'), e); return; }
+  if (!$('sheet').hidden) { if (e.key === 'Escape') closeSheet(); else if (e.key === 'Tab') trap($('sheet'), e); return; }
   if (e.key === 'Escape') { if (openId) { closePanel(); e.preventDefault(); } return; }
   if (typing() || e.altKey || e.ctrlKey || e.metaKey) return;
   const onGame = document.activeElement === cv || document.activeElement === document.body;
+  if (e.code === 'KeyT' && onGame) { openTerm(); e.preventDefault(); return; }
   if (MOVE[e.code]) { if (!onGame && e.code.startsWith('Key')) return; begin(); keys.add(MOVE[e.code]); target = null; if (onGame) e.preventDefault(); }
   else if (onGame && (e.code === 'Enter' || e.code === 'Space' || e.code === 'KeyE')) {
     if (!started) { begin(); e.preventDefault(); return; }
-    const s = STATIONS.find(v => inZone(v, me.x, me.y)); if (s) { openPanel(s.id, true); e.preventDefault(); }
+    const s = STATIONS.find(v => inArea(v, me.x, me.y)); if (s) { openPanel(s.id, true); e.preventDefault(); }
   }
 });
 addEventListener('keyup', e => { if (MOVE[e.code]) keys.delete(MOVE[e.code]); });
@@ -383,15 +730,17 @@ addEventListener('blur', () => keys.clear());
 cv.tabIndex = 0;
 cv.addEventListener('pointerdown', e => {
   begin(); const r = cv.getBoundingClientRect();
-  target = {x: cam.x + (e.clientX - r.left) / cam.s, y: cam.y + (e.clientY - r.top) / cam.s + 8}; stuck = 0;
+  target = {x: cam.x + (e.clientX - r.left) / cam.s - cam.ox, y: cam.y + (e.clientY - r.top) / cam.s + 8}; stuck = 0;
 });
 
 // ---------- Layout ----------
+// Fit the whole room on screen when it can be read (laptops), otherwise follow the avatar.
 function resize() {
   const cssW = cv.parentElement.clientWidth, dpr = Math.min(devicePixelRatio || 1, 2);
-  const s = Math.max(0.78, Math.min(cssW / W, 1.4));
-  const viewW = Math.min(W, cssW / s), viewH = Math.min(H, Math.max(300, innerHeight * 0.66) / s);
-  cam.s = s; cam.w = viewW; cam.h = viewH;
+  const availH = Math.max(300, innerHeight - 190);
+  const s = Math.max(0.78, Math.min(cssW / W, availH / H, 1.4));
+  const viewW = Math.min(W, cssW / s), viewH = Math.min(H, availH / s);
+  cam.s = s; cam.w = viewW; cam.h = viewH; cam.ox = Math.max(0, (cssW / s - W) / 2);
   cv.style.height = Math.round(viewH * s) + 'px';
   cv.width = Math.round(cssW * dpr); cv.height = Math.round(viewH * s * dpr);
   ctx.setTransform(s * dpr, 0, 0, s * dpr, 0, 0); ctx.imageSmoothingEnabled = false;
@@ -412,11 +761,12 @@ function update(dt) {
     me.step += dt * 9;
     if (target) { stuck = (Math.abs(me.x - ox) + Math.abs(me.y - oy) < 0.2) ? stuck + dt : 0; if (stuck > 0.25) target = null; }
   }
-  const s = STATIONS.find(v => inZone(v, me.x, me.y));
+  const s = STATIONS.find(v => inArea(v, me.x, me.y));
   if (s && s.id !== insideId) { insideId = s.id; if (started) openPanel(s.id, false); }
   else if (!s && insideId) { if (openId === insideId) closePanel(); insideId = null; }
-  cam.x = Math.max(0, Math.min(W - cam.w, me.x - cam.w / 2)); cam.y = Math.max(0, Math.min(H - cam.h, me.y - cam.h / 2));
+  follow();
 }
+const follow = () => { cam.x = Math.max(0, Math.min(W - cam.w, me.x - cam.w / 2)); cam.y = Math.max(0, Math.min(H - cam.h, me.y - cam.h / 2)); };
 
 // ---------- Drawing (original pixel art, drawn in code) ----------
 const C = {floor: '#0d1015', grid: '#1a2029', cold: '#0e1a26', coldDot: '#1b3446', hot: '#231a0b', hotDot: '#3d2c10', wall: '#07090c', wallTop: '#242c37',
@@ -431,12 +781,20 @@ function floor(t) {
     R(px, py, TILE, 1, C.grid); R(px, py, 1, TILE, C.grid);
     if (cold || hot) for (let j = 6; j < TILE; j += 8) for (let i = 6; i < TILE; i += 8) R(px + i, py + j, 2, 2, cold ? C.coldDot : C.hotDot);
   }
-  // wall sign
+  // zones: a tint, a dashed border and a floor marking, like taped areas in a real hall
+  ctx.font = '500 10px "Geist Mono", monospace'; ctx.textAlign = 'left';
+  for (const z of REGIONS) {
+    if (!z.n) continue; const [x, y, w, h] = z.r.map(v => v * TILE);
+    R(x, y, w, h, z.c); ctx.strokeStyle = 'rgba(90,117,144,.35)'; ctx.lineWidth = 1; ctx.setLineDash([3, 4]); ctx.strokeRect(x + 2.5, y + 2.5, w - 5, h - 5); ctx.setLineDash([]);
+    const text = `0${z.n} ${T[L].zones[z.id].toUpperCase()}`, ty = z.r[1] < 6 ? y + h - 9 : y + 17;
+    ctx.fillStyle = 'rgba(7,9,12,.75)'; ctx.fillRect(x + 6, ty - 10, ctx.measureText(text).width + 10, 14);
+    ctx.fillStyle = '#7f9ab5'; ctx.fillText(text, x + 11, ty);
+  }
   ctx.fillStyle = '#5a7590'; ctx.font = '500 11px "Geist Mono", monospace'; ctx.textAlign = 'left'; ctx.fillText('DC-TUN-01', 2 * TILE, 20);
 }
-function zoneGlow(s, t) {
-  const [x, y, w, h] = s.zone, a = reduce ? 0.35 : 0.25 + 0.15 * Math.sin(t / 400 + x);
-  ctx.strokeStyle = `rgba(90,162,240,${a + (insideId === s.id ? 0.4 : 0)})`; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+function areaGlow(s, t) {
+  const [x, y, w, h] = s.area, a = reduce ? 0.35 : 0.25 + 0.15 * Math.sin(t / 400 + x);
+  ctx.strokeStyle = seen.has(s.id) && insideId !== s.id ? `rgba(86,211,154,${a})` : `rgba(90,162,240,${a + (insideId === s.id ? 0.4 : 0)})`; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
   ctx.strokeRect(x * TILE + 3, y * TILE + 3, w * TILE - 6, h * TILE - 6); ctx.setLineDash([]);
 }
 function led(x, y, i, t) { const on = reduce ? (i % 3 !== 0) : ((Math.floor(t / 300) + i * 7) % 5 !== 0); R(x, y, 3, 3, on ? C.led[i % 3] : '#0b141f'); }
@@ -476,13 +834,48 @@ function desk(s, t) {
   R(x + 72, y + 8, 12, 12, '#e6eef7'); R(x + 72, y + 8, 12, 3, '#e08a55'); // envelope
   if (!reduce && Math.floor(t / 600) % 2) R(x + 54, y + 10, 4, 2, '#56d39a');
 }
+function term(s, t) {
+  const [x, y] = s.box.map(v => v * TILE);
+  R(x + 28, y + 22, 8, 12, '#2c4058'); R(x + 18, y + 32, 28, 4, '#2c4058');           // stand
+  R(x + 4, y - 14, 56, 38, '#2c4058'); R(x + 7, y - 11, 50, 32, '#0c1622');            // screen
+  const cols = ['#56d39a', '#56d39a', '#ef6b5b', '#56d39a', '#e0b155'];
+  const step = reduce ? 5 : Math.floor(t / 450) % 6;
+  for (let k = 0; k < 5; k++) R(x + 10 + k * 10, y - 4, 7, 7, k < step ? cols[k] : '#1d2b3b'); // stages lighting up
+  R(x + 10, y + 8, 30, 2, '#5aa2f0'); R(x + 10, y + 13, 20, 2, '#a9bccf');            // log lines
+}
+// NOC video wall: one tile per monitored service, coloured from the real status.json once loaded.
+function noc(s, t) {
+  const [x, y, w] = s.box.map(v => v * TILE);
+  R(x + 2, y - 22, w - 4, 50, '#1d2b3b'); R(x + 5, y - 19, w - 10, 44, '#081018');
+  const last = live && live.checks.length ? live.checks[live.checks.length - 1][1] : null, n = live ? live.services.length : 5, cw = (w - 22) / n;
+  for (let i = 0; i < n; i++) {
+    const r = last && last[i], col = !r ? '#2c4058' : r[0] === 1 ? '#56d39a' : r[0] === 0 ? '#ef6b5b' : '#e0b155';
+    R(x + 9 + i * (cw + 1), y - 15, cw - 2, 14, '#0f1c2a'); R(x + 11 + i * (cw + 1), y - 12, 6, 6, col);
+    R(x + 19 + i * (cw + 1), y - 11, Math.max(4, cw - 14), 2, '#2c4058');
+  }
+  // a sparkline of the last checks
+  const hist = live ? live.checks.slice(-24) : [];
+  hist.forEach((c, i) => { const up = c[1].every(r => r[0] !== 0); R(x + 9 + i * ((w - 18) / 24), y + 16 - (up ? 12 : 5), 3, up ? 12 : 5, up ? '#2f7d5a' : '#ef6b5b'); });
+  if (!live) R(x + 9, y + 10, (w - 18) * (reduce ? 0.5 : (t / 1500) % 1), 2, '#5aa2f0');
+  R(x + w / 2 - 4, y + 28, 8, 4, '#2c4058');
+}
+// SOC station (Core-Edge): a desk with two monitors and a shield.
+function soc(s, t) {
+  const [x, y, w] = s.box.map(v => v * TILE);
+  R(x + 4, y + 10, w - 8, 18, '#1d2b3b'); R(x + 4, y + 10, w - 8, 3, '#3a5472');
+  R(x + 8, y - 16, 34, 24, '#2c4058'); R(x + 10, y - 14, 30, 20, '#0c1622');
+  for (let k = 0; k < 4; k++) R(x + 13, y - 11 + k * 4, 10 + ((k * 7) % 13), 2, k === 1 ? '#e0b155' : '#56d39a'); // scan log
+  R(x + 48, y - 16, 34, 24, '#2c4058'); R(x + 50, y - 14, 30, 20, '#0c1622');
+  R(x + 59, y - 12, 12, 10, '#5aa2f0'); R(x + 61, y - 2, 8, 3, '#5aa2f0'); R(x + 63, y + 1, 4, 2, '#5aa2f0'); // shield
+  if (!reduce && Math.floor(t / 700) % 2) R(x + 63, y - 9, 4, 4, '#e6eef7');
+}
 function label(s) {
   const text = T[L].labels[s.id]; const [x, y, w] = s.box; const cx = (x + w / 2) * TILE;
-  const ty = s.kind === 'rack' ? y * TILE - 20 : s.kind === 'robot' ? y * TILE - 12 : y * TILE - 14;
+  const ty = s.kind === 'rack' ? y * TILE - 20 : s.kind === 'robot' ? y * TILE - 12 : s.kind === 'noc' || s.kind === 'soc' ? y * TILE - 28 : y * TILE - 14;
   ctx.font = '500 11.5px "Geist Mono", monospace'; ctx.textAlign = 'center';
-  const tw = ctx.measureText(text).width + 14;
+  const done = seen.has(s.id) && insideId !== s.id, tw = ctx.measureText(text + (done ? ' ✓' : '')).width + 14;
   ctx.fillStyle = insideId === s.id ? '#3D7BFF' : 'rgba(7,9,12,.88)'; roundRect(cx - tw / 2, ty - 13, tw, 18, 2); ctx.fill();
-  ctx.fillStyle = insideId === s.id ? '#ffffff' : C.label; ctx.fillText(text, cx, ty);
+  ctx.fillStyle = insideId === s.id ? '#ffffff' : C.label; ctx.fillText(text + (done ? ' ✓' : ''), cx, ty);
 }
 function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 function hero() {
@@ -501,42 +894,50 @@ function hero() {
   else if (me.dir === 'right') { R(x - 8, y - 36, 5, 7, '#1b1410'); R(x + 3, y - 31, 2, 2, '#0c1622'); }
   else { R(x - 8, y - 36, 2, 5, '#1b1410'); R(x + 6, y - 36, 2, 5, '#1b1410'); R(x - 4, y - 31, 2, 2, '#0c1622'); R(x + 2, y - 31, 2, 2, '#0c1622'); }
 }
-function term(s, t) {
-  const [x, y] = s.box.map(v => v * TILE);
-  R(x + 28, y + 22, 8, 12, '#2c4058'); R(x + 18, y + 32, 28, 4, '#2c4058');           // stand
-  R(x + 4, y - 14, 56, 38, '#2c4058'); R(x + 7, y - 11, 50, 32, '#0c1622');            // screen
-  const cols = ['#56d39a', '#56d39a', '#ef6b5b', '#56d39a', '#e0b155'];
-  const step = reduce ? 5 : Math.floor(t / 450) % 6;
-  for (let k = 0; k < 5; k++) R(x + 10 + k * 10, y - 4, 7, 7, k < step ? cols[k] : '#1d2b3b'); // stages lighting up
-  R(x + 10, y + 8, 30, 2, '#5aa2f0'); R(x + 10, y + 13, 20, 2, '#a9bccf');            // log lines
-}
-const DRAW = {rack, gate, robot, cabinet, desk, term};
+const DRAW = {rack, gate, robot, cabinet, desk, term, noc, soc};
 function render(t) {
-  ctx.save(); ctx.translate(-cam.x, -cam.y);
+  ctx.fillStyle = '#08111b'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.save(); ctx.translate(cam.ox - cam.x, -cam.y);
   floor(t);
-  for (const s of STATIONS) zoneGlow(s, t);
+  for (const s of STATIONS) areaGlow(s, t);
   const items = STATIONS.map(s => ({y: (s.box[1] + s.box[3]) * TILE, draw: () => DRAW[s.kind](s, t)}));
   items.push({y: me.y, draw: hero}); items.sort((a, b) => a.y - b.y); items.forEach(i => i.draw());
   for (const s of STATIONS) label(s);
-  const here = STATIONS.find(v => inZone(v, me.x, me.y));
+  const here = STATIONS.find(v => inArea(v, me.x, me.y));
   if (started && here && openId !== here.id) {
     const text = T[L].enter; ctx.font = '500 11.5px "Geist Mono", monospace'; ctx.textAlign = 'center';
     const tw = ctx.measureText(text).width + 14; ctx.fillStyle = '#3D7BFF'; roundRect(me.x - tw / 2, me.y - 64, tw, 18, 2); ctx.fill();
     ctx.fillStyle = '#ffffff'; ctx.fillText(text, me.x, me.y - 51);
   }
   ctx.restore();
+  if (cam.w < W - 1 || cam.h < H - 1) minimap();
+}
+// Overview in the corner when the room does not fit on screen (phones): zones, racks (green once
+// visited), the avatar and the visible part of the room.
+function minimap() {
+  const k = 110 / W, mw = W * k, mh = H * k, mx = cam.w - mw - 8, my = 8;
+  R(mx - 3, my - 3, mw + 6, mh + 6, 'rgba(6,11,22,.85)');
+  for (const z of REGIONS) { const [x, y, w, h] = z.r; ctx.strokeStyle = '#2a3850'; ctx.lineWidth = 1; ctx.strokeRect(mx + x * TILE * k + .5, my + y * TILE * k + .5, w * TILE * k - 1, h * TILE * k - 1); }
+  for (const s of STATIONS) { const [x, y, w, h] = s.box; R(mx + x * TILE * k, my + y * TILE * k, w * TILE * k, h * TILE * k, seen.has(s.id) ? '#56d39a' : '#3a5472'); }
+  ctx.strokeStyle = 'rgba(230,238,247,.6)'; ctx.strokeRect(mx + cam.x * k + .5, my + cam.y * k + .5, cam.w * k - 1, cam.h * k - 1);
+  R(mx + me.x * k - 2, my + me.y * k - 3, 4, 4, '#5aa2f0');
 }
 function frame(t) {
   const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t;
-  if (started) update(dt); else { cam.x = Math.max(0, Math.min(W - cam.w, me.x - cam.w / 2)); cam.y = Math.max(0, Math.min(H - cam.h, me.y - cam.h / 2)); }
+  if (started) update(dt); else follow();
   render(t); requestAnimationFrame(frame);
 }
-document.addEventListener('visibilitychange', () => { lastT = 0; keys.clear(); });
+document.addEventListener('visibilitychange', () => { lastT = 0; keys.clear(); if (actx) document.hidden ? actx.suspend() : sound && actx.resume(); });
 
 apply(); resize();
-if (new URLSearchParams(location.search).has('cover')) $('intro').hidden = true; // used to render og/play.png
+const Q = new URLSearchParams(location.search);
+if (Q.has('cover')) $('intro').hidden = true; // hides the welcome card, for screenshots of the room
 render(0); // draw at once, so the room shows before the fonts finish loading
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(frame));
+if (!Q.has('cover')) loadStatus().catch(() => {}); // lights the NOC wall with real data
+// Deep links: /play/#recruiter, /play/#terminal, /play/#noc (any rack id)
+const h = location.hash.slice(1);
+if (h === 'recruiter') openSheet(); else if (h === 'terminal') openTerm(); else if (STATIONS.some(s => s.id === h)) teleport(h);
 })();
 </script>
 </body>

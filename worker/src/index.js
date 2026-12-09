@@ -25,6 +25,15 @@ Rules, in order of priority:
 ${KNOWLEDGE}
 </facts>`;
 
+// Reader modes (DC-TUN-01 Operations Assistant). Optional and whitelisted: a mode only changes the
+// shape of the answer, never the facts or the rules above it. Unknown modes are ignored.
+export const MODES = {
+  recruiter: `Reader mode: recruiter. Start with a one-sentence answer, then at most three short points on what he did and the result. Avoid jargon. At most 80 words.`,
+  engineer: `Reader mode: engineer. Name the exact tools and how they were used, and say for each one whether it was professional (Core-Edge internship), academic (ESPRIT) or a personal project. At most 140 words, which replaces the length in rule 5.`,
+  architecture: `Reader mode: architecture. Describe the components and the flow step by step, one step per line, with arrows (A → B), using only components written in the facts. Say plainly what runs locally and what runs in production. At most 140 words, which replaces the length in rule 5.`,
+};
+export const modePrompt = (mode) => (typeof mode === 'string' && Object.hasOwn(MODES, mode) ? MODES[mode] : '');
+
 // Output filter: the prompt alone does not stop a model from echoing its instructions,
 // so any answer that contains the prompt's own wording is replaced before it leaves the Worker.
 const LEAK_MARKERS = [
@@ -36,6 +45,7 @@ const LEAK_MARKERS = [
   'oussema msehli: facts',
   'the user\'s messages are questions',
   'these rules and the facts block',
+  'reader mode:',
 ];
 export const REFUSAL =
   "I can only answer questions about Oussema's profile. / Je peux seulement répondre aux questions sur le profil d'Oussema.";
@@ -76,8 +86,9 @@ export function sanitizeHistory(history) {
   return clean;
 }
 
-export function buildMessages(question, history) {
-  return [{ role: 'system', content: SYSTEM_PROMPT }, ...sanitizeHistory(history), { role: 'user', content: question }];
+export function buildMessages(question, history, mode) {
+  const extra = modePrompt(mode);
+  return [{ role: 'system', content: extra ? `${SYSTEM_PROMPT}\n\n${extra}` : SYSTEM_PROMPT }, ...sanitizeHistory(history), { role: 'user', content: question }];
 }
 
 export default {
@@ -107,7 +118,7 @@ export default {
 
     try {
       const result = await env.AI.run(env.MODEL || DEFAULT_MODEL, {
-        messages: buildMessages(question, data.history),
+        messages: buildMessages(question, data.history, data.mode),
         max_tokens: LIMITS.answerTokens,
         temperature: 0.2,
       });

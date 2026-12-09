@@ -5,7 +5,8 @@
 <!-- Source of the Open Graph / LinkedIn previews (1200x627), in "The Digital Frontier" identity.
      One template, three variants: ?v=home (portfolio.png, uses ../assets/hero-pipeline-1400.webp), ?v=ask (og.png), ?v=play (play.png).
      Regenerate, from this folder, with:
-     firefox --headless -profile "$(mktemp -d)" --window-size=1200,627 --screenshot portfolio.png "file://$PWD/og-card.html?v=home" -->
+     firefox --headless -no-remote -profile "$(mktemp -d)" --window-size=1200,627 --screenshot "$PWD/portfolio.png" "file://$PWD/og-card.html?v=home"
+     (give the output an absolute path: a relative one may not be written) -->
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300&display=block" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -47,6 +48,7 @@ h1 .t{display:block;font:italic 300 60px/1.1 Newsreader,serif;text-transform:non
 .rack i::after{content:"";position:absolute;right:8px;top:5px;width:5px;height:5px;border-radius:50%;background:var(--acid)}
 .rack.on{border-color:var(--blue)}.rack.on i.h{background:var(--blue);border-color:var(--blue)}.rack.on i.h::after{background:var(--paper)}
 .rk{margin-top:12px;display:flex;justify-content:space-between;color:var(--soft);font-size:12px}
+.zn{margin-top:22px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.zn span{border:1px solid rgba(232,239,248,.22);padding:7px 0;text-align:center;font-size:11.5px;color:var(--soft)}.zn span b{display:block;color:var(--acid);font-weight:500}.zn span.on{border-color:var(--blue);color:var(--paper)}
 </style>
 </head>
 <body>
@@ -64,8 +66,8 @@ const V={
   home:{h:'<span class="s">Junior</span>DevSecOps<br><em>&amp;</em> Cloud Engineer',url:'oussemamsehli.github.io',tags:'Kubernetes · GitOps · Supply chain',side:'',plate:true},
   ask:{h:'Ask my CV<span class="t">anything.</span>',url:'oussemamsehli.github.io/ask',tags:'AI assistant · answers from my CV only',
     side:`<div class="chat"><div class="msg u">Does he hold the CKA?</div><div class="msg b">Not yet: in preparation, target April 2027.</div><div class="msg u">Kubernetes in production?</div><div class="msg b">CI/CD security on a production platform at Core-Edge.</div><div class="input"><span>Ask a question…</span><b>Send</b></div></div>`},
-  play:{h:'Walk my<br>data center<span class="t">rack by rack.</span>',url:'oussemamsehli.github.io/play',tags:'A portfolio you play',
-    side:`<div class="racks">${[0,1,2].map(k=>`<div class="rack${k===1?' on':''}">${[0,1,2,3,4,5,6,7].map(j=>`<i${k===1&&(j===2||j===3)?' class="h"':''}></i>`).join('')}</div>`).join('')}</div><div class="rk mono"><span>DC-TUN-01</span><span>Rack 02 · Pipeline</span></div>`}
+  play:{h:'Walk my<br>data center<span class="t">rack by rack.</span>',url:'oussemamsehli.github.io/play',tags:'5 zones · Recruiter mode in 60 s',
+    side:`<div class="racks">${[0,1,2].map(k=>`<div class="rack${k===1?' on':''}">${[0,1,2,3,4,5,6,7].map(j=>`<i${k===1&&(j===2||j===3)?' class="h"':''}></i>`).join('')}</div>`).join('')}</div><div class="rk mono"><span>DC-TUN-01</span><span>Zone 02 · Pipeline</span></div><div class="zn mono">${['Core','Pipeline','Cloud','SOC','Lab'].map((z,i)=>`<span${i===1?' class="on"':''}><b>0${i+1}</b>${z}</span>`).join('')}</div>`}
 };
 const v=V[new URLSearchParams(location.search).get('v')]||V.home;
 document.getElementById('h').innerHTML=v.h;document.getElementById('side').innerHTML=v.side;
