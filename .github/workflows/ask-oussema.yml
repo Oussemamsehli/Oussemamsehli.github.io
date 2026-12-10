@@ -1,4 +1,4 @@
-name: Ask Oussema
+name: Oussema AI (Worker)
 
 on:
   push:
@@ -48,5 +48,15 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         working-directory: worker
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "No Cloudflare token configured: skipping deploy."; exit 0; fi
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            # A green run must not read as "deployed": say it loudly in the annotations and the run summary.
+            echo "::warning title=Worker NOT deployed::No CLOUDFLARE_API_TOKEN secret, so this run did not deploy the Worker. Deploy by hand (npm run deploy in worker/) or add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets."
+            {
+              echo "### ⚠️ Worker not deployed"
+              echo "The tests and the secret scan passed, but no \`CLOUDFLARE_API_TOKEN\` secret is set, so the live Worker is unchanged."
+              echo "Deploy by hand with \`npm run deploy\` in \`worker/\`, or add the \`CLOUDFLARE_API_TOKEN\` and \`CLOUDFLARE_ACCOUNT_ID\` secrets."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           npx --yes wrangler@4 deploy
+          echo "### ✅ Worker deployed from \`$GITHUB_SHA\`" >> "$GITHUB_STEP_SUMMARY"

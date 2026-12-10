@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Oussema AI · Assistant carrière Cloud &amp; DevSecOps</title>
 <meta name="description" content="Oussema AI : un assistant qui répond aux questions des recruteurs à partir du CV d'Oussema Msehli, étudiant ingénieur Cloud &amp; DevSecOps.">
-<meta property="og:title" content="Ask Oussema: an AI assistant that answers from my CV">
+<meta property="og:title" content="Oussema AI: a career assistant that answers from my CV">
 <meta property="og:description" content="Recruiters: rather than reading everything, ask. DevSecOps experience, Kubernetes, certifications, availability.">
 <meta property="og:url" content="https://oussemamsehli.github.io/ask/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://oussemamsehli.github.io/og/og.png?v=5">
+<meta property="og:image" content="https://oussemamsehli.github.io/og/og.png?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Ask Oussema: ask my CV anything">
+<meta property="og:image:alt" content="Oussema AI: ask my CV anything">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#060B16">
 <link rel="canonical" href="https://oussemamsehli.github.io/ask/">
@@ -177,6 +177,19 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .oa-tag::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--ok)}
 .oa-row.bot .oa-bubble.saved{border-style:dashed;border-color:var(--line-2)}
 .oa-savedq{font-weight:650;margin-bottom:6px}
+/* Sources under an answer (names come from the Worker's fixed list, checked again here) */
+.oa-srcs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:500 11.5px/1.3 var(--mono);letter-spacing:.04em;color:var(--dim)}
+.oa-srcs b{font-weight:500;text-transform:uppercase;letter-spacing:.1em;margin-right:2px}
+.oa-srcs a,.oa-srcs span{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line-2);color:var(--soft);text-decoration:none}
+.oa-srcs a svg{width:11px;height:11px}
+.oa-srcs a:hover{color:var(--ink);border-color:color-mix(in srgb,var(--hot) 60%,var(--line-2))}
+/* Answer format (reader modes) */
+.oa-modes{display:flex;align-items:center;gap:4px;margin-bottom:8px;overflow-x:auto;scrollbar-width:none}
+.oa-modes::-webkit-scrollbar{display:none}
+.oa-modes>span{flex:none;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-right:4px}
+.oa-modes button{flex:none;min-height:30px;padding:0 11px;border-radius:999px;border:1px solid transparent;background:none;color:var(--soft);font:500 12.5px var(--mono);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.oa-modes button:hover{color:var(--ink);background:var(--panel-2)}
+.oa-modes button[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--hot) 16%,var(--panel-2));border-color:color-mix(in srgb,var(--hot) 50%,var(--line-2))}
 .oa-savedlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 
 /* Composer */
@@ -226,6 +239,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   .oa-row{gap:9px}
   .oa-row.bot>.oa-av{display:none}
   .oa-hero{display:none}
+  .oa-modes>span{display:none}
+  .oa-modes button{padding:0 9px}
   .oa-row.user .oa-bubble{max-width:90%}
   .oa-head{padding:10px 10px 10px 12px}
   .oa-title span{display:none}
@@ -275,6 +290,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     </div>
     <form class="oa-composer" id="form" novalidate>
       <div class="oa-prefill" id="prefill" role="status" hidden><p id="prefillt"></p><button type="button" id="prefillx"></button></div>
+      <div class="oa-modes" id="modes" role="group" aria-labelledby="modesl"><span id="modesl">Format</span></div>
       <div class="oa-box">
         <label class="sr" for="q" id="lbl">Votre question</label>
         <textarea id="q" rows="1" maxlength="500" autocomplete="off" enterkeyhint="send"></textarea>
@@ -350,6 +366,8 @@ const T = {
     },
     retry: 'Réessayer', savedTag: 'Réponse enregistrée · rédigée à partir du CV', savedPick: 'Réponses enregistrées, sans IA :',
     savedNote: "Réponse préparée à l'avance, identique pour tous les visiteurs.",
+    basedOn: 'Basé sur', modeLabel: 'Format',
+    modes: [['', 'Standard', 'Réponse courte et directe'], ['recruiter', 'Recruteur', 'Une phrase, puis 3 points, sans jargon'], ['engineer', 'Ingénieur', 'Les outils exacts, et où il les a utilisés'], ['architecture', 'Architecture', 'Les composants et le flux, étape par étape']],
     st: {ok: 'En ligne', okT: m => `API vérifiée ${m} par la page de statut`, live: 'En ligne', liveT: 'Dernière réponse reçue à l’instant', warn: 'IA en pause', warnT: 'Réponses enregistrées disponibles', bad: 'Hors ligne', badT: 'Le service ne répond pas'},
     ago: m => m < 1 ? "à l'instant" : m < 60 ? `il y a ${m} min` : `il y a ${Math.round(m / 60)} h`,
     prefill: "Question reçue par un lien : relisez-la, puis envoyez-la si elle vous convient.", prefillX: 'Effacer la question',
@@ -398,6 +416,8 @@ const T = {
     },
     retry: 'Try again', savedTag: 'Saved answer · written from the CV', savedPick: 'Saved answers, no AI needed:',
     savedNote: 'Prepared in advance, the same for every visitor.',
+    basedOn: 'Based on', modeLabel: 'Format',
+    modes: [['', 'Standard', 'A short, direct answer'], ['recruiter', 'Recruiter', 'One sentence, then 3 points, no jargon'], ['engineer', 'Engineer', 'The exact tools, and where he used them'], ['architecture', 'Architecture', 'The components and the flow, step by step']],
     st: {ok: 'Online', okT: m => `API checked ${m} by the status page`, live: 'Online', liveT: 'Last answer received just now', warn: 'AI paused', warnT: 'Saved answers available', bad: 'Offline', badT: 'The service is not responding'},
     ago: m => m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`,
     prefill: 'Question received through a link: read it, then send it if it suits you.', prefillX: 'Clear the question',
@@ -619,6 +639,41 @@ function mailBtn(q) {
 }
 // The answer sends the reader to Oussema: the CV does not hold it, or he prefers to answer himself.
 const GAP_RE = /(pas dans son cv|ne figure(nt)? pas|n'est pas (indique|mentionne|precise|dans)|ne sont pas (indiques|mentionnes|dans)|not in (his|the) cv|isn't in his cv|not mentioned|not (stated|specified)|nicht in seinem lebenslauf|nicht angegeben|prefere en (parler|discuter)|prefers to discuss)/;
+// Sources: only names the page knows. Where proof exists online, the name links to it.
+const SRC = {
+  'Core-Edge': ['Core-Edge', '../cv.html'], 'ASE': ['ASE', '../cv.html'], 'easyTEK': ['easyTEK', '../cv.html'],
+  'Earlier work': [['Expérience antérieure', 'Earlier work'], '../cv.html'], 'ESPRIT': ['ESPRIT', '../cv.html'],
+  'EnergySense': ['EnergySense', 'https://github.com/Oussemamsehli/energysense'],
+  'TrustedWork': ['TrustedWork', 'https://github.com/Oussemamsehli/Trusted-Work-Tunisia'],
+  'Tier III': ['Tier III', '../cv.html'],
+  'Oussema AI': ['Oussema AI', 'https://github.com/Oussemamsehli/Oussemamsehli.github.io/tree/main/worker'],
+  'Data center game': [['Jeu data center', 'Data center game'], '../play/'], 'Status page': [['Page de statut', 'Status page'], '../status/'],
+  'Skills': [['Compétences', 'Skills'], '../cv.html'], 'Certifications': ['Certifications', '../cv.html'],
+  'Languages': [['Langues', 'Languages'], '../cv.html'], 'Availability': [['Disponibilité', 'Availability'], '../cv.html'],
+  'Contact': ['Contact', null],
+};
+function sourcesRow(list) {
+  const known = (list || []).filter(x => typeof x === 'string' && Object.hasOwn(SRC, x)).slice(0, 4);
+  if (!known.length) return null;
+  const row = el('div', 'oa-srcs'); row.append(el('b', null, T[L].basedOn));
+  for (const k of known) {
+    const [label, href] = SRC[k]; const text = Array.isArray(label) ? label[L === 'fr' ? 0 : 1] : label;
+    if (href) { const a = el('a', null, text); a.href = href; if (/^https/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } a.insertAdjacentHTML('beforeend', ICON.arrow); a.addEventListener('click', () => track('ask/source')); row.append(a); }
+    else row.append(el('span', null, text));
+  }
+  return row;
+}
+// Answer format: the Worker's reader modes. "Standard" sends no mode.
+let mode = '';
+function fillModes() {
+  const box = $('modes'); box.querySelectorAll('button').forEach(b => b.remove());
+  $('modesl').textContent = T[L].modeLabel;
+  for (const [id, label, hint] of T[L].modes) {
+    const b = el('button', null, label); b.type = 'button'; b.title = hint; b.setAttribute('aria-pressed', String(id === mode));
+    b.addEventListener('click', () => { mode = id; track('ask/mode-' + (id || 'standard')); fillModes(); });
+    box.append(b);
+  }
+}
 function followUps(q, answer) {
   // Topics of the question come first, then topics the answer brings up.
   const out = [];
@@ -674,11 +729,11 @@ async function ask(raw, retryRow) {
   const tl = el('span', 'sr', T[L].typing); t.append(dots, tl); b.append(t); body.append(b); place(row, 'force'); say(T[L].typing);
   const slow = setTimeout(() => { const s = el('span', null, T[L].typingLong); t.append(s); }, 6000);
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 25000);
-  let kind = null, answer = '';
+  let kind = null, answer = '', sources = [];
   try {
-    const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question, history: hist.slice(-6)}), signal: ctl.signal});
+    const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question, history: hist.slice(-6), ...(mode ? {mode} : {})}), signal: ctl.signal});
     const d = await r.json().catch(() => ({}));
-    if (r.ok && typeof d.answer === 'string' && d.answer.trim()) answer = d.answer.trim();
+    if (r.ok && typeof d.answer === 'string' && d.answer.trim()) { answer = d.answer.trim(); sources = Array.isArray(d.sources) ? d.sources : []; }
     else kind = d.error === 'rate_limited' || r.status === 429 ? 'rate_limited' : (d.error === 'unavailable' || r.status === 503 || r.status === 502) ? 'unavailable' : d.error === 'question_too_long' ? 'question_too_long' : 'def';
   } catch (e) { kind = e && e.name === 'AbortError' ? 'timeout' : 'network'; }
   clearTimeout(tm); clearTimeout(slow);
@@ -686,6 +741,7 @@ async function ask(raw, retryRow) {
   if (answer) {
     hist.push({role: 'user', content: question}, {role: 'assistant', content: answer}); live = 'ok'; showStatus();
     const {row: ar, body: ab} = botRow(); const bub = el('div', 'oa-bubble'); bub.append(render(answer)); ab.append(bub);
+    const src = sourcesRow(sources); if (src) ab.append(src);
     const acts = el('div', 'oa-acts'); acts.append(copyBtn(answer), shareBtn(question));
     if (GAP_RE.test(norm(answer))) acts.append(mailBtn(question));
     ab.append(acts);
@@ -736,7 +792,7 @@ function apply() {
   q.placeholder = matchMedia('(max-width:480px)').matches ? t.phShort : t.ph; $('lbl').textContent = t.lbl; send.setAttribute('aria-label', t.send); send.title = t.send;
   $('reset').setAttribute('aria-label', t.reset); $('reset').title = t.reset;
   $('jump').replaceChildren(t.jump + ' '); $('jump').insertAdjacentHTML('beforeend', ICON.down);
-  $('keys').textContent = t.keys;
+  $('keys').textContent = t.keys; fillModes();
   const disc = $('disc'); const cv = el('a', null, t.disc[1]); cv.href = '../cv.html'; disc.replaceChildren(t.disc[0], cv, t.disc[2]);
   $('prefillt').textContent = t.prefill; $('prefillx').setAttribute('aria-label', t.prefillX); $('prefillx').textContent = '×';
   if (welcome) {

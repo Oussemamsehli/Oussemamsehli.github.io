@@ -144,8 +144,8 @@ const renderLine=()=>{const y0=2018,y1=2027.6,x=y=>((y-y0)/(y1-y0)*1000);
 
 // ── Live systems (real data from the status page) ──────────────────────────
 const SYS={site:['Portfolio','Ce site : univers, pipeline, études de cas.','This site: universe, pipeline, case studies.','./'],cv:['CV','Version imprimable, et en texte pour le terminal.','Printable version, and plain text for the terminal.','cv.html'],
-  ask:['Ask Oussema','Un assistant IA qui répond à partir de mon CV uniquement.','An AI assistant that answers from my CV only.','ask/'],play:[T('Data center','Data center'),'Mon parcours en petit jeu, avec un pipeline à casser.','My background as a small game, with a pipeline to break.','play/'],
-  api:['Ask API','Cloudflare Workers AI : limitation par IP, filtre anti-fuite, tests en CI.','Cloudflare Workers AI: per-IP rate limit, leak filter, tests in CI.','ask/']};
+  ask:['Oussema AI','Un assistant IA qui répond à partir de mon CV uniquement.','An AI assistant that answers from my CV only.','ask/'],play:[T('Data center','Data center'),'Mon parcours en petit jeu, avec un pipeline à casser.','My background as a small game, with a pipeline to break.','play/'],
+  api:['Oussema AI API','Cloudflare Workers AI : limitation par IP, filtre anti-fuite, tests en CI.','Cloudflare Workers AI: per-IP rate limit, leak filter, tests in CI.','ask/']};
 let liveData=null;
 // Window label: "30 d" only once 30 days of data exist; before that, say since when.
 const win=d=>{const f=d&&d.checks&&d.checks.length?d.checks[0][0]:Date.now();if(Date.now()-f>=29*864e5)return T('30 j','30 d');
@@ -170,7 +170,7 @@ const renderLive=()=>{
 fetch('https://raw.githubusercontent.com/Oussemamsehli/Oussemamsehli.github.io/status-data/status.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'})
   .then(r=>r.ok?r.json():null).then(d=>{liveData=d;renderLive();}).catch(()=>{});
 
-// ── Ask Oussema ─────────────────────────────────────────────────────────────
+// ── Oussema AI ─────────────────────────────────────────────────────────────
 const ASK_API='https://ask-oussema.oussema.workers.dev';
 const AT={fr:{chips:["A-t-il de l'expérience en sécurité CI/CD ?","Est-il disponible pour un poste en France ?","Qu'a-t-il fait avec Kubernetes ?"],ph:'Ex. : A-t-il déjà utilisé ArgoCD ?',lbl:'Votre question',send:'Envoyer →',note:"Assistant IA, il peut se tromper : il répond uniquement à partir de mon CV. Contact direct : oussema.msehli@esprit.tn",wait:'Je cherche dans le CV…',err:{rate_limited:'Trop de questions à la suite : réessayez dans une minute.',unavailable:"L'assistant est indisponible pour le moment. Écrivez-moi : oussema.msehli@esprit.tn",def:'Une erreur est survenue. Écrivez-moi : oussema.msehli@esprit.tn'}},
 en:{chips:['Does he have CI/CD security experience?','Is he available for a role in Germany?','What has he done with Kubernetes?'],ph:'E.g. Has he used ArgoCD?',lbl:'Your question',send:'Send →',note:'AI assistant, it can make mistakes: it answers from my CV only. Direct contact: oussema.msehli@esprit.tn',wait:'Looking through the CV…',err:{rate_limited:'Too many questions in a row: try again in a minute.',unavailable:'The assistant is unavailable right now. Email me: oussema.msehli@esprit.tn',def:'Something went wrong. Email me: oussema.msehli@esprit.tn'}}};

@@ -64,7 +64,7 @@ h1 .t{display:block;font:italic 300 60px/1.1 Newsreader,serif;text-transform:non
 const stack=()=>`<div class="stack">${[1,2,3,4].map((n,r)=>`<div>${Array.from({length:n},(_,i)=>`<i class="${r===3&&i===3?'a':r===2?'b':''}"></i>`).join('')}</div>`).join('')}</div>`;
 const V={
   home:{h:'<span class="s">Junior</span>DevSecOps<br><em>&amp;</em> Cloud Engineer',url:'oussemamsehli.github.io',tags:'Kubernetes · GitOps · Supply chain',side:'',plate:true},
-  ask:{h:'Ask my CV<span class="t">anything.</span>',url:'oussemamsehli.github.io/ask',tags:'AI assistant · answers from my CV only',
+  ask:{h:'Ask my CV<span class="t">anything.</span>',url:'oussemamsehli.github.io/ask',tags:'Oussema AI · career assistant · answers from my CV only',
     side:`<div class="chat"><div class="msg u">Does he hold the CKA?</div><div class="msg b">Not yet: in preparation, target April 2027.</div><div class="msg u">Kubernetes in production?</div><div class="msg b">CI/CD security on a production platform at Core-Edge.</div><div class="input"><span>Ask a question…</span><b>Send</b></div></div>`},
   play:{h:'Walk my<br>data center<span class="t">rack by rack.</span>',url:'oussemamsehli.github.io/play',tags:'5 zones · Recruiter mode in 60 s',
     side:`<div class="racks">${[0,1,2].map(k=>`<div class="rack${k===1?' on':''}">${[0,1,2,3,4,5,6,7].map(j=>`<i${k===1&&(j===2||j===3)?' class="h"':''}></i>`).join('')}</div>`).join('')}</div><div class="rk mono"><span>DC-TUN-01</span><span>Zone 02 · Pipeline</span></div><div class="zn mono">${['Core','Pipeline','Cloud','SOC','Lab'].map((z,i)=>`<span${i===1?' class="on"':''}><b>0${i+1}</b>${z}</span>`).join('')}</div>`}

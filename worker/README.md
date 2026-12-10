@@ -1,11 +1,11 @@
-# Ask Oussema
+# Oussema AI (formerly "Ask Oussema")
 
 A small AI assistant on my portfolio that answers recruiters' questions **from my CV only**.
 It runs as a Cloudflare Worker using Workers AI (Llama 3.3 70B), with no external API key.
 
 ```
-Browser (oussemamsehli.github.io)  ──POST {question, history}──▶  Cloudflare Worker  ──▶  Workers AI
-                                     ◀──────── {answer} ─────────
+Browser (oussemamsehli.github.io)  ──POST {question, history, mode?}──▶  Cloudflare Worker  ──▶  Workers AI
+                                     ◀────── {answer, sources} ──────
 ```
 
 ## Design choices
@@ -14,6 +14,11 @@ Browser (oussemamsehli.github.io)  ──POST {question, history}──▶  Clou
   The model is told to answer only from those facts, in the third person, in the question's language,
   and to say "not in the CV" otherwise. Facts that are easy to overstate are written as explicit NOT lines
   (for example the CKA is in preparation, not held).
+- **Answer language:** the Worker guesses the question's language (English, French or German) from common
+  words and states it to the model, because rule 5 alone let an English question get a French answer.
+- **Sources:** the model ends with a `Sources:` line; the Worker removes it and keeps only names from a fixed
+  list (`SOURCES`), so the page never shows a source the model made up.
+- **Reader modes:** optional `mode` (`recruiter`, `engineer`, `architecture`) only changes the shape of the answer.
 - **Untrusted client input:** the conversation history sent by the browser is filtered: only `user` and
   `assistant` turns, capped at 6 turns and 1,200 characters each. A client cannot inject a system message.
 - **Abuse controls:** a per-IP rate limit (4 questions a minute, Workers rate limiting binding), a 500-character
@@ -42,4 +47,5 @@ real model before sharing the link, and again after any change to the facts, pro
    in `index.html`. The chat section stays hidden while `ASK_API` is empty.
 3. Optional CI/CD: add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository secrets.
    The workflow `.github/workflows/ask-oussema.yml` then scans the history with Gitleaks, runs the
-   tests, and deploys on `main`.
+   tests, and deploys on `main`. Without the token the deploy step is skipped and the run shows a
+   "Worker NOT deployed" warning and summary, so a green run never reads as a deployment.
