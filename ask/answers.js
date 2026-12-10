@@ -40,6 +40,15 @@ window.SAVED_ANSWERS = [
     },
   },
   {
+    id: 'energysense',
+    kw: ['energysense', 'energy sense'],
+    q: { fr: 'Pouvez-vous expliquer son projet EnergySense ?', en: 'Can you explain his EnergySense project?' },
+    a: {
+      fr: "EnergySense est son projet personnel : la supervision énergétique en temps réel de capteurs IoT de climatisation.\n- Application : Spring Boot (architecture hexagonale, Java 21), PostgreSQL, MQTT, Angular 18.\n- Livraison : Jenkins, Docker Hub, puis ArgoCD vers Kubernetes, sur Minikube (un cluster local, pas en production).\n- Sécurité du pipeline : Gitleaks sur tout l'historique Git, Trivy qui bloque les failles HIGH et CRITICAL corrigeables, Checkov sur Terraform et les manifests Kubernetes.\n- Images publiées signées avec Cosign (sans clé stockée), avec un SBOM signé, et exécutées sans droits root.\n- Supervision : Prometheus, Grafana, Loki.\nCode : github.com/Oussemamsehli/energysense",
+      en: "EnergySense is his personal project: real-time energy monitoring of IoT air-conditioning sensors.\n- Application: Spring Boot (hexagonal architecture, Java 21), PostgreSQL, MQTT, Angular 18.\n- Delivery: Jenkins, Docker Hub, then ArgoCD to Kubernetes, on Minikube (a local cluster, not in production).\n- Pipeline security: Gitleaks on the full Git history, Trivy blocking fixable HIGH and CRITICAL vulnerabilities, Checkov on Terraform and the Kubernetes manifests.\n- Published images signed with Cosign (no stored key), with a signed SBOM, and run as a non-root user.\n- Monitoring: Prometheus, Grafana, Loki.\nCode: github.com/Oussemamsehli/energysense",
+    },
+  },
+  {
     id: 'coreedge',
     kw: ['core-edge', 'core edge', 'coreedge', 'ci/cd', 'cicd', 'pipeline', 'devsecops', 'securite', 'security', 'trivy', 'gitleaks', 'zap', 'owasp', 'stage', 'internship', 'experience pro', 'professional experience'],
     q: { fr: "Qu'a-t-il fait chez Core-Edge ?", en: 'What did he do at Core-Edge?' },

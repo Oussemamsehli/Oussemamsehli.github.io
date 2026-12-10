@@ -394,6 +394,7 @@ const T = {
     savedNote: "Réponse préparée à l'avance, identique pour tous les visiteurs.",
     basedOn: 'Basé sur', modeLabel: 'Format',
     modes: [['', 'Standard', 'Réponse courte et directe', 'Standard'], ['recruiter', 'Recruteur', 'Une phrase, puis 3 points, sans jargon', 'Recruteur'], ['engineer', 'Ingénieur', 'Les outils exacts, et où il les a utilisés', 'Ingénieur'], ['architecture', 'Architecture', 'Les composants et le flux, étape par étape', 'Archi.']],
+    prepTag: 'Réponse préparée · à partir du CV', more: "Plus de détails avec l'IA", moreQ: 'Pouvez-vous donner plus de détails ?',
     copyAll: 'Copier la conversation', copiedAll: 'Conversation copiée', convTitle: 'Conversation avec Oussema AI', convQ: 'Question', convA: 'Réponse', convSrc: 'Sources',
     code: 'Code', page: 'Présentation', open: 'Ouvrir',
     sumBtn: 'Synthèse candidat', sumNote: 'Un résumé du profil, prêt à transmettre. Sans IA, rédigé à partir du CV.', sumTag: 'Synthèse candidat · rédigée à partir du CV', sumQ: 'Synthèse du profil',
@@ -447,6 +448,7 @@ const T = {
     savedNote: 'Prepared in advance, the same for every visitor.',
     basedOn: 'Based on', modeLabel: 'Format',
     modes: [['', 'Standard', 'A short, direct answer', 'Standard'], ['recruiter', 'Recruiter', 'One sentence, then 3 points, no jargon', 'Recruiter'], ['engineer', 'Engineer', 'The exact tools, and where he used them', 'Engineer'], ['architecture', 'Architecture', 'The components and the flow, step by step', 'Archi.']],
+    prepTag: 'Prepared answer · from the CV', more: 'More details from the AI', moreQ: 'Can you give more details?',
     copyAll: 'Copy the conversation', copiedAll: 'Conversation copied', convTitle: 'Conversation with Oussema AI', convQ: 'Question', convA: 'Answer', convSrc: 'Sources',
     code: 'Code', page: 'Overview', open: 'Open',
     sumBtn: 'Candidate summary', sumNote: 'A profile summary, ready to forward. No AI: written from the CV.', sumTag: 'Candidate summary · written from the CV', sumQ: 'Profile summary',
@@ -615,12 +617,35 @@ function fillSum() {
   const b = icon('copy', el('button', 'oa-mini cta')); b.type = 'button'; b.append(el('span', null, T[L].sumBtn)); b.addEventListener('click', showSummary);
   welcome.sum.replaceChildren(b, el('span', 'oa-note', T[L].sumNote));
 }
+// The four welcome cards are the most clicked questions: in Standard format they get an answer
+// written in advance from the CV (answers.js), with no AI call, so they never use the daily quota.
+// Other formats, and "More details", still ask the AI.
+const CARD_PREP = [['coreedge', ['Core-Edge']], ['tools', ['Skills']], ['energysense', ['EnergySense']], ['mobility', ['Availability']]];
+function showPrepared(question, [id, sources]) {
+  const a = (window.SAVED_ANSWERS || []).find(x => x.id === id); if (!a) return ask(question);
+  clearFollow(); place(userRow(question), 'force'); asked.add(norm(question));
+  const text = a.a[L];
+  hist.push({role: 'user', content: question}, {role: 'assistant', content: text});
+  conv.push({q: question, a: text, src: sources});
+  const {row, body} = botRow();
+  const b = el('div', 'oa-bubble'); b.append(el('span', 'oa-tag', T[L].prepTag)); b.append(render(text)); body.append(b);
+  const src = sourcesRow(sources); if (src) body.append(src);
+  const acts = el('div', 'oa-acts');
+  const more = icon('mark', el('button', 'oa-mini cta')); more.type = 'button'; more.append(el('span', null, T[L].more));
+  more.addEventListener('click', () => { track('ask/more'); more.disabled = true; ask(T[L].moreQ); });
+  acts.append(more, copyBtn(text), shareBtn(question));
+  if (GAP_RE.test(norm(text))) acts.append(mailBtn(question));
+  body.append(acts);
+  const fu = followUps(question, text);
+  if (fu.length) { const f = el('div', 'oa-follow'); for (const x of fu) { const c = el('button', 'oa-chip', x); c.type = 'button'; c.addEventListener('click', () => { track('ask/followup'); ask(x); }); f.append(c); } body.append(f); }
+  place(row, 'start'); say(T[L].got + plain(text)); markUsed();
+}
 function fillCards() {
   welcome.cards.replaceChildren(...T[L].cards.map(([k, q], i) => {
     const c = el('button', 'oa-card'); c.type = 'button';
     const kk = el('span', 'k'); kk.append(el('i', null, String(i + 1).padStart(2, '0')), k);
     c.append(kk, el('span', 'q', q)); icon('arrow', c);
-    c.addEventListener('click', () => { track('ask/card'); ask(q); });
+    c.addEventListener('click', () => { track('ask/card'); if (!mode && CARD_PREP[i] && !busy) showPrepared(q, CARD_PREP[i]); else ask(q); });
     return c;
   }));
 }
@@ -828,7 +853,7 @@ async function ask(raw, retryRow) {
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 25000);
   let kind = null, answer = '', sources = [];
   try {
-    const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question, history: hist.slice(-6), ...(mode ? {mode} : {})}), signal: ctl.signal});
+    const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question, history: hist.slice(-4), ...(mode ? {mode} : {})}), signal: ctl.signal});
     const d = await r.json().catch(() => ({}));
     if (r.ok && typeof d.answer === 'string' && d.answer.trim()) { answer = d.answer.trim(); sources = Array.isArray(d.sources) ? d.sources : []; }
     else kind = d.error === 'rate_limited' || r.status === 429 ? 'rate_limited' : (d.error === 'unavailable' || r.status === 503 || r.status === 502) ? 'unavailable' : d.error === 'question_too_long' ? 'question_too_long' : 'def';
