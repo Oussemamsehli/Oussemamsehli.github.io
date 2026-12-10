@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import worker, { sanitizeHistory, buildMessages, allowedOrigin, filterAnswer, SYSTEM_PROMPT, LIMITS, REFUSAL, MODES, detectLang, langPrompt, splitSources, SOURCES } from '../src/index.js';
+import worker, { groundSources, sanitizeHistory, buildMessages, allowedOrigin, filterAnswer, SYSTEM_PROMPT, LIMITS, REFUSAL, MODES, detectLang, langPrompt, splitSources, SOURCES } from '../src/index.js';
 
 const ORIGIN = 'https://oussemamsehli.github.io';
 
@@ -180,7 +180,7 @@ test('the Sources line is removed and only known sources are kept', () => {
 test('the Worker returns the answer without its Sources line, and the sources apart', async () => {
   const env = makeEnv({ aiResult: { response: 'He integrated Trivy at Core-Edge.\nSources: Core-Edge, Skills, Mars' } });
   const res = await worker.fetch(req({ question: 'What did he do at Core-Edge?' }), env);
-  assert.deepEqual(await res.json(), { answer: 'He integrated Trivy at Core-Edge.', sources: ['Core-Edge', 'Skills'] });
+  assert.deepEqual(await res.json(), { answer: 'He integrated Trivy at Core-Edge.', sources: ['Core-Edge'] });
   const only = makeEnv({ aiResult: { response: 'Sources: Core-Edge' } });
   assert.equal((await worker.fetch(req({ question: 'Hi' }), only)).status, 502);
 });
@@ -188,6 +188,10 @@ test('the Worker returns the answer without its Sources line, and the sources ap
 test('the prompt only invites an email when the CV lacks the answer, and names Oussema AI', () => {
   assert.match(SYSTEM_PROMPT, /When the facts do answer the question, do not add his email/);
   assert.match(SYSTEM_PROMPT, /You are "Oussema AI"/);
+  assert.match(SYSTEM_PROMPT, /A refusal never mentions his email/);
+  assert.match(SYSTEM_PROMPT, /one to three parts of the facts that the answer actually relies on/);
+  assert.match(MODES.architecture, /every step with an arrow/);
+  assert.match(MODES.architecture, /never borrow a tool from another project/);
   for (const src of SOURCES) assert.ok(SYSTEM_PROMPT.includes(src), `source not offered to the model: ${src}`);
 });
 
@@ -199,4 +203,15 @@ test('every eval question is detected in the language its row expects', () => {
     const q = c[2].replace(/^\[\w+\]\s*/, '');
     assert.equal(detectLang(q), c[4], `#${c[1]} ${q}`);
   }
+});
+
+test('only sources the question or answer really mentions are kept', () => {
+  // Eval #31: an EnergySense answer listed Skills, Certifications and Languages.
+  assert.deepEqual(groundSources(['EnergySense', 'Skills', 'Certifications', 'Languages'], 'How is EnergySense deployed? Jenkins → Docker Hub → ArgoCD → Minikube.'), ['EnergySense']);
+  assert.deepEqual(groundSources(['Certifications', 'Skills'], 'Does he have the CKA? Not yet, target April 2027.'), ['Certifications']);
+  assert.deepEqual(groundSources(['Skills', 'Languages'], 'Which tools? Trivy, Gitleaks, Checkov.'), ['Skills']);
+  assert.deepEqual(groundSources(['Contact'], 'You can email him at oussema.msehli@esprit.tn.'), ['Contact']);
+  assert.deepEqual(groundSources(['ESPRIT'], 'You can email him at oussema.msehli@esprit.tn.'), []);
+  assert.deepEqual(groundSources(['Core-Edge', 'TrustedWork', 'EnergySense', 'Certifications'], 'Core-Edge, TrustedWork kubeadm, EnergySense, CKA'), ['Core-Edge', 'TrustedWork', 'EnergySense']);
+  assert.deepEqual(groundSources(undefined, 'x'), []);
 });
