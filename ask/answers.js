@@ -112,3 +112,20 @@ window.SAVED_ANSWERS = [
     },
   },
 ];
+
+// "Candidate summary" button: a short profile to forward, written only from the CV facts
+// (worker/src/knowledge.js). No AI call; keep it in step with the CV.
+window.CANDIDATE_SUMMARY = {
+  fr: `**Oussema Msehli**, étudiant ingénieur Cloud en dernière année à l'ESPRIT (Tunis), diplôme attendu en 2027. Il vise un poste de Junior DevSecOps, Cloud ou Platform Engineer en France ou en Allemagne, à temps plein dès juillet 2027.
+- **Expérience :** stage DevSecOps de 3 mois chez Core-Edge (2026), sur une plateforme Kubernetes en production qu'il n'administrait pas : Trivy et Gitleaks dans GitLab CI sur 7 dépôts, scans OWASP ZAP sur 4 services, audit de plus de 12 000 commits, tableau de bord Prometheus et Grafana. Deux stages de développement (ASE, easyTEK) et, auparavant, près de 4 ans à temps plein de dépannage technique sur le terrain.
+- **Projets :** EnergySense (projet personnel, en local sur Minikube) avec un pipeline sécurisé : Gitleaks, Trivy, Checkov, images signées avec Cosign et SBOM. TrustedWork (projet d'équipe) : cluster Kubernetes kubeadm hybride OpenStack et Azure.
+- **Certifications :** CKA en préparation (objectif avril 2027), AWS Academy Cloud Operations (badge de formation), Aviatrix Multicloud Network Associate.
+- **Langues :** français et anglais B2, arabe natif, allemand A2.
+- **Contact :** oussema.msehli@esprit.tn · oussemamsehli.github.io`,
+  en: `**Oussema Msehli**, final-year Cloud Engineering student at ESPRIT (Tunis), graduating in 2027. He is looking for a Junior DevSecOps, Cloud or Platform Engineer role in France or Germany, full-time from July 2027.
+- **Experience:** 3-month DevSecOps internship at Core-Edge (2026), on a production Kubernetes platform he did not administer: Trivy and Gitleaks in GitLab CI across 7 repositories, OWASP ZAP scans on 4 services, an audit of 12,000+ commits, a Prometheus and Grafana dashboard. Two software development internships (ASE, easyTEK) and, before that, nearly 4 years of full-time technical troubleshooting in the field.
+- **Projects:** EnergySense (personal project, running locally on Minikube) with a secured pipeline: Gitleaks, Trivy, Checkov, images signed with Cosign and an SBOM. TrustedWork (team project): a hybrid kubeadm Kubernetes cluster across OpenStack and Azure.
+- **Certifications:** CKA in preparation (target April 2027), AWS Academy Cloud Operations (training badge), Aviatrix Multicloud Network Associate.
+- **Languages:** French and English B2, native Arabic, German A2.
+- **Contact:** oussema.msehli@esprit.tn · oussemamsehli.github.io`,
+};
