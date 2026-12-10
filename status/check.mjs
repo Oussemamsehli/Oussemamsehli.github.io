@@ -10,7 +10,7 @@ const SITE = 'https://oussemamsehli.github.io';
 export const SERVICES = [
   { id: 'site', url: `${SITE}/`, expect: 200, contains: 'Oussema Msehli' },
   { id: 'cv', url: `${SITE}/cv.html`, expect: 200, contains: 'OUSSEMA MSEHLI' },
-  { id: 'ask', url: `${SITE}/ask/`, expect: 200, contains: 'Ask Oussema' },
+  { id: 'ask', url: `${SITE}/ask/`, expect: 200, contains: 'Oussema AI' },
   { id: 'play', url: `${SITE}/play/`, expect: 200, contains: 'data center' },
   {
     id: 'api',
