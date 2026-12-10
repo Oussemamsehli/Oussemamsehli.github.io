@@ -206,9 +206,11 @@ export default {
       const sources = groundSources(split.sources, `${question}\n${answer}`);
       if (!answer) return json({ error: 'empty_answer' }, 502, cors);
       return json({ answer, sources }, 200, cors);
-    } catch {
+    } catch (err) {
       // Includes the free plan's daily allowance running out: Workers AI then fails with an error.
-      // No question content is logged.
+      // Only the error's name and message are logged (visible with `wrangler tail`), never the
+      // question, the history or the answer.
+      console.error('workers_ai_error', String(err?.name || 'Error'), String(err?.message || '').slice(0, 300));
       return json({ error: 'unavailable' }, 503, cors);
     }
   },
