@@ -1,0 +1,30 @@
+/* Shared by cv.html (English) and cv-fr.html (French). Printed, each CV must fit on ONE A4 page:
+   sizes are the same on screen and on paper, so the height seen on screen is the height printed. */
+:root{--ink:#0f2a44;--soft:#4b6077}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:9.5pt/1.27 Arial,"Liberation Sans",Helvetica,sans-serif;background:#060B16 linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px);background-size:32px 32px}
+.bar{max-width:794px;margin:0 auto;padding:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar a,.bar button{font:500 13px "Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em;min-height:44px;padding:0 16px;border-radius:2px;border:1px solid #323c49;background:#10141a;color:#e9edf1;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.bar a:hover{border-color:#3D7BFF;color:#8fb2ff}
+.bar button{margin-left:auto;background:#E8EFF8;border-color:#E8EFF8;color:#060B16;font-weight:600}
+.bar a:focus-visible,.bar button:focus-visible{outline:2px solid #53E3FF;outline-offset:2px}
+.bar .curl{flex-basis:100%;font:12.5px "Geist Mono",ui-monospace,monospace;color:#53E3FF;user-select:all;overflow-wrap:anywhere}
+.page{width:210mm;max-width:100%;margin:0 auto 32px;background:#fff;padding:10mm 13mm;box-shadow:0 0 0 1px #242c37,0 24px 60px rgba(0,0,0,.45)}
+h1{margin:0;text-align:center;font-size:18pt;line-height:1.15;letter-spacing:.5px}
+.role{text-align:center;font-weight:700;font-size:11pt;margin:1px 0 2px}
+.contact{text-align:center;color:var(--soft);font-size:9pt;overflow-wrap:anywhere}
+.page a{color:inherit}
+h2{font-size:10pt;margin:7px 0 3px;padding-bottom:1px;border-bottom:1.2px solid var(--ink)}
+p{margin:0 0 1px}
+ul{margin:1px 0 3px;padding-left:15px}
+li{margin-bottom:1px}
+.row{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-top:3px;break-after:avoid}
+.row span{font-weight:400;white-space:nowrap}
+.row i{font-weight:400;color:var(--soft)}
+.sub{font-style:italic;color:var(--soft)}
+@media screen and (max-width:760px){
+  body{font-size:15px;line-height:1.5}.page{padding:24px 18px}h1{font-size:25px}.role{font-size:16px}
+  h2{font-size:14px;margin-top:18px}.row{flex-wrap:wrap;gap:0 12px;margin-top:10px}.bar button{margin-left:0}
+}
+@page{size:A4;margin:10mm 13mm}
+@media print{body{background:#fff}.bar{display:none}.page{box-shadow:none;margin:0;padding:0;width:auto;max-width:none}}

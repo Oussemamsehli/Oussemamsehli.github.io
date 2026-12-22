@@ -23,11 +23,11 @@ window.SAVED_ANSWERS = [
   },
   {
     id: 'mobility',
-    kw: ['france', 'allemagne', 'germany', 'deutschland', 'berlin', 'paris', 'relocat', 'demenag', 'mobilit', 'remote', 'distance', 'teletravail', 'hybride', 'hybrid', 'visa', 'permis', 'permit', 'habite', 'live', 'based', 'tunis', 'fuseau', 'time zone', 'timezone'],
-    q: { fr: 'Est-il ouvert à un poste en France ou en Allemagne ?', en: 'Is he open to a role in France or Germany?' },
+    kw: ['france', 'allemagne', 'germany', 'deutschland', 'irlande', 'ireland', 'irland', 'dublin', 'berlin', 'paris', 'relocat', 'demenag', 'mobilit', 'remote', 'distance', 'teletravail', 'hybride', 'hybrid', 'visa', 'permis', 'permit', 'habite', 'live', 'based', 'tunis', 'fuseau', 'time zone', 'timezone'],
+    q: { fr: 'Est-il ouvert à un poste en France, en Allemagne ou en Irlande ?', en: 'Is he open to a role in France, Germany or Ireland?' },
     a: {
-      fr: "Il est ouvert à une installation en France ou en Allemagne, et au travail sur site, hybride ou à distance. Il est aujourd'hui basé dans la région de Tunis (UTC+1, sans heure d'été). Les questions de visa et de permis de travail ne figurent pas dans son CV : écrivez-lui directement.",
-      en: "He is open to relocating to France or Germany, and to on-site, hybrid or remote work. He is currently based in the Tunis area (UTC+1, no daylight saving time). Visas and work permits are not in his CV: please email him directly.",
+      fr: "Il est ouvert à une installation en France, en Allemagne ou en Irlande, et au travail sur site, hybride ou à distance. Il est aujourd'hui basé dans la région de Tunis (UTC+1, sans heure d'été). Les questions de visa et de permis de travail ne figurent pas dans son CV : écrivez-lui directement.",
+      en: "He is open to relocating to France, Germany or Ireland, and to on-site, hybrid or remote work. He is currently based in the Tunis area (UTC+1, no daylight saving time). Visas and work permits are not in his CV: please email him directly.",
     },
   },
   {
@@ -89,8 +89,8 @@ window.SAVED_ANSWERS = [
     kw: ['langue', 'language', 'anglais', 'english', 'francais', 'french', 'allemand', 'german', 'deutsch', 'sprache', 'arabe', 'arabic'],
     q: { fr: 'Quelles langues parle-t-il ?', en: 'Which languages does he speak?' },
     a: {
-      fr: "- Arabe : langue maternelle.\n- Français et anglais : niveau professionnel B2, validé par son école (ESPRIT). Ce sont ses langues de travail.\n- Allemand : A2 ; il ne peut pas encore travailler en allemand.",
-      en: "- Arabic: native.\n- French and English: professional, B2, validated by his school (ESPRIT). These are his working languages.\n- German: elementary, A2; he cannot work in German yet.",
+      fr: "- Arabe : langue maternelle.\n- Français et anglais : niveau professionnel B2, validé par son école (ESPRIT). Ce sont ses langues de travail. En anglais, il a aussi un certificat B2 d'EF Education First (Manchester, juin 2017).\n- Allemand : A2 ; il ne peut pas encore travailler en allemand.",
+      en: "- Arabic: native.\n- French and English: professional, B2, validated by his school (ESPRIT). These are his working languages. In English, he also holds a B2 certificate from EF Education First (Manchester, June 2017).\n- German: elementary, A2; he cannot work in German yet.",
     },
   },
   {
@@ -125,13 +125,13 @@ window.SAVED_ANSWERS = [
 // "Candidate summary" button: a short profile to forward, written only from the CV facts
 // (worker/src/knowledge.js). No AI call; keep it in step with the CV.
 window.CANDIDATE_SUMMARY = {
-  fr: `**Oussema Msehli**, étudiant ingénieur Cloud en dernière année à l'ESPRIT (Tunis), diplôme attendu en 2027. Il vise un poste de Junior DevSecOps, Cloud ou Platform Engineer en France ou en Allemagne, à temps plein dès juillet 2027.
+  fr: `**Oussema Msehli**, étudiant ingénieur Cloud en dernière année à l'ESPRIT (Tunis), diplôme attendu en 2027. Il vise un poste de Junior DevSecOps, Cloud ou Platform Engineer en France, en Allemagne ou en Irlande, à temps plein dès juillet 2027.
 - **Expérience :** stage DevSecOps de 3 mois chez Core-Edge (2026), sur une plateforme Kubernetes en production qu'il n'administrait pas : Trivy et Gitleaks dans GitLab CI sur 7 dépôts, scans OWASP ZAP sur 4 services, audit de plus de 12 000 commits, tableau de bord Prometheus et Grafana. Deux stages de développement (ASE, easyTEK) et, auparavant, près de 4 ans à temps plein de dépannage technique sur le terrain.
 - **Projets :** EnergySense (projet personnel, en local sur Minikube) avec un pipeline sécurisé : Gitleaks, Trivy, Checkov, images signées avec Cosign et SBOM. TrustedWork (projet d'équipe) : cluster Kubernetes kubeadm hybride OpenStack et Azure.
 - **Certifications :** CKA en préparation (objectif avril 2027), AWS Academy Cloud Operations (badge de formation), Aviatrix Multicloud Network Associate.
 - **Langues :** français et anglais B2, arabe natif, allemand A2.
 - **Contact :** oussema.msehli@esprit.tn · oussemamsehli.github.io`,
-  en: `**Oussema Msehli**, final-year Cloud Engineering student at ESPRIT (Tunis), graduating in 2027. He is looking for a Junior DevSecOps, Cloud or Platform Engineer role in France or Germany, full-time from July 2027.
+  en: `**Oussema Msehli**, final-year Cloud Engineering student at ESPRIT (Tunis), graduating in 2027. He is looking for a Junior DevSecOps, Cloud or Platform Engineer role in France, Germany or Ireland, full-time from July 2027.
 - **Experience:** 3-month DevSecOps internship at Core-Edge (2026), on a production Kubernetes platform he did not administer: Trivy and Gitleaks in GitLab CI across 7 repositories, OWASP ZAP scans on 4 services, an audit of 12,000+ commits, a Prometheus and Grafana dashboard. Two software development internships (ASE, easyTEK) and, before that, nearly 4 years of full-time technical troubleshooting in the field.
 - **Projects:** EnergySense (personal project, running locally on Minikube) with a secured pipeline: Gitleaks, Trivy, Checkov, images signed with Cosign and an SBOM. TrustedWork (team project): a hybrid kubeadm Kubernetes cluster across OpenStack and Azure.
 - **Certifications:** CKA in preparation (target April 2027), AWS Academy Cloud Operations (training badge), Aviatrix Multicloud Network Associate.

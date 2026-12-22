@@ -9,7 +9,7 @@
 <meta property="og:description" content="Recruiters: rather than reading everything, ask. DevSecOps experience, Kubernetes, certifications, availability.">
 <meta property="og:url" content="https://oussemamsehli.github.io/ask/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://oussemamsehli.github.io/og/og.png?v=6">
+<meta property="og:image" content="https://oussemamsehli.github.io/og/og.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Oussema AI: ask my CV anything">
@@ -296,7 +296,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       <div>
         <b>Oussema Msehli</b>
         <small id="role">Étudiant ingénieur Cloud, dernière année · ESPRIT</small>
-        <small id="goal">Vise : Junior DevSecOps / Cloud · France, Allemagne</small>
+        <small id="goal">Vise : Junior DevSecOps / Cloud · France, Allemagne, Irlande</small>
         <span class="oa-avail" id="avail">Disponible dès juillet 2027</span>
       </div>
     </div>
@@ -370,7 +370,7 @@ const T = {
   fr: {
     title: 'Oussema AI · Assistant carrière Cloud & DevSecOps', eyebrow: 'Assistant carrière', h1: ['Découvrez ', 'mon parcours.'],
     lede: "Posez vos questions sur mon expérience Cloud & DevSecOps, mes projets, mes compétences et mes objectifs. L'assistant répond uniquement à partir de mon CV, et dit quand il ne sait pas.",
-    role: 'Étudiant ingénieur Cloud, dernière année · ESPRIT', goal: 'Vise : Junior DevSecOps / Cloud · France,\u00A0Allemagne', avail: 'Disponible dès juillet 2027',
+    role: 'Étudiant ingénieur Cloud, dernière année · ESPRIT', goal: 'Vise : Junior DevSecOps / Cloud · France, Allemagne, Irlande', avail: 'Disponible dès juillet 2027',
     tagline: 'Assistant carrière Cloud & DevSecOps', back: '← Oussema Msehli', cv: 'Voir mon CV', site: 'Portfolio', li: 'LinkedIn',
     hello: "Bonjour ! Je suis Oussema AI, l'assistant carrière d'Oussema. Je réponds à partir de son CV : son expérience DevSecOps, ses projets Cloud, ses compétences et sa disponibilité. Que souhaitez-vous savoir ?",
     cards: [['Expérience', "Qu'a-t-il fait chez Core-Edge ?"], ['Cloud & DevOps', 'Quels outils Cloud et DevOps a-t-il utilisés ?'], ['Projets', 'Pouvez-vous expliquer son projet EnergySense ?'], ['Carrière', 'Est-il ouvert à un poste en France ?']],
@@ -424,7 +424,7 @@ const T = {
   en: {
     title: 'Oussema AI · Cloud & DevSecOps career assistant', eyebrow: 'Career assistant', h1: ['Get to know ', 'my journey.'],
     lede: 'Ask about my Cloud & DevSecOps experience, projects, technical skills and career goals. The assistant answers from my CV only, and says when it does not know.',
-    role: 'Final-year Cloud Engineering student · ESPRIT', goal: 'Target: Junior DevSecOps / Cloud · France,\u00A0Germany', avail: 'Available from July 2027',
+    role: 'Final-year Cloud Engineering student · ESPRIT', goal: 'Target: Junior DevSecOps / Cloud · France, Germany, Ireland', avail: 'Available from July 2027',
     tagline: 'Cloud & DevSecOps career assistant', back: '← Oussema Msehli', cv: 'View my CV', site: 'Portfolio', li: 'LinkedIn',
     hello: "Hello! I'm Oussema AI, Oussema's career assistant. I answer from his CV: his DevSecOps experience, Cloud projects, technical skills and availability. What would you like to know?",
     cards: [['Experience', 'What did he do at Core-Edge?'], ['Cloud & DevOps', 'Which Cloud and DevOps tools has he used?'], ['Projects', 'Can you explain his EnergySense project?'], ['Career', 'Is he open to a role in Germany?']],
@@ -486,7 +486,7 @@ const FOLLOW_KW = [
   ['certs', ['cka', 'certif', 'ccna']],
   ['kubernetes', ['kubernetes', 'k8s', 'cluster', 'argocd']],
   ['security', ['trivy', 'gitleaks', 'securite', 'security', 'devsecops']],
-  ['career', ['juillet', 'july', 'disponib', 'available', 'france', 'allemagne', 'germany', 'relocat']],
+  ['career', ['juillet', 'july', 'disponib', 'available', 'france', 'allemagne', 'germany', 'irlande', 'ireland', 'relocat']],
 ];
 
 const pick = () => { const p = new URLSearchParams(location.search).get('lang'); if (p === 'fr' || p === 'en') return p; try { const s = localStorage.getItem('lang'); if (s === 'fr' || s === 'en') return s; } catch (e) {} return (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en'; };
@@ -909,6 +909,7 @@ function apply() {
   const h = $('h1'); h.replaceChildren(t.h1[0], el('em', null, t.h1[1]));
   $('lede').textContent = t.lede; $('role').textContent = t.role; $('goal').textContent = t.goal; $('avail').textContent = t.avail; $('tagline').textContent = t.tagline;
   $('back').textContent = t.back;
+  $('lcv').href = L === 'fr' ? '../cv-fr.html' : '../cv.html';
   for (const [id, k] of [['lcv', 'cv'], ['lsite', 'site'], ['lli', 'li']]) { const a = $(id); a.replaceChildren(el('span', null, t[k])); a.insertAdjacentHTML('beforeend', ICON.arrow); }
   $('howh').replaceChildren(t.howh); $('howh').insertAdjacentHTML('afterbegin', ICON.shield);
   $('howl').replaceChildren(...t.how.map(([k, v]) => { const li = el('li'); li.append(el('b', null, k), el('span', null, v)); return li; }));
@@ -918,7 +919,7 @@ function apply() {
   $('copyall').setAttribute('aria-label', t.copyAll); $('copyall').title = t.copyAll;
   $('jump').replaceChildren(t.jump + ' '); $('jump').insertAdjacentHTML('beforeend', ICON.down);
   $('keys').textContent = t.keys; fillModes();
-  const disc = $('disc'); const cv = el('a', null, t.disc[1]); cv.href = '../cv.html'; disc.replaceChildren(t.disc[0], cv, t.disc[2]);
+  const disc = $('disc'); const cv = el('a', null, t.disc[1]); cv.href = $('lcv').href; disc.replaceChildren(t.disc[0], cv, t.disc[2]);
   $('prefillt').textContent = t.prefill; $('prefillx').setAttribute('aria-label', t.prefillX); $('prefillx').textContent = '×';
   if (welcome) {
     const hello = $('hello'); hello.replaceChildren(render(t.hello)); fillCards(); fillSum();

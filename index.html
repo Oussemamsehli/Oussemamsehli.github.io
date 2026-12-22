@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oussema Msehli · Junior DevSecOps &amp; Cloud Engineer</title>
-<meta name="description" content="Oussema Msehli, ingénieur DevSecOps & Cloud junior. Kubernetes, GitOps, sécurité de la chaîne CI/CD, images signées. Disponible en juillet 2027, mobilité France et Allemagne.">
+<meta name="description" content="Oussema Msehli, ingénieur DevSecOps & Cloud junior. Kubernetes, GitOps, sécurité de la chaîne CI/CD, images signées. Disponible en juillet 2027, mobilité France, Allemagne et Irlande.">
 <meta name="theme-color" content="#060B16">
 <link rel="canonical" href="https://oussemamsehli.github.io/">
 <meta property="og:title" content="Oussema Msehli, Cloud &amp; DevSecOps">
 <meta property="og:description" content="Étudiant ingénieur Cloud &amp; DevSecOps à ESPRIT : stages, projets (EnergySense, TrustedWork), compétences et CV.">
 <meta property="og:url" content="https://oussemamsehli.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://oussemamsehli.github.io/og/portfolio.png?v=5">
+<meta property="og:image" content="https://oussemamsehli.github.io/og/portfolio.png?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Oussema Msehli, Cloud &amp; DevSecOps: portfolio">
@@ -83,19 +83,20 @@ try{if(sessionStorage.getItem('seen'))d.classList.add('no-curtain');sessionStora
 <!-- 00 · HERO ────────────────────────────────────────────────────────────── -->
 <section class="hero" id="accueil" aria-labelledby="h1">
   <div class="fallback" aria-hidden="true"></div>
-  <div class="coords mono" aria-hidden="true"><span>36.80° N · 10.18° E</span><span>Tunis → France · Deutschland</span><span>Frontier / 00</span></div>
+  <div class="coords mono" aria-hidden="true"><span>36.80° N · 10.18° E</span><span>Tunis → France · Deutschland · Ireland</span><span>Frontier / 00</span></div>
   <h1 id="h1" class="split"><span class="pre" data-en="Junior">Junior</span>DevSecOps<br><span class="amp">&amp;</span> Cloud Engineer</h1>
   <div class="low">
     <p class="pos" data-r data-en="<strong>I build the frontier between code and production</strong>: pipelines that stop leaked secrets and critical CVEs before they ship, and sign what does. Final year at ESPRIT.">
       <strong>Je construis la frontière entre le code et la production</strong> : des pipelines qui arrêtent les secrets exposés et les CVE critiques avant qu'ils ne partent, et qui signent ce qui part. Dernière année à ESPRIT.</p>
     <div class="facts mono" data-r>
       <span><b>Kubernetes · GitOps · Supply chain</b></span>
-      <span class="acid" data-en="● Available July 2027 · France / Germany">● Disponible juillet 2027 · France / Allemagne</span>
+      <span class="acid" data-en="● Available July 2027 · France / Germany / Ireland">● Disponible juillet 2027 · France / Allemagne / Irlande</span>
       <a class="live" id="live" href="status/" hidden><i></i><span id="livetxt"></span></a>
     </div>
     <div class="ctas" data-r>
       <a class="btn solid magnetic" href="cv.html" data-cursor="CV"><span data-en="View the CV">Voir le CV</span><span class="ar" aria-hidden="true">↗</span></a>
       <a class="btn magnetic" href="#projets"><span data-en="The projects">Les projets</span><span class="ar" aria-hidden="true">↓</span></a>
+      <a class="btn magnetic" href="ask/" data-cursor="AI"><span data-en="Ask my CV">Interroger mon CV</span><span class="ar" aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
@@ -228,8 +229,33 @@ try{if(sessionStorage.getItem('seen'))d.classList.add('no-curtain');sessionStora
     </div>
   </article>
 
-  <article class="case" id="trustedwork">
-    <div class="ct mono"><span data-en="C — ESPRIT team project · 2025 – 2026">C — Projet d'équipe ESPRIT · 2025 – 2026</span><span>Kubernetes · Hybrid cloud</span></div>
+  <article class="case" id="oussema-ai">
+    <div class="ct mono"><span data-en="C — Personal project · Dec 2026">C — Projet personnel · déc. 2026</span><span>Cloudflare Workers AI · AppSec</span></div>
+    <h3 class="title split">Oussema AI<br><span class="serif" data-en="my CV, answering.">mon CV, qui répond.</span></h3>
+    <div class="body">
+      <div class="txt" data-r>
+        <dl>
+          <div><dt data-en="The problem">Le problème</dt><dd data-en="Let a recruiter question my CV without the AI inventing an answer, leaking its instructions or being abused.">Laisser un recruteur interroger mon CV sans que l'IA invente une réponse, dévoile ses consignes ou soit détournée.</dd></div>
+          <div><dt data-en="The decisions">Les décisions</dt><dd><ul>
+            <li data-en="Answers built only from a verified fact sheet; when the CV does not say, the assistant says so">Réponses fondées uniquement sur une fiche de faits vérifiés ; si le CV ne le dit pas, l'assistant le dit</li>
+            <li data-en="Per-IP rate limit, input caps, output filter against prompt leaks">Limitation par IP, entrées plafonnées, filtre de sortie contre les fuites du prompt</li>
+            <li data-en="Gitleaks and unit tests in GitHub Actions; saved answers when the AI is unavailable">Gitleaks et tests unitaires dans GitHub Actions ; réponses enregistrées si l'IA est indisponible</li></ul></dd></div>
+        </dl>
+        <a class="go" href="ask/" data-en="Ask a question ↗">Poser une question ↗</a>
+        <a class="go" style="margin-left:20px" href="https://github.com/Oussemamsehli/Oussemamsehli.github.io/tree/main/worker">Code ↗</a>
+      </div>
+      <div data-r>
+        <div class="bignums">
+          <div><b>22</b><span data-en="unit tests in CI">tests unitaires en CI</span></div>
+          <div><b>37</b><span data-en="evaluation questions, traps included">questions d'évaluation, pièges compris</span></div>
+          <div><b>0</b><span data-en="account or cookie needed">compte ou cookie nécessaire</span></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case rev" id="trustedwork">
+    <div class="ct mono"><span data-en="D — ESPRIT team project · 2025 – 2026">D — Projet d'équipe ESPRIT · 2025 – 2026</span><span>Kubernetes · Hybrid cloud</span></div>
     <h3 class="title split">TrustedWork<br><span class="serif" data-en="one cluster, two clouds.">un cluster, deux clouds.</span></h3>
     <div class="body">
       <div class="txt" data-r>
@@ -258,35 +284,15 @@ try{if(sessionStorage.getItem('seen'))d.classList.add('no-curtain');sessionStora
           <rect class="bx a" x="468" y="262" width="172" height="44"/><text x="480" y="289">Actions + Sonar</text>
           <path class="ln d draw" d="M75 262 V240 H555 V262 M241 240 V262 M392 240 V262 M320 224 V240"/>
         </svg>
-        <figcaption class="mono" data-en="Fig. C — node placement between the two clouds is schematic">Fig. C — la répartition des nœuds entre les deux clouds est schématique</figcaption>
+        <figcaption class="mono" data-en="Fig. D — node placement between the two clouds is schematic">Fig. D — la répartition des nœuds entre les deux clouds est schématique</figcaption>
       </figure>
     </div>
   </article>
 
-  <article class="case rev" id="tier3">
-    <div class="ct mono"><span data-en="D — ESPRIT · 2026 · team lead">D — ESPRIT · 2026 · chef d'équipe</span><span data-en="Design study · healthcare tender">Étude de conception · appel d'offres santé</span></div>
-    <h3 class="title split" data-en="Tier III<br><span class='serif'>designed to stay up.</span>">Tier III<br><span class="serif">conçu pour tenir.</span></h3>
-    <div class="body">
-      <div class="txt" data-r>
-        <dl>
-          <div><dt data-en="The brief">Le sujet</dt><dd data-en="Answer a healthcare group's tender for a Tier III data center: size it, cost it over 5 years and decide between building and colocating.">Répondre à l'appel d'offres d'un groupe de santé pour un data center Tier III : le dimensionner, le chiffrer sur 5 ans et trancher entre construire et louer.</dd></div>
-          <div><dt data-en="My role">Mon rôle</dt><dd data-en="Led a team of 6 through sizing, availability targets, 5-year costs and the build-versus-colocate decision.">Chef d'une équipe de 6 : dimensionnement, objectifs de disponibilité, coûts sur 5 ans et décision construire ou louer.</dd></div>
-        </dl>
-      </div>
-      <div class="spec" data-r>
-        <div><b>15</b><span data-en="servers">serveurs</span></div>
-        <div><b>3</b><span data-en="racks">baies</span></div>
-        <div><b data-en="904 TB">904 To</b><span data-en="storage">stockage</span></div>
-        <div><b>37 kW</b><span data-en="IT load">charge IT</span></div>
-        <div><b data-en="1.7">1,7</b><span data-en="target PUE">PUE visé</span></div>
-        <div><b data-en="99.98%">99,98 %</b><span data-en="availability">disponibilité</span></div>
-      </div>
-    </div>
-  </article>
-
-  <div class="also" data-r>
-    <div><span class="mono" data-en="E — ASE · R&amp;D internship · 2025">E — ASE · stage R&amp;D · 2025</span><h4>BadgeFlow</h4><p data-en="RFID visitor management: Spring Boot API with JWT, Angular Material dashboard, PDF and Excel exports. Delivered in 4 Scrum releases.">Gestion des visiteurs par badges RFID : API Spring Boot avec JWT, tableau de bord Angular Material, exports PDF et Excel. Livré en 4 releases Scrum.</p></div>
-    <div><span class="mono" data-en="F — ESPRIT team project">F — Projet d'équipe ESPRIT</span><h4>World Cup Predictor</h4><p data-en="Match prediction from Elo ratings, recent form and head-to-head records: Random Forest model (compared with XGBoost, CRISP-DM method) served by Flask. <a href='https://github.com/Oussemamsehli/wc_deployment' style='border-bottom:1px solid'>Code ↗</a>">Prédiction de matchs à partir du classement Elo, de la forme récente et des confrontations directes : modèle Random Forest (comparé à XGBoost, méthode CRISP-DM) servi par Flask. <a href="https://github.com/Oussemamsehli/wc_deployment" style="border-bottom:1px solid">Code ↗</a></p></div>
+  <div class="also three" data-r>
+    <div id="tier3"><span class="mono" data-en="E — ESPRIT · design study · 2026">E — ESPRIT · étude de conception · 2026</span><h4>Data center Tier III</h4><p data-en="Led a team of 6 on a healthcare tender: sizing, 5-year costs, build or colocate. 15 servers, 904 TB, 37 kW, target PUE 1.7, 99.98% availability.">Chef d'une équipe de 6 sur un appel d'offres santé : dimensionnement, coûts sur 5 ans, construire ou louer. 15 serveurs, 904 To, 37 kW, PUE visé 1,7, disponibilité 99,98 %.</p></div>
+    <div><span class="mono" data-en="F — ASE · R&amp;D internship · 2025">F — ASE · stage R&amp;D · 2025</span><h4>BadgeFlow</h4><p data-en="RFID visitor management: Spring Boot API with JWT, Angular Material dashboard, PDF and Excel exports. Delivered in 4 Scrum releases.">Gestion des visiteurs par badges RFID : API Spring Boot avec JWT, tableau de bord Angular Material, exports PDF et Excel. Livré en 4 releases Scrum.</p></div>
+    <div><span class="mono" data-en="G — ESPRIT team project">G — Projet d'équipe ESPRIT</span><h4>World Cup Predictor</h4><p data-en="Match prediction from Elo ratings, recent form and head-to-head records: Random Forest model (compared with XGBoost, CRISP-DM method) served by Flask. <a href='https://github.com/Oussemamsehli/wc_deployment' style='border-bottom:1px solid'>Code ↗</a>">Prédiction de matchs à partir du classement Elo, de la forme récente et des confrontations directes : modèle Random Forest (comparé à XGBoost, méthode CRISP-DM) servi par Flask. <a href="https://github.com/Oussemamsehli/wc_deployment" style="border-bottom:1px solid">Code ↗</a></p></div>
   </div>
 </div></section>
 
@@ -330,7 +336,7 @@ try{if(sessionStorage.getItem('seen'))d.classList.add('no-curtain');sessionStora
       <dt>CCNA: Switching, Routing &amp; Wireless Essentials</dt><dd data-en="Cisco Networking Academy · Jul 2025 · CCNA track module">Cisco Networking Academy · juil. 2025 · module du parcours CCNA</dd>
     </dl></div>
     <div><h3 class="mono" data-en="In progress">En cours</h3><dl>
-      <dt>Certified Kubernetes Administrator <span class="tag">2027</span></dt><dd data-en="Target: April 2027 · labs public on GitHub">Objectif : avril 2027 · labs publics sur GitHub</dd>
+      <dt>Certified Kubernetes Administrator <span class="tag">2027</span></dt><dd data-en="Target: April 2027 · <a href='https://github.com/Oussemamsehli/cka-labs' style='border-bottom:1px solid'>public labs on GitHub ↗</a>">Objectif : avril 2027 · <a href="https://github.com/Oussemamsehli/cka-labs" style="border-bottom:1px solid">labs publics sur GitHub ↗</a></dd>
       <dt data-en="Final-year project">Projet de fin d'études</dt><dd data-en="AI-assisted infrastructure monitoring · Jan – May 2027">Monitoring d'infrastructure assisté par l'IA · janv. – mai 2027</dd>
     </dl></div>
     <div><h3 class="mono" data-en="Education">Formation</h3><dl>
@@ -339,7 +345,7 @@ try{if(sessionStorage.getItem('seen'))d.classList.add('no-curtain');sessionStora
     <div><h3 class="mono" data-en="Languages">Langues</h3><dl>
       <dt data-en="Arabic">Arabe</dt><dd data-en="Native">Natif</dd>
       <dt data-en="French">Français</dt><dd data-en="Professional, B2 certified">Professionnel, B2 validé</dd>
-      <dt data-en="English">Anglais</dt><dd>B2</dd>
+      <dt data-en="English">Anglais</dt><dd data-en="Professional, B2 · EF Education First certificate, Manchester, 2017">Professionnel, B2 · certificat EF Education First, Manchester, 2017</dd>
       <dt data-en="German">Allemand</dt><dd>A2</dd>
     </dl></div>
   </div>
@@ -351,7 +357,7 @@ try{if(sessionStorage.getItem('seen'))d.classList.add('no-curtain');sessionStora
   <p class="big split" id="co-h" data-en="Let's ship<br><span class='serif'>your next release.</span>">Livrons<br><span class="serif">votre prochaine release.</span></p>
   <div class="c-row">
     <div data-r>
-      <p data-en="I am looking for a Cloud, DevOps or DevSecOps role from July 2027, in France or Germany. The fastest way is an email.">Je cherche un poste Cloud, DevOps ou DevSecOps à partir de juillet 2027, en France ou en Allemagne. Le plus rapide : un email.</p>
+      <p data-en="I am looking for a Cloud, DevOps or DevSecOps role from July 2027, in France, Germany or Ireland. The fastest way is an email.">Je cherche un poste Cloud, DevOps ou DevSecOps à partir de juillet 2027, en France, en Allemagne ou en Irlande. Le plus rapide : un email.</p>
       <a class="mail" href="mailto:oussema.msehli@esprit.tn">oussema.msehli@esprit.tn</a>
     </div>
     <button type="button" class="copy magnetic" id="copymail" data-cursor="Copy"><span class="lbl" data-en="Copy<br>the email">Copier<br>l'email</span></button>

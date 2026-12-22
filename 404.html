@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 · Oussema Msehli</title>
+<meta name="theme-color" content="#060B16">
+<!-- GitHub Pages serves this file for any unknown address, at any depth: root-absolute links only. -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:40px clamp(20px,7vw,110px);background:#060B16;color:#E8EFF8;font:18px/1.5 Archivo,Arial,sans-serif}
+.mono{font:500 13px "Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#53E3FF}
+h1{font-weight:800;font-stretch:72%;text-transform:uppercase;font-size:clamp(50px,10vw,130px);line-height:.88;letter-spacing:-.018em}
+h1 span{display:block;font:italic 300 .7em/1.1 Newsreader,Georgia,serif;text-transform:none;color:#7FA6FF}
+p{color:#91A2B8;max-width:34em}
+nav{display:flex;flex-wrap:wrap;gap:10px}
+nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid #3a475c;color:#E8EFF8;text-decoration:none;font:500 12.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+nav a:first-child{background:#E8EFF8;color:#060B16}
+nav a:hover{border-color:#53E3FF}
+a:focus-visible{outline:2px solid #53E3FF;outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="mono">Erreur 404</div>
+<main>
+  <h1>Page bloquée <span id="s">avant la production.</span></h1>
+</main>
+<p id="t">Cette adresse n'existe pas ou a changé. Voici de quoi reprendre la route.</p>
+<nav aria-label="Navigation">
+  <a href="/" id="a">Accueil</a>
+  <a href="/cv-fr.html" id="b">Voir le CV</a>
+  <a href="/ask/" id="c">Interroger mon CV</a>
+</nav>
+<script>
+// Same language choice as the portfolio (saved there), else the browser's language.
+(()=>{let l;try{l=localStorage.getItem('lang');}catch(e){}
+if((l||navigator.language||'fr').startsWith('fr'))return;
+document.documentElement.lang='en';
+document.querySelector('.mono').textContent='Error 404';
+document.querySelector('h1').firstChild.textContent='Page blocked ';
+const set=(i,t)=>{document.getElementById(i).textContent=t;};
+set('s','before production.');set('t','This address does not exist or has moved. Here is where to go next.');
+set('a','Home');set('b','View the CV');set('c','Ask my CV');
+document.getElementById('b').href='/cv.html';})();
+</script>
+</body>
+</html>

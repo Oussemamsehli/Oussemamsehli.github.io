@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oussemamsehli.github.io/sitemap.xml

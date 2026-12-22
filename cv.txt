@@ -1,7 +1,7 @@
 ┌────────────────────────────────────────────────────────────────────────────┐
 │                               OUSSEMA MSEHLI                               │
-│                   Cloud & DevSecOps Engineering Student                    │
-│       Available full-time from July 2027 · Open to France & Germany        │
+│                     Junior DevSecOps & Cloud Engineer                      │
+│                     Available full-time from July 2027                     │
 └────────────────────────────────────────────────────────────────────────────┘
   Tunis area, Tunisia · oussema.msehli@esprit.tn
   linkedin.com/in/oussema-msehli · github.com/Oussemamsehli
@@ -10,19 +10,21 @@ SUMMARY
 ───────
 Final-year Cloud Engineering student at ESPRIT focused on DevSecOps,
 Kubernetes and GitOps, with practical CI/CD security experience. Nearly 4
-years of field troubleshooting in a previous career.
+years of field troubleshooting in a previous career. Open to relocation to
+France, Germany or Ireland.
 
 TECHNICAL SKILLS
 ────────────────
-DevSecOps              Trivy, Gitleaks, OWASP ZAP, SonarQube, Cosign, fail2ban
+DevSecOps              Trivy, Gitleaks, OWASP ZAP, SonarQube, Checkov, Cosign,
+                       SBOM (Syft), fail2ban
 Containers & GitOps    Docker, Kubernetes (kubeadm, managed), ArgoCD,
                        Kustomize
 CI/CD                  GitLab CI, Jenkins, GitHub Actions
-Infrastructure as Code Terraform, Ansible, Checkov, OpenStack Heat
-Cloud & Monitoring     AWS, Azure, OpenStack, Scaleway; Prometheus, Grafana,
-                       Loki, Zabbix
+Infrastructure as Code Terraform, Ansible, OpenStack Heat
+Cloud & Monitoring     AWS, Microsoft Azure, OpenStack, Scaleway; Prometheus,
+                       Grafana, Loki, Zabbix
 Systems & Development  Linux, Bash, Python, Java (Spring Boot), Angular,
-                       MySQL, networking
+                       MySQL, PostgreSQL, routing & switching
 
 PROFESSIONAL EXPERIENCE
 ───────────────────────
@@ -55,13 +57,19 @@ HVAC & Refrigeration Technician                                    2018 – 2022
 PROJECTS
 ────────
 
-EnergySense: IoT Energy Monitoring Platform                   Personal project
+EnergySense: IoT Energy Monitoring, Secured GitOps Pipeline   Personal project
   github.com/Oussemamsehli/energysense
-  • Real-time IoT energy monitoring (Spring Boot, Angular, MQTT) deployed with
-    Jenkins, ArgoCD and Kubernetes; Terraform with Checkov; Prometheus and
-    Grafana.
-  • Security pipeline: Gitleaks, Trivy gate, Checkov; container images signed
-    with Cosign (keyless) and shipped with a signed SBOM.
+  • Every push goes through Gitleaks, a Trivy gate that blocks fixable
+    HIGH/CRITICAL CVEs, and Checkov; published images are signed with Cosign
+    (keyless) and ship with a signed SBOM.
+  • Spring Boot, Angular and MQTT application delivered with Jenkins and
+    ArgoCD to Kubernetes (Minikube); Prometheus, Grafana, Loki.
+
+Oussema AI: Assistant that Answers from my CV       Personal project, Dec 2026
+  oussemamsehli.github.io/ask
+  • Cloudflare Worker (Workers AI) with per-IP rate limiting, input caps and
+    an output filter against prompt leaks; Gitleaks scan and unit tests in
+    GitHub Actions.
 
 TrustedWork Tunisia: Microservices on Hybrid Cloud         ESPRIT, 2025 – 2026
   github.com/Oussemamsehli/Trusted-Work-Tunisia
@@ -69,32 +77,34 @@ TrustedWork Tunisia: Microservices on Hybrid Cloud         ESPRIT, 2025 – 2026
     cluster (kubeadm); OpenStack IaaS automated with Heat; CI with GitHub
     Actions and SonarQube.
 
-Tier III Data Center Design (Team Lead)                           ESPRIT, 2026
-  Design study for a healthcare tender
-  • Led a team of 6: 15 servers, 904 TB, 37 kW, PUE 1.7, 99.98% availability.
+Tier III Data Center Design Study (Team Lead)                     ESPRIT, 2026
+  • Led a team of 6 on a healthcare tender: 15 servers, 904 TB, 37 kW, target
+    PUE 1.7, 99.98% availability.
 
 EDUCATION
 ─────────
 
 Engineer's Degree in Cloud Computing (Architecture IT & Cloud)     2022 – 2027
   ESPRIT, Tunis, Tunisia
-  • Specialisation in cloud architecture, DevOps and network security.
   • Average 15.34/20 in the first semester of the final year; 4th year passed
     with honours (14.10/20).
+  • Final-year project (first half of 2027): AI-assisted infrastructure
+    monitoring.
 
 CERTIFICATIONS & TRAINING
 ─────────────────────────
+  • In preparation: Certified Kubernetes Administrator (CKA), target Apr 2027.
+    Labs: github.com/Oussemamsehli/cka-labs
   • AWS Academy Graduate – Cloud Operations, Amazon Web Services (Oct 2026),
     training badge
   • Multicloud Network Associate, Aviatrix (Aug 2025, valid until 2028)
   • Cisco NetAcad CCNA course: Switching, Routing and Wireless Essentials (Jul
     2025)
-  • In preparation: Certified Kubernetes Administrator (CKA), target Apr 2027
 
 LANGUAGES
 ─────────
-Arabic (native), French (professional, B2), English (professional, B2), German
-(elementary, A2)
+Arabic (native), French (professional, B2), English (professional, B2; EF
+Education First certificate, Manchester, 2017), German (elementary, A2)
 
 ──────────────────────────────────────────────────────────────────────────────
   Explore more:
@@ -103,5 +113,6 @@ Arabic (native), French (professional, B2), English (professional, B2), German
     Ask my CV (AI)        https://oussemamsehli.github.io/ask/
     Service status        https://oussemamsehli.github.io/status/
     Printable CV          https://oussemamsehli.github.io/cv.html
+    CV in French          https://oussemamsehli.github.io/cv-fr.html
 ──────────────────────────────────────────────────────────────────────────────
 

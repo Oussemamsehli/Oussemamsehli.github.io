@@ -147,6 +147,7 @@ const SYS={site:['Portfolio','Ce site : univers, pipeline, études de cas.','Thi
   ask:['Oussema AI','Un assistant IA qui répond à partir de mon CV uniquement.','An AI assistant that answers from my CV only.','ask/'],play:[T('Data center','Data center'),'Mon parcours en petit jeu, avec un pipeline à casser.','My background as a small game, with a pipeline to break.','play/'],
   api:['Oussema AI API','Cloudflare Workers AI : limitation par IP, filtre anti-fuite, tests en CI.','Cloudflare Workers AI: per-IP rate limit, leak filter, tests in CI.','ask/']};
 let liveData=null;
+const cvUrl=()=>fr()?'cv-fr.html':'cv.html'; // the CV opens in the language of the page
 // Window label: "30 d" only once 30 days of data exist; before that, say since when.
 const win=d=>{const f=d&&d.checks&&d.checks.length?d.checks[0][0]:Date.now();if(Date.now()-f>=29*864e5)return T('30 j','30 d');
   const s=new Date(f).toLocaleDateString(fr()?'fr-FR':'en-GB',{day:'numeric',month:'short'});return T('depuis le '+s,'since '+s);};
@@ -158,7 +159,7 @@ const renderLive=()=>{
   box.innerHTML=Object.keys(SYS).map((id,i)=>{const s=SYS[id],st=stats(id);
     return `<div class="sys-row"><span class="i mono">0${i+1}</span><b>${esc(id==='play'?T('Data center','Data center'):s[0])}</b><p>${esc(fr()?s[1]:s[2])}</p>
     <span class="up mono${st&&!st.up?' bad':''}">${st?(st.up?'● ':'✕ ')+fmt(st.pct)+' · '+win(d):'—'}</span><span class="ms mono">${st&&st.ms?st.ms+' ms':''}</span><span class="go" aria-hidden="true">↗</span>
-    <a class="cover" href="${s[3]}" data-cursor="${T('Ouvrir','Open')}"><span class="sr">${esc(s[0])}</span></a></div>`;}).join('');
+    <a class="cover" href="${s[3]==='cv.html'?cvUrl():s[3]}" data-cursor="${T('Ouvrir','Open')}"><span class="sr">${esc(s[0])}</span></a></div>`;}).join('');
   // hero chip
   const el=$('live');if(!d||!d.checks||!d.checks.length){el.hidden=true;return;}
   const last=d.checks[d.checks.length-1][1],down=last.filter(r=>r&&!r[0]).length,total=last.filter(Boolean).length;
@@ -272,11 +273,12 @@ const heroPlate=()=>{const f=document.querySelector('.hero .fallback');if(!f||RE
 // ── Apply language (everything text-bearing re-renders here) ────────────────
 const tEls=$$('[data-en]');tEls.forEach(e=>{e.dataset.fr=e.innerHTML;});
 const aEls=$$('[data-en-aria]');aEls.forEach(e=>{e.dataset.frAria=e.getAttribute('aria-label')||'';});
-const META={fr:'Oussema Msehli, ingénieur DevSecOps & Cloud junior. Kubernetes, GitOps, sécurité de la chaîne CI/CD, images signées. Disponible en juillet 2027, mobilité France et Allemagne.',en:'Oussema Msehli, junior DevSecOps & Cloud engineer. Kubernetes, GitOps, CI/CD supply-chain security, signed images. Available from July 2027, open to France and Germany.'};
+const META={fr:'Oussema Msehli, ingénieur DevSecOps & Cloud junior. Kubernetes, GitOps, sécurité de la chaîne CI/CD, images signées. Disponible en juillet 2027, mobilité France, Allemagne et Irlande.',en:'Oussema Msehli, junior DevSecOps & Cloud engineer. Kubernetes, GitOps, CI/CD supply-chain security, signed images. Available from July 2027, open to France, Germany and Ireland.'};
 const lb=$('lang');
 const apply=()=>{
   root.lang=L;
   tEls.forEach(e=>{e.innerHTML=L==='en'?e.dataset.en:e.dataset.fr;});
+  $$('a[href="cv.html"],a[href="cv-fr.html"]').forEach(a=>a.setAttribute('href',cvUrl()));
   aEls.forEach(e=>e.setAttribute('aria-label',L==='en'?e.dataset.enAria:e.dataset.frAria));
   document.querySelector('meta[name=description]').setAttribute('content',META[L]);
   lb.textContent=fr()?'EN':'FR';lb.setAttribute('aria-label',fr()?'Switch to English':'Passer en français');lb.setAttribute('lang',fr()?'en':'fr');

@@ -9,8 +9,8 @@ export const KNOWLEDGE = `
 - Engineer's degree (5-year programme, Bac+5), 2022 to 2027. Graduation expected in 2027. He has NOT graduated yet.
 - Results in the cloud specialisation: 4th year passed with honours (average 14.10/20); average 15.34/20 in the first semester of his final year. Class rankings are not in the CV. Results of earlier years are not in the CV.
 - Target role: Junior DevSecOps, Cloud or Platform Engineer, full-time. Available from July 2027.
-- Open to relocating to France or Germany, and to on-site, hybrid or remote work. Currently based in the Tunis area, Tunisia (time zone UTC+1, no daylight saving time).
-- Work permits and visas (France or Germany) are not in the CV: invite the reader to email him.
+- Open to relocating to France, Germany or Ireland, and to on-site, hybrid or remote work. Currently based in the Tunis area, Tunisia (time zone UTC+1, no daylight saving time).
+- Work permits and visas (France, Germany or Ireland) are not in the CV: invite the reader to email him.
 - Final-year project (first half of 2027, about 4 months): AI-assisted infrastructure monitoring.
 
 ## Experience
@@ -66,13 +66,13 @@ Platform "Club Employés", running in production: PHP/Symfony and Vue.js service
 - Hedera certifications (blockchain, October to November 2026) and Microsoft AI Skills Fest 2026 badge.
 
 ## Languages
-- Arabic: native. French: professional, B2. English: professional, B2. Both levels are validated by his school, ESPRIT. German: elementary, A2; he can NOT work in German yet. His working languages are English and French.
+- Arabic: native. French: professional, B2. English: professional, B2. Both levels are validated by his school, ESPRIT. He also took an English course with EF Education First in Manchester, UK, and holds its B2 certificate (June 2017). German: elementary, A2; he can NOT work in German yet. His working languages are English and French.
 
 ## Contact
 - Email: oussema.msehli@esprit.tn
 - LinkedIn: linkedin.com/in/oussema-msehli
 - GitHub: github.com/Oussemamsehli
-- Portfolio and CV: oussemamsehli.github.io
+- Portfolio and CV: oussemamsehli.github.io (CV in English: /cv.html, in French: /cv-fr.html)
 
 ## Frequent questions (answers use only the facts above)
 - Junior or experienced? Junior: three internships (about 8 months in all, including 3 months as a DevSecOps intern at Core-Edge) and nearly 4 years of earlier full-time work as an HVAC technician. He has NOT held a full-time cloud or DevOps job yet.

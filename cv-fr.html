@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Oussema Msehli · Ingénieur DevSecOps &amp; Cloud junior</title>
+<meta name="description" content="CV d'Oussema Msehli, ingénieur DevSecOps &amp; Cloud junior, dernière année à ESPRIT, disponible en juillet 2027.">
+<link rel="canonical" href="https://oussemamsehli.github.io/cv-fr.html">
+<link rel="alternate" hreflang="en" href="https://oussemamsehli.github.io/cv.html">
+<link rel="alternate" hreflang="fr" href="https://oussemamsehli.github.io/cv-fr.html">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/cv.css">
+<!-- Anonymous visit counts (GoatCounter: no cookies, no personal data). Pinned with SRI. -->
+<script data-goatcounter="https://oussemamsehli.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
+</head>
+<body>
+<div class="bar">
+  <a href="./">Portfolio</a>
+  <a href="cv.html" lang="en" hreflang="en">English</a>
+  <button type="button" id="pr">Enregistrer en PDF / Imprimer</button>
+  <code class="curl" title="Ce CV en texte brut, pour le terminal (en anglais)">$ curl -L oussemamsehli.github.io/cv.txt</code>
+</div>
+<main class="page">
+<h1>OUSSEMA MSEHLI</h1>
+  <p class="role">Ingénieur DevSecOps &amp; Cloud junior</p>
+  <p class="contact">Tunisie | <a href="mailto:oussema.msehli@esprit.tn">oussema.msehli@esprit.tn</a> | <a href="https://www.linkedin.com/in/oussema-msehli">linkedin.com/in/oussema-msehli</a> | <a href="https://github.com/Oussemamsehli">github.com/Oussemamsehli</a> | <a href="https://oussemamsehli.github.io/">oussemamsehli.github.io</a></p>
+
+  <h2>PROFIL</h2>
+  <p>Étudiant ingénieur Cloud en dernière année à ESPRIT, orienté DevSecOps, Kubernetes et GitOps, avec une expérience pratique de la sécurité CI/CD. Près de 4 ans de dépannage sur le terrain dans un métier précédent. Disponible dès juillet 2027 ; mobilité France, Allemagne ou Irlande.</p>
+
+  <h2>COMPÉTENCES TECHNIQUES</h2>
+  <p><b>DevSecOps :</b> Trivy, Gitleaks, OWASP ZAP, SonarQube, Checkov, Cosign, SBOM (Syft), fail2ban</p>
+  <p><b>Conteneurs et GitOps :</b> Docker, Kubernetes (kubeadm, managé), ArgoCD, Kustomize</p>
+  <p><b>CI/CD et Infrastructure as Code :</b> GitLab CI, Jenkins, GitHub Actions ; Terraform, Ansible, OpenStack Heat</p>
+  <p><b>Cloud et supervision :</b> AWS, Microsoft Azure, OpenStack, Scaleway ; Prometheus, Grafana, Loki, Zabbix</p>
+  <p><b>Systèmes et développement :</b> Linux, Bash, Python, Java (Spring Boot), Angular, MySQL, PostgreSQL, réseaux</p>
+
+  <h2>EXPÉRIENCE PROFESSIONNELLE</h2>
+  <div class="row"><div>Stagiaire ingénieur DevSecOps, <i>Core-Edge, Tunis, Tunisie</i></div> <span>juil. 2026 – sept. 2026</span></div>
+  <ul>
+    <li>Intégration de Trivy (CVE des images) et de Gitleaks (secrets) dans la CI GitLab de 7 dépôts.</li>
+    <li>Scans DAST OWASP ZAP sur 4 services déployés sur Kubernetes (Scaleway Kapsule, ArgoCD, Kustomize) et durcissement de la préproduction avec fail2ban.</li>
+    <li>Audit de plus de 12 000 commits d'un dépôt GitOps : tri automatisé en Python, alertes critiques remontées.</li>
+    <li>Tableau de bord CI/CD (exporter de pipelines GitLab, Prometheus, Grafana) et documentation de passation.</li>
+  </ul>
+  <div class="row"><div>Stagiaire développement logiciel, R&amp;D, <i>Autonomous Systems Engineering (ASE), Tunis</i></div> <span>juil. 2025 – août 2025</span></div>
+  <ul>
+    <li>BadgeFlow, gestion des visiteurs par badges RFID (Spring Boot, JWT, Angular Material, MySQL) : tableau de bord et exports PDF/Excel, livré en 4 releases Scrum.</li>
+  </ul>
+  <div class="row"><div>Stagiaire développement logiciel, <i>easyTEK, Ariana, Tunisie</i></div> <span>juil. 2023 – sept. 2023</span></div>
+  <ul><li>Application de pointage des employés par badge RFID (Spring Boot, Angular).</li></ul>
+  <div class="row"><div>Technicien froid et climatisation, <i>Clean Air Technologie, Tunisie</i></div> <span>2018 – 2022</span></div>
+  <ul><li>Installation, mise en service et dépannage chez les clients.</li></ul>
+
+  <h2>PROJETS</h2>
+  <div class="row">EnergySense : supervision énergétique IoT, pipeline GitOps sécurisé <span>Projet personnel</span></div>
+  <ul>
+    <li>Chaque push passe par Gitleaks, un contrôle Trivy qui bloque les CVE HIGH/CRITICAL corrigeables, et Checkov ; les images publiées sont signées avec Cosign (keyless) et livrées avec un SBOM signé.</li>
+    <li>Application Spring Boot, Angular et MQTT livrée avec Jenkins et ArgoCD sur Kubernetes (Minikube) ; Prometheus, Grafana, Loki. <a href="https://github.com/Oussemamsehli/energysense">github.com/Oussemamsehli/energysense</a></li>
+  </ul>
+  <div class="row">Oussema AI : assistant qui répond à partir de mon CV <span>Projet personnel, déc. 2026</span></div>
+  <ul><li>Cloudflare Worker (Workers AI) avec limitation par IP, entrées plafonnées et filtre anti-fuite du prompt ; scan Gitleaks et tests unitaires dans GitHub Actions. <a href="https://oussemamsehli.github.io/ask/">oussemamsehli.github.io/ask</a></li></ul>
+  <div class="row">TrustedWork Tunisia : microservices sur cloud hybride <span>Projet d'équipe ESPRIT, 2025 – 2026</span></div>
+  <ul><li>Microservices Spring Boot sur un cluster Kubernetes hybride OpenStack / Azure de 3 nœuds (kubeadm) ; OpenStack automatisé avec Heat ; CI GitHub Actions et SonarQube. <a href="https://github.com/Oussemamsehli/Trusted-Work-Tunisia">github.com/Oussemamsehli/Trusted-Work-Tunisia</a></li></ul>
+  <div class="row">Étude de conception d'un data center Tier III (chef d'équipe) <span>ESPRIT, 2026</span></div>
+  <ul><li>Équipe de 6 sur un appel d'offres santé : 15 serveurs, 904 To, 37 kW, PUE visé 1,7, disponibilité 99,98 %.</li></ul>
+
+  <h2>FORMATION</h2>
+  <div class="row"><div>Diplôme d'ingénieur, Cloud Computing (Architecture IT &amp; Cloud), <i>ESPRIT, Tunis, Tunisie</i></div> <span>2022 – 2027</span></div>
+  <p>Moyenne de 15,34/20 au premier semestre de 5e année ; 4e année validée avec encouragements (14,10/20).</p>
+  <p>Projet de fin d'études (premier semestre 2027) : supervision d'infrastructure assistée par l'IA.</p>
+
+  <h2>CERTIFICATIONS ET FORMATIONS</h2>
+  <ul>
+    <li>Certified Kubernetes Administrator (CKA) en préparation, objectif avril 2027 : <a href="https://github.com/Oussemamsehli/cka-labs">github.com/Oussemamsehli/cka-labs</a></li>
+    <li>AWS Academy Graduate – Cloud Operations, Amazon Web Services (oct. 2026), badge de formation</li>
+    <li>Multicloud Network Associate, Aviatrix (août 2025, valide jusqu'en 2028)</li>
+    <li>Cours Cisco NetAcad CCNA : Switching, Routing and Wireless Essentials (juil. 2025)</li>
+  </ul>
+
+  <h2>LANGUES</h2>
+  <p>Arabe (langue maternelle), français (professionnel, B2), anglais (professionnel, B2 ; certificat EF, 2017), allemand (A2)</p>
+</main>
+<script>document.getElementById('pr').addEventListener('click',()=>window.print());</script>
+</body>
+</html>
