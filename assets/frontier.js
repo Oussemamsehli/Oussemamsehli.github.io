@@ -236,7 +236,7 @@ let ticking=false;addEventListener('scroll',()=>{if(ticking)return;ticking=true;
 
 // ── Reveal observer ─────────────────────────────────────────────────────────
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');rio.unobserve(e.target);}),{rootMargin:'0px 0px -10% 0px'});
-const observe=()=>$$('[data-r]:not(.in),.split:not(.in):not(#h1),.stretch:not(.in),.diagram:not(.in),#pline:not(.in)').forEach(el=>rio.observe(el));
+const observe=()=>$$('[data-r]:not(.in),.split:not(.in):not(#h1),.stretch:not(.in),.diagram:not(.in),#pline:not(.in)').forEach(el=>el.closest('#accueil')?el.classList.add('in'):rio.observe(el)); // the hero never waits for a scroll: its buttons sit in the bottom 10%
 const prepDraw=()=>$$('.diagram .draw').forEach(p=>{try{p.style.setProperty('--len',Math.ceil(p.getTotalLength()));}catch(e){}});
 
 // ── Pointer: magnetic + survey cursor ───────────────────────────────────────
