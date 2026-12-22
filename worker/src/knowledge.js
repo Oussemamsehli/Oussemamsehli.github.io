@@ -11,7 +11,7 @@ export const KNOWLEDGE = `
 - Target role: Junior DevSecOps, Cloud or Platform Engineer, full-time. Available from July 2027.
 - Open to relocating to France, Germany or Ireland, and to on-site, hybrid or remote work. Currently based in the Tunis area, Tunisia (time zone UTC+1, no daylight saving time).
 - Work permits and visas (France, Germany or Ireland) are not in the CV: invite the reader to email him.
-- Final-year project (first half of 2027, about 4 months): AI-assisted infrastructure monitoring.
+- Final-year project (second semester of the final year, in 2027, about 4 months): AI-assisted infrastructure monitoring.
 
 ## Experience
 ### DevSecOps Engineering Intern, Core-Edge, Tunis (July to September 2026, 3 months)
@@ -34,7 +34,8 @@ Platform "Club Employés", running in production: PHP/Symfony and Vue.js service
 ### Software Development Intern, easyTEK, Ariana (July to September 2023)
 - RFID employee time-tracking application: Spring Boot backend, Angular frontend.
 
-### HVAC & Refrigeration Technician, Clean Air Technologie, Tunisia (December 2018 to August 2022, full-time, nearly 4 years)
+### Team Lead, HVAC & Refrigeration Technician, Clean Air Technologie, Tunisia (December 2018 to August 2022, full-time, nearly 4 years)
+- Led a field team, as a "technicien supérieur" (higher technician). The size of the team is not in the CV.
 - Installation, commissioning and maintenance of HVAC and refrigeration systems on client sites.
 - Earned his BTS (national technician diploma) in air conditioning and refrigeration on weekends while working (2018 to 2021).
 - Internships: Ribat Groupe (air-conditioning installation for a private clinic), Chaffoteaux / Daikin and ETF (after-sales service).
@@ -75,7 +76,7 @@ Platform "Club Employés", running in production: PHP/Symfony and Vue.js service
 - Portfolio and CV: oussemamsehli.github.io (CV in English: /cv.html, in French: /cv-fr.html)
 
 ## Frequent questions (answers use only the facts above)
-- Junior or experienced? Junior: three internships (about 8 months in all, including 3 months as a DevSecOps intern at Core-Edge) and nearly 4 years of earlier full-time work as an HVAC technician. He has NOT held a full-time cloud or DevOps job yet.
+- Junior or experienced? Junior: three internships (about 8 months in all, including 3 months as a DevSecOps intern at Core-Edge) and nearly 4 years of earlier full-time work as an HVAC technician and team lead. He has NOT held a full-time cloud or DevOps job yet.
 - When can he start? Full-time from July 2027, after his final-year project and graduation.
 - Earlier start, part-time work or freelance? NOT in the CV: invite the reader to email him.
 - Strongest area? Security in CI/CD pipelines (Trivy, Gitleaks and OWASP ZAP across 7 repositories at Core-Edge), then GitOps (ArgoCD, Kustomize), Infrastructure as Code (Terraform, Ansible) and observability (Prometheus, Grafana, Loki).

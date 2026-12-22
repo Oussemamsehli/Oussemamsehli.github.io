@@ -50,9 +50,10 @@ Software Development Intern                                Jul 2023 – Sep 2023
   easyTEK, Ariana, Tunisia
   • RFID-based employee time-tracking application (Spring Boot, Angular).
 
-HVAC & Refrigeration Technician                                    2018 – 2022
+Team Lead, HVAC & Refrigeration Technician                         2018 – 2022
   Clean Air Technologie, Tunisia
-  • Field installation, commissioning and troubleshooting.
+  • Led a field team: installation, commissioning and troubleshooting on
+    client sites.
 
 PROJECTS
 ────────
@@ -88,7 +89,7 @@ Engineer's Degree in Cloud Computing (Architecture IT & Cloud)     2022 – 2027
   ESPRIT, Tunis, Tunisia
   • Average 15.34/20 in the first semester of the final year; 4th year passed
     with honours (14.10/20).
-  • Final-year project (first half of 2027): AI-assisted infrastructure
+  • Final-year project (second semester, 2027): AI-assisted infrastructure
     monitoring.
 
 CERTIFICATIONS & TRAINING
