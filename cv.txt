@@ -87,8 +87,6 @@ EDUCATION
 
 Engineer's Degree in Cloud Computing (Architecture IT & Cloud)     2022 – 2027
   ESPRIT, Tunis, Tunisia
-  • Average 15.34/20 in the first semester of the final year; 4th year passed
-    with honours (14.10/20).
   • Final-year project (second semester, 2027): AI-assisted infrastructure
     monitoring.
 
